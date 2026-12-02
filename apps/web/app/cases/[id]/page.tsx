@@ -56,6 +56,7 @@ const roleGuidance=item?currentUser.role==='creditor'
 return <><Link href="/cases" className="back-link"><ArrowLeft size={16}/> Back to cases</Link>{submissionNotice&&<div className="message error" role="status">Your draft was saved, but submission could not be confirmed. Check its status and use Submit for review again if it is still a draft.</div>}{error&&<div className="message error" role="alert">{error}</div>}{success&&<div className="message success" role="status">{success}</div>}{!data||!item?error?<div className="loading-panel"><button type="button" className="button button-outline" onClick={()=>{setError('');load().catch(()=>{});}}>Retry loading case</button></div>:<div className="loading-panel"><div className="spinner"/> Loading case…</div>:<>
 <div className="detail-head panel"><div><div className="eyebrow">CASE REFERENCE</div><div className="detail-headline"><h2>{item.caseCode}</h2><Status status={item.status}/></div><p>{item.debtorName} <span className="detail-dot">·</span> Invoice {item.invoiceNo}</p></div><div className="detail-amount"><small>INVOICE PRINCIPAL</small><strong>{money(item.principalPaise)}</strong></div></div>
 <div className="detail-metrics"><div className="detail-metric"><small>Outstanding</small><b>{money(data.financials.outstandingPaise)}</b><span>Principal remaining</span></div><div className="detail-metric"><small>Verified recovered</small><b>{money(data.financials.recoveredPaise)}</b><span>Verified receipts only</span></div><div className="detail-metric"><small>Estimated fee</small><b>{money(data.financials.feePaise)}</b><span>Illustrative rate of {(item.feeRateBps/100).toLocaleString("en-IN",{maximumFractionDigits:2})}%</span></div></div>
+{currentUser.role==='creditor'&&<ReminderPreview key={item.id+':'+item.updatedAt+':'+data.financials.outstandingPaise} id={id}/>}
 {editing&&currentUser.role==='creditor'&&['draft','needs_info'].includes(item.status)&&<form className="panel section-panel edit-panel" onSubmit={saveEdits}><div className="panel-head"><div><h3>Edit draft details</h3><p>Save updates before resubmitting for review</p></div></div><div className="input-grid"><label className="field">Debtor business<input required minLength={2} maxLength={160} value={editForm.debtorName} onChange={e=>setEditForm(v=>({...v,debtorName:e.target.value}))}/></label><label className="field">Invoice number<input required minLength={2} maxLength={70} value={editForm.invoiceNo} onChange={e=>setEditForm(v=>({...v,invoiceNo:e.target.value}))}/></label><label className="field">Issue date<input required type="date" value={editForm.issueDate} onChange={e=>setEditForm(v=>({...v,issueDate:e.target.value}))}/></label><label className="field">Due date<input required type="date" min={editForm.issueDate} value={editForm.dueDate} onChange={e=>setEditForm(v=>({...v,dueDate:e.target.value}))}/></label><label className="field">Invoice amount (₹)<input required type="number" step="0.01" min="1" value={editForm.amount} onChange={e=>setEditForm(v=>({...v,amount:e.target.value}))}/></label><label className="field">Evidence reference (text only)<input maxLength={120} value={editForm.evidenceLabel} onChange={e=>setEditForm(v=>({...v,evidenceLabel:e.target.value}))}/></label><label className="field full">Description<textarea rows={3} maxLength={1200} value={editForm.description} onChange={e=>setEditForm(v=>({...v,description:e.target.value}))}/></label></div><label className="checkbox-field" style={{marginTop:18}}><input type="checkbox" checked={editForm.disputed} onChange={e=>setEditForm(v=>({...v,disputed:e.target.checked}))}/> Invoice is disputed</label><div className="form-actions"><button type="button" className="button button-muted" onClick={()=>setEditing(false)}>Cancel</button><button type="submit" className="button button-primary" disabled={busy}>Save changes</button></div></form>}
 <nav className="case-section-nav" aria-label="Case sections">
   <a href="#case-actions">Next action</a><a href="#case-information">Invoice</a>{currentUser.role!=='creditor'&&active&&<a href="#case-followup">Follow-up</a>}{data.receipts.length>0&&<a href="#case-receipts">Receipts{currentUser.role==='admin'&&pendingReceipts>0?' ('+pendingReceipts+' pending)':''}</a>}<a href="#case-activity">Activity</a>{currentUser.role==='admin'&&<a href="#case-reconciliation">Reconciliation</a>}
@@ -139,5 +140,45 @@ function ReconciliationPanel({id}:{id:string}){
       <p>{report.receiptCount} receipt entries · {money(report.pendingPaise)} pending</p>
       {report.issues.length>0&&<ul className="recon-issues">{report.issues.map((issue,i)=><li key={i}>{issue.code.replaceAll('_',' ')}{issue.kind?' · '+issue.kind:''}{issue.receiptId?' · '+issue.receiptId:''}{issue.eventId?' · '+issue.eventId:''}</li>)}</ul>}
     </div>}
+  </section>;
+}
+
+type ReminderMilestone={key:string;offsetDays:number;date:string};
+type ReminderPlan={mode:'preview_only';status:'blocked'|'draft_preview'|'preview_ready';reason:string|null;asOf:string;outstandingPaise:number;currentMilestone:ReminderMilestone|null;nextMilestone:ReminderMilestone|null};
+const reminderReasons:Record<string,string>={
+  paid:'The verified balance is fully paid.',
+  disputed:'This invoice is disputed. Do not contact the customer.',
+  case_not_eligible:'The current case status does not allow reminder planning.',
+  invalid_due_date:'A valid due date is required.',
+  requires_case_approval:'Draft preview only. Approval is required before recovery activity.'
+};
+function milestoneLabel(m:ReminderMilestone){
+  return m.offsetDays===0?'Due date':m.offsetDays<0?`${Math.abs(m.offsetDays)} days before due`:`${m.offsetDays} days overdue`;
+}
+function ReminderPreview({id}:{id:string}){
+  const [plan,setPlan]=useState<ReminderPlan|null>(null);
+  const [error,setError]=useState('');
+  const [loading,setLoading]=useState(false);
+  async function refresh(){
+    setLoading(true);setError('');setPlan(null);
+    try{setPlan(await api<ReminderPlan>(`/cases/${encodeURIComponent(id)}/reminder-plan`));}
+    catch(e){setError(e instanceof Error?e.message:'Unable to load reminder preview.');}
+    finally{setLoading(false);}
+  }
+  return <section className="panel section-panel" aria-label="Reminder planning">
+    <div className="panel-head"><div><h3>Payment reminder preview</h3><p>Review suggested milestones based on the verified outstanding balance.</p></div>
+      <button type="button" className="button button-outline" onClick={refresh} disabled={loading}>{loading?'Loading…':plan?'Refresh preview':'Preview schedule'}</button>
+    </div>
+    <p>Preview only. No messages are scheduled or sent. Use fictional invoices only.</p>
+    {error&&<div className="message error" role="alert">{error}</div>}
+    <div aria-live="polite" aria-busy={loading}>
+      {plan&&<><p>As of {date(plan.asOf)} · Outstanding {money(plan.outstandingPaise)}</p>
+        {plan.reason&&<p>{reminderReasons[plan.reason]||'Reminder planning is unavailable.'}</p>}
+        {plan.status!=='blocked'&&<div className="input-grid">
+          <div><strong>Latest milestone</strong><p>{plan.currentMilestone?`${milestoneLabel(plan.currentMilestone)} · ${date(plan.currentMilestone.date)}`:'No milestone reached yet'}</p></div>
+          <div><strong>Next milestone</strong><p>{plan.nextMilestone?`${milestoneLabel(plan.nextMilestone)} · ${date(plan.nextMilestone.date)}`:'No remaining milestones'}</p></div>
+        </div>}
+      </>}
+    </div>
   </section>;
 }
