@@ -17,6 +17,7 @@ import {installEvidenceRoutes} from './evidence.js';
 import {caseSort,caseFilters,casesCsv,workloadFilter} from './case-register.js';
 import {installNotificationRoutes} from './notifications.js';
 import {withCaseTransaction,transactionResponse,inspectLedger} from './ledger.js';
+import {buildReminderPlan} from './reminder-plan.js';
 import {installOperationsRoutes} from './operations.js';
 import {observeRequest,telemetrySnapshot} from './telemetry.js';
 import {assertAccess,canAssign,canClose,canEditDraft,canHold,canResume,canReview,canSubmit,calculateMoney,financialTotals,CASE_STATUSES,REVIEW_DECISIONS,formatCaseCode,indiaDateKey,isOverdue,pageInfo,scopeForUser,addPaise,collectionAttention,compareAttention} from './rules.js';
@@ -239,6 +240,18 @@ route.get('/cases/:id',getCase,async(req,res)=>{
     approvalPolicy:{separateReceiptApproval:process.env.SEPARATE_RECEIPT_APPROVAL==='true'},
     receipts:visibleReceipts.map(r=>({id:String(r._id),amountPaise:r.amountPaise,kind:r.kind,status:r.status,reference:r.reference,reversedFrom:r.reversedFrom?String(r.reversedFrom):null,
       recordedBy:req.user.role==='admin'?String(r.recordedBy):null,createdAt:r.createdAt}))});
+});
+// Preview only: no customer contact, provider call, or ledger mutation.
+route.get('/cases/:id/reminder-plan',requireRole('creditor'),getCase,async(req,res)=>{
+  const plan=await mongoose.connection.transaction(async session=>{
+    const item=await Case.findOne({_id:req.caseItem._id,organizationId:req.user.organizationId}).session(session).lean();
+    if(!item)return null;
+    const receipts=await Receipt.find({caseId:item._id,organizationId:item.organizationId,status:'verified'}).session(session).lean();
+    const {outstandingPaise}=calculateMoney(item.principalPaise,item.feeRateBps,receipts);
+    return buildReminderPlan(item,outstandingPaise);
+  },{readConcern:{level:'snapshot'},writeConcern:{w:'majority'}});
+  if(!plan)return res.status(404).json({error:'Case not found.'});
+  return res.json(plan);
 });
 route.patch('/cases/:id',getCase,requireRole('creditor'),async(req,res)=>withCaseTransaction(req,res,async(session)=>{
   if(!canEditDraft(req.user.role,req.caseItem.status))return transactionResponse(409,{error:'Only draft or information-requested cases can be edited.'});
