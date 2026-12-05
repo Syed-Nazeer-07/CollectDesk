@@ -47,12 +47,12 @@ try {
         await page.reload({waitUntil:'domcontentloaded'});
         await page.locator(ready).first().waitFor();
         await page.waitForFunction(theme=>document.documentElement.dataset.theme===theme,theme);
-        if(role==='public'&&['/','/login','/signup'].includes(route)){
-          const artwork=route==='/'?'.lp-hero-image':'.story-image';
-          await page.waitForFunction(selector=>{const img=document.querySelector(selector);return img?.complete&&img.naturalWidth>0;},artwork);
-        }
         for(const {width,height} of viewports){
           await page.setViewportSize({width,height});
+          if(role==='public'&&(route==='/'||(['/login','/signup'].includes(route)&&width>820))){
+            const artwork=route==='/'?'.lp-hero-image':'.story-image';
+            await page.waitForFunction(selector=>{const img=document.querySelector(selector);return img?.complete&&img.naturalWidth>0;},artwork);
+          }
           const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
           if(role!=='public'&&width>=1366){
             const rail=await page.locator('.sidebar').evaluate(el=>({background:getComputedStyle(el).backgroundColor,text:getComputedStyle(el.querySelector('.nav-link')).color}));

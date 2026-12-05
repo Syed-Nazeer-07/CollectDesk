@@ -18,8 +18,8 @@
   --accent-active: #617c80;
   --accent-ink: #102c2d;
   /* White-on-teal controls require a darker accessible fill than brand artwork. */
-  --action-slate: #08766e;
-  --action-slate-hover: #055950;
+  --action-slate: #475569;
+  --action-slate-hover: #334155;
   --action-foreground: #ffffff;
   --accent-text: #78e5d2; /* readable on dark workspace surfaces */
   --accent-soft: rgba(8,118,110, 0.14);

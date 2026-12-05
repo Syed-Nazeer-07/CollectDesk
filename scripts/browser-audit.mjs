@@ -154,7 +154,7 @@ async function session(email, mobile = false) {
     });
     await assertPrimaryContrast(page,'.lp .lp-btn-accent');
     assert.equal(await page.locator('.lp .lp-btn-accent').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(71, 85, 105)','Landing primary action must use slate');
-    assert.equal(await page.locator('.lp-brand svg.lp-brand-mark rect').first().getAttribute('fill'),'#475569','Brand artwork must use slate');
+    assert.equal(await page.locator('.lp-brand svg.lp-brand-mark rect').first().getAttribute('fill'),'#172435','Brand artwork must use the new slate monogram tile');
     await startLink.click();
     await page.waitForURL(/\/login\?mode=signup(?:&.*)?$/);
     await page.getByRole('heading', { name: 'Create your account' }).waitFor();
