@@ -5,7 +5,7 @@ import { WorkspaceSessionProvider } from '@/components/WorkspaceSessionProvider'
 
 export const metadata: Metadata = {
   title: 'collectDesk',
-  icons: { icon: [{ url: '/icon.svg?v=6', type: 'image/svg+xml' }] },
+  icons: { icon: [{ url: '/icon.svg?v=7', type: 'image/svg+xml' }] },
   description:
     'Commercial case tracking, review workflows, and verified recovery reporting. Clear, transparent case management from intake to closure.',
 };

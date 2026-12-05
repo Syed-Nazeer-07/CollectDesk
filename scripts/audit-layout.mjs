@@ -42,6 +42,10 @@ try {
         await page.reload({waitUntil:'domcontentloaded'});
         await page.locator(ready).first().waitFor();
         await page.waitForFunction(theme=>document.documentElement.dataset.theme===theme,theme);
+        if(role==='public'&&['/','/login','/signup'].includes(route)){
+          const artwork=route==='/'?'.lp-hero-image':'.story-image';
+          await page.waitForFunction(selector=>{const img=document.querySelector(selector);return img?.complete&&img.naturalWidth>0;},artwork);
+        }
         for(const width of [360,390,768,1366,1920]){
           await page.setViewportSize({width,height:900});
           const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);

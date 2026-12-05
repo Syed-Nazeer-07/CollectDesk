@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import GoogleSignIn from '@/components/GoogleSignIn';
 import {
   ArrowRight,
@@ -214,6 +215,10 @@ export default function AuthWorkspace({ initialMode }: { initialMode: AuthMode }
               : 'One focused place to review cases, coordinate next steps, and track verified recoveries with a shared case history.'}
           </p>
 
+          <figure className="story-visual">
+            <Image src="/brand/workspace-editorial.svg" width={640} height={360} alt="" priority unoptimized className="story-image"/>
+            <figcaption><span>THE CASE LIFECYCLE</span><span>Intake / Review / Recovery</span></figcaption>
+          </figure>
           <div className="story-feature-list" aria-label="Workspace benefits">
             <div>
               <span>
@@ -267,7 +272,7 @@ export default function AuthWorkspace({ initialMode }: { initialMode: AuthMode }
       {/* Right Form Panel */}
       <main className="login-panel">
         <div className="auth-header-actions">
-          <Link href="/" className="text-link auth-mobile-home">Back to website</Link>
+          <Link href="/" className="text-link auth-mobile-home" aria-label="CollectDesk home"><BrandMark className="auth-mobile-mark"/> <span>CollectDesk</span></Link>
           <ThemeToggle />
         </div>
 
