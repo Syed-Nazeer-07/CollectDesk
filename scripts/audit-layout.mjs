@@ -10,6 +10,11 @@ const browser=await chromium.launch();
 const output='browser-audit-results/layout';
 await fs.mkdir(output,{recursive:true});
 const failures=[];
+const viewports=[
+  {width:360,height:800},{width:390,height:844},{width:768,height:1024},
+  {width:1366,height:768},{width:1707,height:960},{width:1920,height:1080},
+  {width:2560,height:1440},{width:3440,height:1440},{width:3840,height:2160}
+];
 let checks=0;
 try {
   const context=await browser.newContext({reducedMotion:'reduce'});
@@ -46,14 +51,35 @@ try {
           const artwork=route==='/'?'.lp-hero-image':'.story-image';
           await page.waitForFunction(selector=>{const img=document.querySelector(selector);return img?.complete&&img.naturalWidth>0;},artwork);
         }
-        for(const width of [360,390,768,1366,1920]){
-          await page.setViewportSize({width,height:900});
+        for(const {width,height} of viewports){
+          await page.setViewportSize({width,height});
           const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
           if(role!=='public'&&width>=1366){
             const rail=await page.locator('.sidebar').evaluate(el=>({background:getComputedStyle(el).backgroundColor,text:getComputedStyle(el.querySelector('.nav-link')).color}));
             if(rail.background!=='rgb(23, 36, 53)'||rail.text==='rgb(23, 36, 53)')failures.push({route,theme,width,rail});
           }
-          if(overflow>1) failures.push({route,theme,width,overflow});
+          if(overflow>1) failures.push({route,theme,width,height,overflow});
+          // Large-screen coverage is not just an overflow check: verify the
+          // layout actually grows and forms retain a readable bounded width.
+          if(width>=2560){
+            if(route==='/'){
+              const layout=await page.locator('.lp-hero-grid').evaluate(el=>({
+                width:el.getBoundingClientRect().width,
+                columns:getComputedStyle(el).gridTemplateColumns.split(' ').length
+              }));
+              if(layout.width<1400||layout.columns!==2) failures.push({route,theme,width,height,layout});
+            }else if(role==='public'&&['/login','/signup'].includes(route)){
+              const layout=await page.locator('.login-layout').evaluate(el=>({
+                columns:getComputedStyle(el).gridTemplateColumns.split(' ').length,
+                artwork:el.querySelector('.story-image').getBoundingClientRect().width,
+                form:el.querySelector('.login-card').getBoundingClientRect().width
+              }));
+              if(layout.columns!==2||layout.artwork<550||layout.form<500||layout.form>620) failures.push({route,theme,width,height,layout});
+            }else if(role!=='public'){
+              const content=await page.locator('.main-content').evaluate(el=>el.getBoundingClientRect().width);
+              if(content<1900||content>2161) failures.push({route,theme,width,height,content});
+            }
+          }
           if(route.startsWith('/cases/')&&route!=='/cases/new'&&width<=650){
             const amount=await page.locator('.detail-amount strong').evaluate(el=>{
               const range=document.createRange();range.selectNodeContents(el);
@@ -66,7 +92,7 @@ try {
             if(grid.columns!==2||grid.overflow)failures.push({route,theme,width,grid});
           }
           checks++;
-          if(width===390||width===1366){
+          if([390,1366,2560,3440].includes(width)){
             const slug=role+'-'+(route.startsWith('/cases/')&&route!=='/cases/new'?'case-detail':route.split('?')[0].replaceAll('/','-').slice(1)||'landing');
             await page.screenshot({path:output+'/'+slug+'-'+theme+'-'+width+'.png',animations:'disabled'});
           }
@@ -79,15 +105,15 @@ try {
         await page.evaluate(theme=>localStorage.setItem('cd-theme',theme),theme);
         await page.reload({waitUntil:'domcontentloaded'});
         await page.waitForFunction(theme=>document.documentElement.dataset.theme===theme,theme);
-        for(const width of [360,390,768,1366,1920]){
-          await page.setViewportSize({width,height:900});
+        for(const {width,height} of viewports){
+          await page.setViewportSize({width,height});
           await page.getByRole('button',{name:'New case',exact:true}).click();
           const dialog=page.getByRole('dialog',{name:'New case'});
           await dialog.waitFor();
           const fits=await dialog.evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1&&el.scrollWidth<=el.clientWidth+1});
           if(!fits)failures.push({route:'case-intake-dialog',theme,width});
           checks++;
-          if(width===390||width===1366)await page.screenshot({path:output+'/creditor-intake-dialog-'+theme+'-'+width+'.png',animations:'disabled'});
+          if([390,1366,2560,3440].includes(width))await page.screenshot({path:output+'/creditor-intake-dialog-'+theme+'-'+width+'.png',animations:'disabled'});
           await page.keyboard.press('Escape');
           await dialog.waitFor({state:'hidden'});
         }
