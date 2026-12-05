@@ -3750,16 +3750,12 @@ html:has(.case-intake-dialog[open]){overflow:hidden}
   html:has(.app-root .sidebar.open){overflow:hidden}
 }
 
-/* Slate/teal editorial artwork for the shared account-access page. */
+/* Shared slate account-access panel. */
 .login-layout .login-story{padding:clamp(24px,3.3vw,46px) clamp(24px,3.6vw,54px);gap:20px;min-width:0;background:#172435;--ink-surface:#172435;--ink-raised:#24384b;--ink-text:#f3fbf9;--ink-secondary:#c0d4d2;--ink-muted:#a2b6c2;--ink-border:#3b4b5d}
 .login-layout .story-content{padding:12px 0;max-width:560px}
 .login-layout .story-tag{margin-bottom:12px}
 .login-layout .story-content h2{font-size:clamp(29px,3vw,45px);margin-bottom:12px}
 .login-layout .story-content>p{margin-bottom:20px;font-size:14px}
-.story-visual{margin:0 0 16px;border:1px solid #3c5063;border-radius:12px;overflow:hidden;background:#1b2a3b}
-.story-image{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:250px}
-.story-visual figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;padding:10px 12px;color:#b7c9d0;border-top:1px solid #3c5063;font-size:11px}
-.story-visual figcaption>span:first-child{font:500 10px var(--mono);color:#78e5d2}
 .login-layout .story-feature-list{gap:3px}
 .login-layout .story-feature-list>div{padding-block:6px}
 .login-layout .story-footer{font-size:10px;letter-spacing:.045em}
@@ -3782,13 +3778,12 @@ html:has(.case-intake-dialog[open]){overflow:hidden}
   .app-root .detail-main,.app-root .detail-aside{gap:24px}
   .app-root .cases-table th,.app-root .cases-table td{padding-block:16px}
   .app-root .support-layout,.app-root .staff-grid{gap:28px}
-  .login-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100dvh}
+  .login-layout{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);min-height:100dvh}
   .login-layout .login-story{padding:clamp(40px,4vw,88px) clamp(44px,5vw,112px);gap:24px;min-height:100dvh}
   .login-layout .story-brand,.login-layout .story-content,.login-layout .story-footer{width:100%;max-width:760px;margin-inline:auto}
   .login-layout .story-content{padding-block:20px}
   .login-layout .story-content h2{font-size:clamp(42px,2.75vw,62px);max-width:15em}
   .login-layout .story-content>p{font-size:16px;max-width:49ch}
-  .login-layout .story-image{max-height:clamp(270px,30vh,430px)}
   .login-layout .story-feature-list{max-width:620px;gap:7px}
   .login-layout .story-feature-list b{font-size:15px}
   .login-layout .story-feature-list small{font-size:13px}
@@ -3798,15 +3793,37 @@ html:has(.case-intake-dialog[open]){overflow:hidden}
 }
 @media(min-width:1600px) and (min-height:1100px){
   .login-layout .story-content{max-width:800px}
-  .login-layout .story-image{max-height:440px}
-  .login-layout .story-visual{margin-bottom:24px}
   .login-layout .login-card{max-width:600px;padding:48px}
 }
 @media(min-width:1600px) and (max-height:850px){
   .login-layout .login-story{padding-block:28px;gap:12px}
   .login-layout .story-content{padding-block:8px}
-  .login-layout .story-image{max-height:200px}
   .login-layout .login-panel{padding-block:70px 32px}
 }
 
 .app-root .sidebar{--ink-surface:#172435;--ink-raised:#24384b;--ink-border:#3b4b5d}
+
+/* Account access: clean brand panel, no illustration frame or artificial image.
+   The same layout serves both sign-in and registration. */
+.login-layout .login-story{background:#172435;position:relative;isolation:isolate}
+.login-layout .story-content{max-width:540px;margin-block:auto;padding-block:32px}
+.login-layout .story-tag{font:600 12px/1.5 var(--body);letter-spacing:.06em;color:var(--ink-accent);margin-bottom:20px;text-transform:uppercase}
+.login-layout .story-content h2{font-size:clamp(34px,3.5vw,52px);line-height:1.08;max-width:13em;letter-spacing:-.045em;font-weight:650}
+.login-layout .story-content h2 em{display:block}
+.login-layout .story-content>p{max-width:44ch;line-height:1.65;margin:18px 0 32px;font-size:15px}
+.login-layout .story-feature-list{border-top:1px solid var(--ink-border);gap:0}
+.login-layout .story-feature-list>div{padding-block:14px;align-items:flex-start}
+.login-layout .story-feature-list>div>span{width:26px;height:26px}
+.login-layout .story-feature-list small{line-height:1.5}
+.login-layout .story-footer{line-height:1.5}
+@media(min-width:1600px){
+  .login-layout .story-content{max-width:680px}
+  .login-layout .story-content h2{font-size:clamp(50px,3.1vw,76px)}
+  .login-layout .story-content>p{font-size:18px;margin-bottom:40px}
+  .login-layout .story-feature-list>div{padding-block:20px}
+}
+@media(max-height:850px) and (min-width:821px){
+  .login-layout .story-content{padding-block:20px}
+  .login-layout .story-content>p{margin-bottom:20px}
+  .login-layout .story-feature-list>div{padding-block:9px}
+}

@@ -49,9 +49,9 @@ try {
         await page.waitForFunction(theme=>document.documentElement.dataset.theme===theme,theme);
         for(const {width,height} of viewports){
           await page.setViewportSize({width,height});
-          if(role==='public'&&(route==='/'||(['/login','/signup'].includes(route)&&width>820))){
-            const artwork=route==='/'?'.lp-hero-image':'.story-image';
-            await page.waitForFunction(selector=>{const img=document.querySelector(selector);return img?.complete&&img.naturalWidth>0;},artwork);
+          if(role==='public'&&['/','/login','/signup'].includes(route)){
+            const artwork=await page.locator('.lp-hero-art,.lp-hero-image,.story-visual,.story-image').count();
+            if(artwork!==0) failures.push({route,theme,width,height,artwork});
           }
           const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
           if(role!=='public'&&width>=1366){
@@ -63,18 +63,19 @@ try {
           // layout actually grows and forms retain a readable bounded width.
           if(width>=2560){
             if(route==='/'){
-              const layout=await page.locator('.lp-hero-grid').evaluate(el=>({
-                width:el.getBoundingClientRect().width,
-                columns:getComputedStyle(el).gridTemplateColumns.split(' ').length
-              }));
-              if(layout.width<1400||layout.columns!==2) failures.push({route,theme,width,height,layout});
+              const layout=await page.locator('.lp-hero-copy').evaluate(el=>{
+                const rect=el.getBoundingClientRect();
+                const preview=document.querySelector('.lp-dash').getBoundingClientRect();
+                return {width:rect.width,offset:Math.abs(rect.left+rect.width/2-innerWidth/2),previewWidth:preview.width};
+              });
+              if(layout.width<1000||layout.offset>2||layout.previewWidth<1100) failures.push({route,theme,width,height,layout});
             }else if(role==='public'&&['/login','/signup'].includes(route)){
               const layout=await page.locator('.login-layout').evaluate(el=>({
                 columns:getComputedStyle(el).gridTemplateColumns.split(' ').length,
-                artwork:el.querySelector('.story-image').getBoundingClientRect().width,
+                story:el.querySelector('.story-content').getBoundingClientRect().width,
                 form:el.querySelector('.login-card').getBoundingClientRect().width
               }));
-              if(layout.columns!==2||layout.artwork<550||layout.form<500||layout.form>620) failures.push({route,theme,width,height,layout});
+              if(layout.columns!==2||layout.story<500||layout.story>720||layout.form<500||layout.form>620) failures.push({route,theme,width,height,layout});
             }else if(role!=='public'){
               const content=await page.locator('.main-content').evaluate(el=>el.getBoundingClientRect().width);
               if(content<1900||content>2161) failures.push({route,theme,width,height,content});

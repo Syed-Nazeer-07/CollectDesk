@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
 import GoogleSignIn from '@/components/GoogleSignIn';
 import {
   ArrowRight,
@@ -194,31 +193,27 @@ export default function AuthWorkspace({ initialMode }: { initialMode: AuthMode }
 
         <div className="story-content">
           <div className="story-tag">
-            {isSignup ? 'CREDITOR WORKSPACE SETUP' : 'COMMERCIAL COLLECTIONS · CASE MANAGEMENT'}
+            {isSignup ? 'Creditor workspace' : 'Commercial collections'}
           </div>
 
           <h2>
             {isSignup ? (
               <>
-                Every overdue invoice deserves <em>a clearer path forward.</em>
+                Start with an invoice. <em>Stay in control.</em>
               </>
             ) : (
               <>
-                From overdue invoice<br />to <em>clear resolution.</em>
+                Every case. <em>One clear record.</em>
               </>
             )}
           </h2>
 
           <p>
             {isSignup
-              ? 'Create a creditor workspace. Submit overdue invoices, follow reviews, and track verified recovery.'
-              : 'One focused place to review cases, coordinate next steps, and track verified recoveries with a shared case history.'}
+              ? 'Submit overdue invoices, follow case decisions and track verified recovery in your own workspace.'
+              : 'Review your cases, coordinate next steps and see exactly what has been verified.'}
           </p>
 
-          <figure className="story-visual">
-            <Image src="/brand/workspace-editorial.svg" width={640} height={360} alt="" priority unoptimized className="story-image"/>
-            <figcaption><span>THE CASE LIFECYCLE</span><span>Intake / Review / Recovery</span></figcaption>
-          </figure>
           <div className="story-feature-list" aria-label="Workspace benefits">
             <div>
               <span>

@@ -1,6 +1,5 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
 import LandingEffects from '../components/LandingEffects';
 import BrandMark from '../components/BrandMark';
 import {ThemeToggle} from '../components/ThemeProvider';
@@ -131,7 +130,7 @@ export default function LandingPage(){
       {/* HERO */}
       <section className="lp-hero" aria-labelledby="landing-title">
         <div className="lp-wrap">
-          <div className="lp-hero-grid"><div className="lp-hero-copy">
+          <div className="lp-hero-copy">
           <span className="lp-pill"><span className="lp-dot"/>Commercial collections case management</span>
           <h1 id="landing-title">Every overdue invoice deserves <em>a clear path to resolution.</em></h1>
           <p className="lp-hero-sub">An organized workspace for commercial collections. Submit overdue invoices, manage review and assignment queues, and reconcile verified recoveries with a traceable case history.</p>
@@ -146,10 +145,6 @@ export default function LandingPage(){
           </div>
 
           </div>
-          <figure className="lp-hero-art">
-            <Image src="/brand/collection-editorial.svg" width={640} height={480} alt="" priority unoptimized className="lp-hero-image"/>
-            <figcaption><span>DOCUMENT / LEDGER</span> From invoices to a traceable record</figcaption>
-          </figure></div>
           <div className="lp-preview-label"><span className="lp-kicker">Product overview</span><span>Illustrative workspace · sample data</span></div>
           <div className="lp-hero-stage" aria-label="Illustrative CollectDesk workspace with sample cases">
             <div className="lp-dash">
