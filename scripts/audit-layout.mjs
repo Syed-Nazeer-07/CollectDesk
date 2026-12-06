@@ -56,7 +56,7 @@ try {
           const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
           if(role!=='public'&&width>=1366){
             const rail=await page.locator('.sidebar').evaluate(el=>({background:getComputedStyle(el).backgroundColor,text:getComputedStyle(el.querySelector('.nav-link')).color}));
-            if(rail.background!=='rgb(23, 36, 53)'||rail.text==='rgb(23, 36, 53)')failures.push({route,theme,width,rail});
+            if(rail.background!=='rgb(25, 22, 34)'||rail.text==='rgb(25, 22, 34)')failures.push({route,theme,width,rail});
           }
           if(overflow>1) failures.push({route,theme,width,height,overflow});
           // Large-screen coverage is not just an overflow check: verify the
