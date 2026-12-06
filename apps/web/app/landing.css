@@ -598,13 +598,13 @@ html[data-theme="light"] .lp .lp-dash,html.light .lp .lp-dash {background:var(--
 /* Flat neutral surfaces, no brand glow or decorative saturated highlights. */
 .lp .lp-hero::before{display:none}
 .lp .lp-orbit-band{background:var(--bg)}
-.lp .lp-hero h1 em{color:var(--fg-dim)}
+.lp .lp-hero h1 em{color:var(--accent-text)}
 .lp .lp-pill .lp-dot{background:var(--fg-faint);box-shadow:none}
 .lp .lp-hero-assure svg,.lp .lp-orbit-note svg{color:var(--fg-dim)}
 .lp .cdl-step-number{color:var(--fg-dim)}
 .lp :focus-visible{outline-color:var(--accent)}
 .lp .lp-coin-face{background:#e8e8e6;border-color:#fafafa;box-shadow:0 0 0 7px var(--accent-soft)}
-.lp .lp-coin-face svg{color:#424242}
+.lp .lp-coin-face svg{color:#843e46}
 .lp .lp-coin-shadow{opacity:.35}
 .lp .lp-mega i{background:linear-gradient(180deg,var(--fg-faint),transparent 85%);background-clip:text;-webkit-background-clip:text}
-html[data-theme="dark"] .lp .lp-btn-accent{border:1px solid #666666}
+html[data-theme="dark"] .lp .lp-btn-accent{border:1px solid #a16369}
