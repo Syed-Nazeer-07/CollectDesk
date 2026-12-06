@@ -2,7 +2,7 @@
    CollectDesk — Unified Design System & Multi-Page Theme (Light & Dark)
    Aesthetic aligned with the signature CollectDesk landing page.
    Fonts: 'DM Sans' (headings and body), 'DM Mono' (tabular/codes)
-   Palette: Graphite, neutral porcelain, restrained violet, semantic status colors
+   Palette: Charcoal, off-white, neutral gray, muted semantic status colors
    ========================================================================== */
 
 
@@ -13,36 +13,36 @@
   --mono: 'DM Mono', ui-monospace, Menlo, monospace;
 
   /* Universal Accents */
-  --accent: #bba7ff;
-  --accent-hover: #d5c8ff;
-  --accent-active: #8b6be0;
-  --accent-ink: #191622;
-  /* White-on-violet controls use a deeper accessible fill than brand artwork. */
-  --action-slate: #6941c6;
-  --action-slate-hover: #5631ac;
+  --accent: #dedede;
+  --accent-hover: #f2f2f2;
+  --accent-active: #909090;
+  --accent-ink: #202020;
+  /* Neutral primary actions retain high text contrast. */
+  --action-slate: #424242;
+  --action-slate-hover: #303030;
   --action-foreground: #ffffff;
-  --accent-text: #c4b5fd; /* readable on dark workspace surfaces */
-  --accent-soft: rgba(105,65,198, 0.14);
-  --accent-glow: rgba(105,65,198, 0.35);
+  --accent-text: #c4c4c4; /* readable on dark workspace surfaces */
+  --accent-soft: rgba(112,112,112, 0.14);
+  --accent-glow: rgba(112,112,112, 0.35);
 
-  --sky: #43c6e6;
-  --sky-soft: rgba(67, 198, 230, 0.14);
-  --mint: #5fd8a8;
-  --mint-soft: rgba(95, 216, 168, 0.14);
-  --amber: #ffc15e;
-  --amber-soft: rgba(255, 193, 94, 0.14);
-  --rose: #ff8a7a;
-  --negative-text: #ff9b90;
-  --rose-soft: rgba(255, 138, 122, 0.14);
+  --sky: #8da8bc;
+  --sky-soft: rgba(141,168,188, 0.14);
+  --mint: #86b89a;
+  --mint-soft: rgba(134,184,154, 0.14);
+  --amber: #d2b17b;
+  --amber-soft: rgba(210,177,123, 0.14);
+  --rose: #d99a91;
+  --negative-text: #e0a39a;
+  --rose-soft: rgba(217,154,145, 0.14);
 
   /* Shared editorial surfaces for navigation and sign-in. */
-  --ink-surface: #191622;
-  --ink-raised: #2b2638;
-  --ink-text: #faf9fc;
-  --ink-secondary: #c7c3ce;
-  --ink-muted: #aaa4b4;
-  --ink-border: rgba(210,201,231,.18);
-  --ink-accent: #c4b5fd;
+  --ink-surface: #202020;
+  --ink-raised: #2c2c2c;
+  --ink-text: #fafafa;
+  --ink-secondary: #c7c7c7;
+  --ink-muted: #aaaaaa;
+  --ink-border: rgba(210,210,210,.18);
+  --ink-accent: #c4c4c4;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
@@ -57,23 +57,23 @@ html[data-theme="dark"],
 html.dark {
   color-scheme: dark;
 
-  --bg: #101013;
-  --bg-2: #18181d;
-  --bg-3: #27262d;
-  --panel: #1e1e24;
-  --panel-hover: #2b2a33;
-  --panel-elevated: #35343e;
+  --bg: #141414;
+  --bg-2: #1a1a1a;
+  --bg-3: #292929;
+  --panel: #202020;
+  --panel-hover: #2d2d2d;
+  --panel-elevated: #363636;
 
-  --line: rgba(214,207,231,.12);
-  --border: rgba(214,207,231,.19);
+  --line: rgba(214,214,214,.12);
+  --border: rgba(214,214,214,.19);
   --border-focus: var(--accent);
 
-  --fg: #f8f7fa;
-  --fg-dim: #c7c3ce;
-  --fg-faint: #aaa4b4;
+  --fg: #f5f5f5;
+  --fg-dim: #c7c7c7;
+  --fg-faint: #aaaaaa;
 
-  --input-bg: #17171c;
-  --input-border: rgba(214,207,231,.26);
+  --input-bg: #191919;
+  --input-border: rgba(214,214,214,.26);
 
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 12px 32px -10px rgba(0, 0, 0, 0.55);
@@ -94,25 +94,25 @@ html[data-theme="light"],
 html.light {
   color-scheme: light;
 
-  --bg: #f5f5f7;
-  --bg-2: #fafafb;
-  --bg-3: #ebebf0;
+  --bg: #f4f4f3;
+  --bg-2: #fafafa;
+  --bg-3: #ebebea;
   --panel: #ffffff;
-  --panel-hover: #f1eff8;
+  --panel-hover: #efefee;
   --panel-elevated: #ffffff;
 
-  --line: #e5e3eb;
-  --border: #d8d5e0;
+  --line: #e3e3e1;
+  --border: #d8d8d5;
   --border-focus: var(--accent);
 
-  --fg: #19181f;
+  --fg: #202020;
   --negative-text: #9e3028;
-  --accent: #6941c6;
-  --accent-hover: #6941c6;
-  --accent-active: #5631ac;
+  --accent: #424242;
+  --accent-hover: #424242;
+  --accent-active: #303030;
   --accent-ink: #ffffff;
-  --accent-text: #6941c6; /* readable against light panels */
-  --accent-soft: rgba(105,65,198,.10);
+  --accent-text: #424242; /* readable against light panels */
+  --accent-soft: rgba(112,112,112,.10);
   --sky: #12657b;
   --sky-soft: rgba(18,101,123,.10);
   --mint: #176c48;
@@ -121,11 +121,11 @@ html.light {
   --amber-soft: rgba(133,81,12,.10);
   --rose: #a22e3a;
   --rose-soft: rgba(162,46,58,.10);
-  --fg-dim: #4c4857;
-  --fg-faint: #625d6e;
+  --fg-dim: #4c4c4c;
+  --fg-faint: #646464;
 
   --input-bg: #ffffff;
-  --input-border: #a19baa;
+  --input-border: #969696;
 
   --shadow-sm: 0 2px 8px rgba(27, 31, 39, 0.05);
   --shadow-md: 0 12px 28px -8px rgba(27, 31, 39, 0.08);
@@ -216,7 +216,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .theme-toggle-btn:hover {
-  background: rgba(105,65,198, 0.12);
+  background: rgba(112,112,112, 0.12);
   border-color: var(--accent);
   color: var(--accent);
   transform: translateY(-1px);
@@ -672,7 +672,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .button-muted:hover:not(:disabled) {
-  background: rgba(242,239,248, 0.15);
+  background: rgba(242,242,242, 0.15);
   color: var(--fg);
 }
 
@@ -774,7 +774,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   gap: 28px;
   padding: 32px 36px;
   border-radius: var(--radius-xl);
-  background: linear-gradient(135deg, rgba(105,65,198, 0.12), rgba(67, 198, 230, 0.06)), var(--panel);
+  background: linear-gradient(135deg, rgba(112,112,112, 0.12), rgba(141,168,188, 0.06)), var(--panel);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
   position: relative;
@@ -1121,7 +1121,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .status-draft {
-  background: rgba(242,239,248, 0.08);
+  background: rgba(242,242,242, 0.08);
   color: var(--fg-dim);
 }
 
@@ -1143,7 +1143,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .status-in_progress {
-  background: rgba(95, 216, 168, 0.18);
+  background: rgba(134,184,154, 0.18);
   color: var(--mint);
 }
 
@@ -1158,7 +1158,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .status-on_hold {
-  background: rgba(255, 193, 94, 0.12);
+  background: rgba(210,177,123, 0.12);
   color: var(--amber);
 }
 
@@ -1711,7 +1711,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   justify-content: space-between;
   padding: 56px clamp(32px, 5vw, 72px);
   overflow: hidden;
-  border-right: 1px solid rgba(242,239,248, 0.1);
+  border-right: 1px solid rgba(242,242,242, 0.1);
 }
 
 .story-brand {
@@ -2044,13 +2044,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .message.error {
   background: var(--rose-soft);
   color: var(--rose);
-  border: 1px solid rgba(255, 138, 122, 0.3);
+  border: 1px solid rgba(217,154,145, 0.3);
 }
 
 .message.success {
   background: var(--mint-soft);
   color: var(--mint);
-  border: 1px solid rgba(95, 216, 168, 0.3);
+  border: 1px solid rgba(134,184,154, 0.3);
 }
 
 .message button {
@@ -2291,7 +2291,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .auth-error {
   color: var(--rose);
   background: var(--rose-soft);
-  border: 1px solid rgba(255, 138, 122, 0.3);
+  border: 1px solid rgba(217,154,145, 0.3);
   padding: 12px 16px;
   border-radius: var(--radius-md);
   font-size: 13px;
@@ -2310,7 +2310,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   border-radius: var(--radius-md);
   background: var(--mint-soft);
   color: var(--mint);
-  border: 1px solid rgba(95, 216, 168, 0.3);
+  border: 1px solid rgba(134,184,154, 0.3);
   font-size: 13.5px;
   line-height: 1.5;
 }
@@ -2330,7 +2330,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   border-radius: var(--radius-md);
   background: var(--amber-soft);
   color: var(--amber);
-  border: 1px solid rgba(255, 193, 94, 0.3);
+  border: 1px solid rgba(210,177,123, 0.3);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -2456,7 +2456,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   font-weight: 600;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(242,239,248, 0.06);
+  background: rgba(242,242,242, 0.06);
   color: var(--fg-faint);
   transition: all var(--transition);
 }
@@ -2655,7 +2655,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   color: var(--accent);
 }
 .story-feature-list > div > span {
-  border-color: rgba(105,65,198, .26);
+  border-color: rgba(112,112,112, .26);
   box-shadow: none;
 }
 .story-feature-list {
@@ -3518,8 +3518,8 @@ html[data-theme="light"] .table-muted { color: var(--fg-dim); }
   --bg-2:var(--ink-surface);--bg-3:var(--ink-surface);
   --panel:var(--ink-raised);--line:var(--ink-border);--border:var(--ink-border);
   --fg:var(--ink-text);--fg-dim:var(--ink-secondary);--fg-faint:var(--ink-muted);
-  --accent:var(--ink-accent);--accent-text:var(--ink-accent);--accent-soft:rgba(196,181,253,.13);
-  --mint:#5fd8a8;--sky:#43c6e6;--amber:#ffc15e;--rose:#ff8a7a;
+  --accent:var(--ink-accent);--accent-text:var(--ink-accent);--accent-soft:rgba(196,196,196,.13);
+  --mint:#86b89a;--sky:#8da8bc;--amber:#d2b17b;--rose:#d99a91;
   background:var(--ink-surface);color:var(--ink-text);color-scheme:dark;
 }
 .app-root .sidebar {padding-block:24px;box-shadow:none;border-right:0}
@@ -3597,11 +3597,11 @@ html[data-theme="light"] .table-muted { color: var(--fg-dim); }
 .ops-pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:18px;font-size:12px;flex-wrap:wrap}
 .report-filters{display:flex;align-items:end;flex-wrap:wrap;gap:12px}.report-filters .field{flex:1 1 150px;min-width:0}
 .report-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--fg-dim);margin:18px 0}
-.report-legend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;background:#6941c6;margin-right:7px}.report-legend span:nth-child(2):before{background:#8b6be0}.report-legend .report-net-legend:before{display:none}
+.report-legend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;background:#424242;margin-right:7px}.report-legend span:nth-child(2):before{background:#909090}.report-legend .report-net-legend:before{display:none}
 .report-bars{display:grid;gap:12px;margin:0 0 24px}
 .report-month{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:12px;font-size:12px;color:var(--fg-dim)}
 .report-month>div{display:grid;gap:4px;background:var(--line);padding:4px;border-radius:4px}
-.report-month i{height:7px;border-radius:2px;background:#6941c6}.report-month i+i{background:#8b6be0}
+.report-month i{height:7px;border-radius:2px;background:#424242}.report-month i+i{background:#909090}
 .report-table td{font-variant-numeric:tabular-nums}
 @media(min-width:651px){.report-table .report-number{text-align:right}}
 .ops-metrics .report-negative,.report-table .report-negative,.report-month strong.report-negative{color:var(--negative-text)}
@@ -3751,7 +3751,7 @@ html:has(.case-intake-dialog[open]){overflow:hidden}
 }
 
 /* Shared graphite account-access panel. */
-.login-layout .login-story{padding:clamp(24px,3.3vw,46px) clamp(24px,3.6vw,54px);gap:20px;min-width:0;background:#191622;--ink-surface:#191622;--ink-raised:#2b2638;--ink-text:#faf9fc;--ink-secondary:#c7c3ce;--ink-muted:#aaa4b4;--ink-border:#393343}
+.login-layout .login-story{padding:clamp(24px,3.3vw,46px) clamp(24px,3.6vw,54px);gap:20px;min-width:0;background:#202020;--ink-surface:#202020;--ink-raised:#2c2c2c;--ink-text:#fafafa;--ink-secondary:#c7c7c7;--ink-muted:#aaaaaa;--ink-border:#404040}
 .login-layout .story-content{padding:12px 0;max-width:560px}
 .login-layout .story-tag{margin-bottom:12px}
 .login-layout .story-content h2{font-size:clamp(29px,3vw,45px);margin-bottom:12px}
@@ -3801,11 +3801,11 @@ html:has(.case-intake-dialog[open]){overflow:hidden}
   .login-layout .login-panel{padding-block:70px 32px}
 }
 
-.app-root .sidebar{--ink-surface:#191622;--ink-raised:#2b2638;--ink-border:#393343}
+.app-root .sidebar{--ink-surface:#202020;--ink-raised:#2c2c2c;--ink-border:#404040}
 
 /* Account access: clean brand panel, no illustration frame or artificial image.
    The same layout serves both sign-in and registration. */
-.login-layout .login-story{background:#191622;position:relative;isolation:isolate}
+.login-layout .login-story{background:#202020;position:relative;isolation:isolate}
 .login-layout .story-content{max-width:540px;margin-block:auto;padding-block:32px}
 .login-layout .story-tag{font:600 12px/1.5 var(--body);letter-spacing:.06em;color:var(--ink-accent);margin-bottom:20px;text-transform:uppercase}
 .login-layout .story-content h2{font-size:clamp(34px,3.5vw,52px);line-height:1.08;max-width:13em;letter-spacing:-.045em;font-weight:650}
@@ -3828,11 +3828,11 @@ html:has(.case-intake-dialog[open]){overflow:hidden}
   .login-layout .story-feature-list>div{padding-block:9px}
 }
 
-/* Graphite / violet identity: all routes consume the same theme tokens. */
-:root,html[data-theme="dark"],html.dark{--accent-soft:rgba(187,167,255,.12);--accent-glow:rgba(187,167,255,.22)}
-html[data-theme="light"],html.light{--accent-soft:rgba(105,65,198,.10);--accent-glow:rgba(105,65,198,.18)}
+/* Monochrome identity: all routes consume the same theme tokens. */
+:root,html[data-theme="dark"],html.dark{--accent-soft:rgba(187,187,187,.12);--accent-glow:rgba(187,187,187,.22)}
+html[data-theme="light"],html.light{--accent-soft:rgba(112,112,112,.10);--accent-glow:rgba(112,112,112,.18)}
 .app-root .sidebar{background:var(--ink-surface);border-inline-end:1px solid var(--ink-border)}
-.app-root .sidebar .nav-link.active{background:rgba(196,181,253,.12);color:var(--ink-accent)}
+.app-root .sidebar .nav-link.active{background:rgba(196,196,196,.12);color:var(--ink-accent)}
 .app-root .topbar{border-bottom:1px solid var(--line)}
 .app-root .metrics-grid .metric-card.metric-financial{box-shadow:inset 0 3px 0 var(--mint)}
 .app-root .metric-financial{border-block-start-color:var(--mint)}
@@ -3840,3 +3840,15 @@ html[data-theme="light"],html.light{--accent-soft:rgba(105,65,198,.10);--accent-
 .login-layout .login-panel{background:var(--bg)}
 .login-layout .login-card{background:var(--panel);border-color:var(--border)}
 .login-layout .story-content h2 em{color:var(--ink-accent)}
+
+/* A quiet, achromatic brand; semantic colors are confined to data and state. */
+:root,html[data-theme="dark"],html.dark{--accent-soft:rgba(255,255,255,.07);--accent-glow:transparent;--action-slate:#454545;--action-slate-hover:#585858}
+html[data-theme="light"],html.light{--accent-soft:rgba(0,0,0,.055);--accent-glow:transparent;--action-slate:#292929;--action-slate-hover:#404040;--accent:#424242;--accent-text:#424242}
+.app-root .sidebar .nav-link.active{background:#343434;color:#fafafa}
+.app-root .sidebar .nav-link.active::before{background:#c4c4c4}
+.app-root .metrics-grid .metric-card.metric-financial{box-shadow:none}
+.app-root .metric-financial{border-block-start-color:var(--border)}
+.login-layout .story-content h2 em{color:#bdbdbd}
+.login-layout .story-tag{color:#bdbdbd}
+.app-root .button-primary,.login-layout .login-submit{box-shadow:none;border:1px solid transparent}
+html[data-theme="dark"] .app-root .button-primary,html[data-theme="dark"] .login-layout .login-submit{border-color:#666666}
