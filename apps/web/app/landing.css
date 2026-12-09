@@ -637,7 +637,7 @@ html[data-theme="dark"] .lp .lp-btn-accent{border:1px solid #df1827}
 
 /* Restored signature scroll effects. Keep readable contrast and calm motion. */
 .lp .lp-orbit-ring{border-color:var(--border)}
-.lp .lp-orbit:focus-within .lp-coin,.lp .lp-orbit:hover .lp-coin{animation-play-state:paused}
+.lp .lp-orbit:has(:focus-visible) .lp-coin{animation-play-state:paused}
 .lp .lp-step{opacity:.65}
 .lp .lp-step.lp-on{opacity:1}
 .lp .lp-statement .lp-w{opacity:.42}

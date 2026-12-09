@@ -146,8 +146,8 @@ export default function LandingEffects(){
     const orbit=root.querySelector<HTMLElement>('#orbit');
     if(orbit){
       const chips=Array.from(orbit.querySelectorAll<HTMLElement>('.lp-chip'));
-      let angle=0,last=0,visible=true,paused=false,orbitFrame=0;
-      const isPaused=()=>paused||orbit.matches(':focus-within');
+      let angle=0,last=0,visible=true,orbitFrame=0;
+      const isPaused=()=>orbit.matches(':has(:focus-visible)');
       const place=(ts:number)=>{
         const w=orbit.clientWidth,h=orbit.clientHeight,cx=w/2,cy=h*.5;
         const rx=Math.min(w*.43,Math.max(0,(w-Math.max(...chips.map(c=>c.offsetWidth))*1.1)/2-3)),ry=h*.28;
@@ -169,9 +169,7 @@ export default function LandingEffects(){
         });
         oo.observe(orbit);cleanups.push(()=>oo.disconnect());
       }
-      const enter=()=>{paused=true};const leave=()=>{paused=false};
-      orbit.addEventListener('pointerenter',enter);orbit.addEventListener('pointerleave',leave);
-      cleanups.push(()=>{visible=false;cancelAnimationFrame(orbitFrame);orbit.removeEventListener('pointerenter',enter);orbit.removeEventListener('pointerleave',leave)});
+      cleanups.push(()=>{visible=false;cancelAnimationFrame(orbitFrame)});
     }
 
     // FAQ: keep one answer open at a time.
