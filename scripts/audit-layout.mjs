@@ -54,14 +54,10 @@ try {
             if(artwork!==0) failures.push({route,theme,width,height,artwork});
           }
           if(route==='/'){
-            const stage=page.locator('#stage-5');
-            await stage.locator('summary').click();
-            const fit=await stage.evaluate(el=>{
-              const body=el.querySelector('.lp-stage-body');
-              return {open:el.open,overflow:body.scrollWidth-body.clientWidth};
-            });
-            if(!fit.open||fit.overflow>1)failures.push({route,theme,width,height,stage:fit});
-            await stage.locator('summary').click();
+            await page.evaluate(()=>document.querySelector('#stage-5')?.scrollIntoView({behavior:'instant',block:'start'}));
+            await page.waitForFunction(()=>document.querySelector('.lp-panel[data-i="5"]')?.classList.contains('lp-on'));
+            const fit=await page.locator('.lp-panel[data-i="5"]').evaluate(el=>({overflow:el.scrollWidth-el.clientWidth}));
+            if(fit.overflow>1)failures.push({route,theme,width,height,stage:fit});
             await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
           }
           const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);

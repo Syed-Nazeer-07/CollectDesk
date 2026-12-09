@@ -134,14 +134,15 @@ async function session(email, mobile = false) {
       'Unnecessary circular floating graphics must not be displayed');
     assert.equal(await page.locator('.cdl-feature[href^="#stage-"]').count(),6,
       'Feature cards link directly to relevant stages');
-    assert.equal(await page.locator('.lp-lifecycle-stage').count(),7,
-      'All seven lifecycle stages must be available');
-    assert.equal(await page.locator('.lp-orbit').count(),0,'No continuously rotating lifecycle controls');
-    await page.locator('.cdl-feature[href="#stage-5"]').first().click();
-    await page.waitForFunction(()=>document.querySelector('#stage-5')?.hasAttribute('open'));
-    await page.locator('#stage-5').getByText('Net verified recovery',{exact:true}).waitFor();
-    await page.locator('#stage-6 summary').click();
-    await page.waitForFunction(()=>document.querySelector('#stage-6')?.hasAttribute('open')&&!document.querySelector('#stage-5')?.hasAttribute('open'));
+    assert.equal(await page.locator('.lp-orbit').count(),1,'Signature orbit must remain present');
+    assert.equal(await page.locator('.lp-chip[href^="#stage-"]').count(),7,'All orbit links must be present');
+    assert.equal(await page.locator('.lp-step').count(),7,'All scroll-driven stages must be present');
+    assert.ok(await page.locator('#statement .lp-w').count()>10,'Scroll-reveal statement must remain');
+    await page.evaluate(()=>document.querySelector('#stage-5')?.scrollIntoView({behavior:'instant',block:'start'}));
+    await page.waitForFunction(()=>document.querySelector('.lp-panel[data-i="5"]')?.classList.contains('lp-on'));
+    await page.locator('.lp-panel[data-i="5"]').getByText('Net verified recovery',{exact:true}).waitFor();
+    await page.evaluate(()=>document.querySelector('#stage-6')?.scrollIntoView({behavior:'instant',block:'start'}));
+    await page.waitForFunction(()=>document.querySelector('.lp-panel[data-i="6"]')?.classList.contains('lp-on'));
     await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
     if(mobile){
       await page.locator('.lp-mobile-nav summary').click();

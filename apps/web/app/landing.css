@@ -623,28 +623,6 @@ html[data-theme="dark"] .lp .lp-btn-accent{border:1px solid #df1827}
 .lp .cdl-step{background:transparent;border:0;border-top:1px solid var(--border);border-radius:0;padding:22px 4px}
 .lp .cdl-step:hover{border-color:var(--border)}
 .lp .cdl-steps{gap:26px}
-.lp .lp-lifecycle-list{margin-top:36px;border-top:1px solid var(--border)}
-.lp .lp-lifecycle-stage{border:0;border-bottom:1px solid var(--border);scroll-margin-top:110px}
-.lp .lp-lifecycle-stage summary{display:grid;grid-template-columns:42px minmax(130px,.7fr) minmax(0,1.2fr) 32px;gap:18px;align-items:center;cursor:pointer;list-style:none;padding:22px 8px;min-height:82px}
-.lp .lp-lifecycle-stage summary::-webkit-details-marker{display:none}
-.lp .lp-stage-index{font:500 15px var(--mono);color:var(--fg-faint)}
-.lp .lp-stage-title{display:grid;gap:3px;min-width:0}
-.lp .lp-stage-title strong{font-size:18px;line-height:1.3}
-.lp .lp-stage-title small{font-size:12px;color:var(--fg-dim)}
-.lp .lp-stage-description{font-size:14px;color:var(--fg-dim);line-height:1.6}
-.lp .lp-stage-toggle{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--border);border-radius:7px;transition:transform .18s ease,background .18s ease}
-.lp .lp-lifecycle-stage[open] .lp-stage-toggle{transform:rotate(45deg);background:var(--action-slate);color:#fff;border-color:transparent}
-.lp .lp-lifecycle-stage[open] .lp-stage-index{color:var(--accent-text)}
-.lp .lp-stage-body{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:26px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:clamp(18px,3vw,32px);margin:0 0 22px}
-.lp .lp-stage-context{min-width:0}
-.lp .lp-stage-context h3{font-size:clamp(22px,2.4vw,32px);margin:14px 0 10px}
-.lp .lp-stage-context p{font-size:14px;line-height:1.65;color:var(--fg-dim);padding:0;margin-bottom:14px}
-.lp .lp-stage-context .lp-stage-rule{border-left:2px solid var(--accent-text);padding-left:12px;margin:16px 0 0}
-.lp .lp-stage-body .lp-kv{margin:0;align-self:start;background:var(--bg-2);border-radius:8px}
-.lp .lp-stage-body .lp-kv div{min-width:0;overflow-wrap:anywhere}
-.lp .lp-stage-body .lp-kv b{min-width:0}
-.lp .lp-stage-body .lp-kv .lp-dim{text-decoration:none}
-.lp .lp-stage-body .lp-kv .lp-total b{color:var(--mint);line-height:1.25}
 .lp .lp-role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
 .lp .lp-role-grid .lp-role{display:flex;flex-direction:column;gap:18px;border-top:1px solid var(--border);border-bottom:0;padding:24px 4px}
 .lp .lp-role-grid .lp-role-ico{width:42px;height:42px;border-radius:9px}
@@ -652,7 +630,18 @@ html[data-theme="dark"] .lp .lp-btn-accent{border:1px solid #df1827}
 .lp .lp-role-grid .lp-role ul{gap:6px}
 .lp .lp-role-grid .lp-role li{border-radius:5px}
 .lp .lp-paper .lp-note{max-width:100%;margin-top:16px}
-@media(min-width:1600px){.lp .lp-hero-copy h1{font-size:clamp(80px,4vw,100px)}.lp .lp-lifecycle-list{max-width:1440px;margin-inline:auto}.lp .lp-lifecycle-stage summary{padding-block:25px}.lp .cdl-feature{padding:34px}}
-@media(max-width:900px){.lp .lp-lifecycle-stage summary{grid-template-columns:32px minmax(0,1fr) 32px;gap:10px 12px}.lp .lp-stage-description{grid-column:2;grid-row:2}.lp .lp-stage-toggle{grid-column:3;grid-row:1}.lp .lp-role-grid{grid-template-columns:1fr;gap:0}}
-@media(max-width:640px){.lp .lp-hero-copy h1{font-size:clamp(34px,8.5vw,46px)}.lp .lp-stage-body{grid-template-columns:minmax(0,1fr);gap:16px}.lp .lp-lifecycle-stage summary{padding-inline:2px}.lp .cdl-feature{min-height:0;padding:20px}.lp .cdl-steps{gap:12px}.lp .lp-stage-body .lp-kv div{font-size:13px;gap:8px;padding:12px}}
-@media(prefers-reduced-motion:reduce){.lp .lp-stage-toggle{transition:none}}
+@media(min-width:1600px){.lp .lp-hero-copy h1{font-size:clamp(80px,4vw,100px)}.lp .cdl-feature{padding:34px}}
+@media(max-width:900px){.lp .lp-role-grid{grid-template-columns:1fr;gap:0}}
+@media(max-width:640px){.lp .lp-hero-copy h1{font-size:clamp(34px,8.5vw,46px)}.lp .cdl-feature{min-height:0;padding:20px}.lp .cdl-steps{gap:12px}}
+@media(prefers-reduced-motion:reduce){}
+
+/* Restored signature scroll effects. Keep readable contrast and calm motion. */
+.lp .lp-orbit-ring{border-color:var(--border)}
+.lp .lp-orbit:focus-within .lp-coin,.lp .lp-orbit:hover .lp-coin{animation-play-state:paused}
+.lp .lp-step{opacity:.65}
+.lp .lp-step.lp-on{opacity:1}
+.lp .lp-statement .lp-w{opacity:.42}
+.lp .lp-statement .lp-w.lp-on{opacity:1}
+.lp .lp-visual .lp-kv .lp-dim{text-decoration:none}
+.lp .lp-visual .lp-kv .lp-total b{color:var(--mint)}
+@media(prefers-reduced-motion:reduce){.lp .lp-statement .lp-w,.lp .lp-step{opacity:1}.lp .lp-panel,.lp .lp-step{transition:none}}
