@@ -37,11 +37,8 @@ export default function DashboardPage(){
         </section>
         {user.role==='creditor'&&<GettingStarted user={user} dashboard={data}/>}
         {data.summary.totalCases===0&&user.role==='creditor'?<section className="panel ops-empty"><h4>No cases yet</h4><p>Use New case above to enter a fictional invoice, save a draft, or submit an overdue case for review.</p><Link className="text-link" href="/cases">View case register <ArrowRight size={15}/></Link></section>:<>
-        {user.role!=='creditor'&&<section className="ops-shortcuts" aria-label="Priority work">
-          {user.role==='admin'&&<Link href="/operations" className="panel ops-shortcut"><div><h3>Operations control</h3><p>Review pending receipts and assignment exceptions.</p></div><ArrowUpRight size={18}/></Link>}
-          <Link href="/follow-ups" className="panel ops-shortcut"><div><h3>{data.tasks?data.tasks.due+' due · '+data.tasks.scheduled+' scheduled':'Follow-up queue'}</h3><p>Prioritize internal follow-ups and assigned work.</p></div><ArrowUpRight size={18}/></Link>
-        </section>}
-        <div className="middle-grid">
+        <div className="middle-grid dashboard-priority-grid">
+          <PriorityWork data={data} role={user.role}/>
           <section className="panel status-panel">
             <div className="panel-head"><div><h3>Case status</h3><p>Choose a status to filter the register</p></div><Link href="/cases" className="text-link">All cases <ArrowRight size={15}/></Link></div>
             <div className="status-breakdown">
@@ -57,39 +54,54 @@ export default function DashboardPage(){
                 : <div className="dashboard-empty">No case activity yet. <Link href="/cases">Open the case register</Link>.</div>}
             </div>
           </section>
-          <section className="panel focus-panel">
-            <div className="panel-head"><div><h3>{user.role==='creditor'?'Your next actions':user.role==='admin'?'Operations queues':'Assigned work'}</h3></div></div>
-            {user.role!=='creditor'&&<Link href={user.role==='admin'?'/cases?status=submitted':'/cases'} className="action-row">
-              <span className="action-row-symbol"><Clock3 size={19}/></span>
-              <span><strong>{user.role==='admin'?`${data.summary.awaitingReview} case${data.summary.awaitingReview===1?'':'s'} awaiting review`:'Open assigned cases'}</strong><small>{user.role==='admin'?'Open the submitted case queue':'See all cases assigned to your operator account'}</small></span>
-              <ArrowUpRight size={18} aria-hidden="true"/>
-            </Link>}
-            {(user.role==='creditor' ? ['needs_info','draft'] : user.role==='admin' ? ['accepted','on_hold'] : ['in_progress','on_hold']).map(status=>{
-              const count=data.statusBreakdown.find(row=>row.status===status)?.count || 0;
-              if (!count) return null;
-              return <Link key={status} href={'/cases?status='+status} className="queue-link">
-                <span>{label(status)}</span><strong>{count}</strong><ArrowUpRight size={16}/>
-              </Link>;
-            })}
-            <div className="finance-totals">
-              <span>Estimated service fees</span>
-              <strong>{money(data.summary.estimatedFeesPaise)}</strong>
-              <p>Illustrative fees on verified recoveries only. No real funds are handled.</p>
-            </div>
-          </section>
         </div>
-        <section className="ops-shortcuts" aria-label="Reporting tools">
-          <Link href="/reports" className="panel ops-shortcut"><div><h3>Recovery movements</h3><p>Explore verified receipts and reversals by month, or export the period as CSV.</p></div><ArrowUpRight size={20}/></Link>
-        </section>
         {data.attention&&data.attention.overdueCount>0&&<AttentionPanel attention={data.attention} role={user.role}/>}
         <section className="panel cases-panel">
           <div className="panel-head"><div><h3>Recent cases</h3><p>Latest updates across your accessible cases</p></div><Link href="/cases" className="text-link">View all cases <ArrowRight size={15}/></Link></div>
           <CaseTable cases={data.recentCases}/>
         </section>
+        <section className="panel dashboard-report-strip" aria-label="Recovery reporting">
+          <div><span>Illustrative service fees</span><strong>{money(data.summary.estimatedFeesPaise)}</strong><small>On verified recoveries only. No real funds are handled.</small></div>
+          <Link href="/reports" className="dashboard-report-link"><span><strong>Recovery movements</strong><small>Monthly receipts, reversals and CSV reports</small></span><ArrowUpRight size={18}/></Link>
+        </section>
         </>}
       </>}
     </div>}
   </AppShell>;
+}
+
+
+/** Actual scoped counts drive the next-action queue, never fabricated urgency. */
+function PriorityWork({data,role}:{data:Dashboard;role:User['role']}){
+  const count=(status:string)=>data.statusBreakdown.find(row=>row.status===status)?.count??0;
+  const entries=role==='creditor'?[
+    {title:'Requests for more information',detail:'Respond to review requests',count:count('needs_info'),href:'/cases?status=needs_info'},
+    {title:'Unsubmitted drafts',detail:'Finish or submit saved invoices',count:count('draft'),href:'/cases?status=draft'}
+  ]:role==='admin'?[
+    {title:'Cases awaiting review',detail:'Approve, reject or request information',count:data.summary.awaitingReview,href:'/cases?status=submitted'},
+    {title:'Follow-ups due',detail:'Open the internal follow-up queue',count:data.tasks?.due,href:'/follow-ups'},
+    {title:'Cases on hold',detail:'Review paused cases',count:count('on_hold'),href:'/cases?status=on_hold'}
+  ]:[
+    {title:'Follow-ups due',detail:'Open the internal follow-up queue',count:data.tasks?.due,href:'/follow-ups'},
+    {title:'In-progress assignments',detail:'Continue work on assigned cases',count:count('in_progress'),href:'/cases?status=in_progress'},
+    {title:'Cases on hold',detail:'Review paused assignments',count:count('on_hold'),href:'/cases?status=on_hold'}
+  ];
+  const active=entries.filter(entry=>typeof entry.count==='number'&&entry.count>0);
+  const quiet=entries.filter(entry=>entry.count===0);
+  const unknown=entries.filter(entry=>entry.count===undefined);
+  return <section className="panel focus-panel dashboard-priority" aria-labelledby="priority-work-title">
+    <div className="panel-head"><div><h3 id="priority-work-title">{role==='creditor'?'Your next actions':role==='admin'?'Operations queues':'Assigned work'}</h3><p>Start with the work that needs your attention.</p></div></div>
+    {active.length===0&&<div className="priority-clear"><CheckCircle2 size={19} aria-hidden="true"/><span>{unknown.length?'No items in the available queues.':'No pending items in these queues.'}</span></div>}
+    {[...active,...quiet,...unknown].map(entry=><Link key={entry.href} href={entry.href} className={'priority-entry'+(entry.count&&entry.count>0?' priority-entry-active':'')}>
+      <span className="priority-entry-copy"><strong>{entry.title}</strong><small>{entry.detail}</small></span>
+      <span className="priority-count">{entry.count??'—'}</span><ArrowUpRight size={16} aria-hidden="true"/>
+    </Link>)}
+    <div className="priority-tools">
+      {role==='admin'&&<Link className="text-link" href="/operations">Operations control <ArrowRight size={15}/></Link>}
+      {role==='operator'&&<Link className="text-link" href="/cases">All assigned cases <ArrowRight size={15}/></Link>}
+      <Link className="text-link" href={role==='creditor'?'/cases':'/follow-ups'}>{role==='creditor'?'Open case register':'Follow-up queue'} <ArrowRight size={15}/></Link>
+    </div>
+  </section>;
 }
 
 function Stat({name,value,sub,icon,priority=false}:{name:string;value:string;sub:string;icon:React.ReactNode;priority?:boolean}){

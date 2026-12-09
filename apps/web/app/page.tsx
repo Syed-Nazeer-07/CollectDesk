@@ -58,11 +58,6 @@ const stages:Stage[]=[
     rows:[['Invoice amount','₹1,80,000'],['Net verified recovery','₹35,000','ok'],['Balance not recovered','₹1,45,000','neg'],['Case history','Full ledger kept']]}
 ];
 
-const orbitChips=[
-  {name:'Draft',color:'#9aa3b2'},{name:'Submitted',color:'var(--sky)'},{name:'Review',color:'var(--amber)'},{name:'Assigned',color:'var(--rose)'},
-  {name:'Progress',color:'var(--mint)'},{name:'Reconciliation',color:'var(--accent)'},{name:'Closed',color:'var(--fg)'}
-];
-
 const capabilities=[
   {icon:'clip',title:'Invoice case intake',copy:'Create draft cases, submit overdue invoices, and keep your case details organized.'},
   {icon:'shield',title:'Structured case review',copy:'Track review decisions, requests for more information, and case status changes.'},
@@ -87,12 +82,11 @@ const roles=[
 const faqs=[
   {q:'Does CollectDesk collect money or contact debtors?',a:'No. It is a case management workspace. It does not move money, message debtors, or process real invoices.'},
   {q:'What counts toward recovery?',a:'Only receipts an administrator has verified. Pending receipts are shown but not counted. A reversal is a separate correction entry, so history is never rewritten.'},
-  {q:'Who can create an account?',a:'Public registration creates creditor accounts, through Google or a verified email address. Administrator and operator accounts are provisioned separately.'},
+  {q:'Who can create an account?',a:'Public registration creates creditor accounts, using the registration methods enabled for this preview. Administrator and operator accounts are provisioned separately.'},
   {q:'Does a closed case mean the invoice was paid?',a:'No. Closing ends the case. The ledger still shows exactly how much was verified and how much remains outstanding.'},
   {q:'Is the data on this page real?',a:'No. Every figure, case number, and name here is illustrative sample data.'}
 ];
 
-const statement='We take overdue invoices from intake to review, assignment, and verified recovery, so every update has an owner and every number has a source.'.split(' ');
 
 function Ledger({rows}:{rows:Row[]}){
   return <div className="lp-kv">{rows.map(([l,v,vc,rc])=><div key={l} className={rc?`lp-${rc}`:undefined}><span>{l}</span><b className={vc?`lp-${vc}`:undefined}>{v}</b></div>)}</div>;
@@ -131,9 +125,9 @@ export default function LandingPage(){
       <section className="lp-hero" aria-labelledby="landing-title">
         <div className="lp-wrap">
           <div className="lp-hero-copy">
-          <span className="lp-pill"><span className="lp-dot"/>Commercial collections case management</span>
-          <h1 id="landing-title">Every overdue invoice deserves <em>a clear path to resolution.</em></h1>
-          <p className="lp-hero-sub">An organized workspace for commercial collections. Submit overdue invoices, manage review and assignment queues, and reconcile verified recoveries with a traceable case history.</p>
+          <span className="lp-pill"><span className="lp-dot"/>Commercial collections workspace · sample preview</span>
+          <h1 id="landing-title">Know what is owed. <em>Know what is recovered.</em></h1>
+          <p className="lp-hero-sub">Replace scattered invoice records, follow-ups and status updates with one shared case history. See outstanding balances and verified recoveries without losing track of who owns the next action.</p>
           <div className="lp-hero-cta">
             <Link className="lp-btn lp-btn-accent lp-btn-lg" href="/login?mode=signup">Create a creditor account <Ic n="right"/></Link>
             <a className="lp-btn lp-btn-ghost lp-btn-lg" href="#stages">See how it works <Ic n="up"/></a>
@@ -145,7 +139,7 @@ export default function LandingPage(){
           </div>
 
           </div>
-          <div className="lp-preview-label"><span className="lp-kicker">Product overview</span><span>Illustrative workspace · sample data</span></div>
+          <div className="lp-preview-label"><span className="lp-kicker">Product overview</span><span>Sample workspace · fictional invoices</span></div>
           <div className="lp-hero-stage" aria-label="Illustrative CollectDesk workspace with sample cases">
             <div className="lp-dash">
               <div className="lp-dash-top"><span className="lp-dots" aria-hidden="true"><i/><i/><i/></span><span>Workspace overview</span><span className="lp-sample">SAMPLE DATA</span></div>
@@ -169,52 +163,20 @@ export default function LandingPage(){
         </div>
       </section>
 
-      {/* ORBIT */}
-      <section className="lp-band lp-orbit-band" aria-labelledby="orbit-title">
-        <div className="lp-wrap">
-          <span className="lp-kicker">The ledger rule</span>
-          <h2 id="orbit-title">Introducing verified recovery.</h2>
-          <p className="lp-lead">Seven stages carry every case from draft to closure. Only receipts an administrator has verified ever reach your recovery total.</p>
-          <div className="lp-orbit" id="orbit" aria-label="Navigate the seven case stages">
-            <div className="lp-orbit-ring" aria-hidden="true"/>
-            <div className="lp-coin-shadow" aria-hidden="true"/>
-            <div className="lp-coin" aria-hidden="true"><div className="lp-coin-face"><Ic n="tick"/></div></div>
-            {orbitChips.map((c,i)=><a key={c.name} className="lp-chip" href={`#stage-${i}`} title={`Explore ${c.name} stage`} style={{'--c':c.color} as React.CSSProperties}>{c.name}</a>)}
-          </div>
-          <div className="lp-orbit-note">
-            <span><Ic n="check"/>Pending receipts never count</span>
-            <span><Ic n="check"/>Reversals are separate entries</span>
-            <span><Ic n="check"/>Closing is not full payment</span>
-          </div>
-        </div>
-      </section>
-
-      {/* STATEMENT + STATS */}
-      <section className="lp-band lp-statement" aria-label="What CollectDesk does">
-        <div className="lp-wrap">
-          <p id="statement">{statement.map((w,i)=><span key={i}><span className="lp-w">{w}</span>{' '}</span>)}</p>
-          <div className="lp-stats">
-            <div className="lp-stat lp-rv"><span className="lp-kicker lp-k">Lifecycle</span><strong><span data-count="7">7</span></strong><p>case stages, from draft to closed, with a status on every step.</p></div>
-            <div className="lp-stat lp-rv" style={{'--d':'.1s'} as React.CSSProperties}><span className="lp-kicker lp-k">Workspaces</span><strong><span data-count="3">3</span></strong><p>role-based views for creditors, administrators, and case operators.</p></div>
-            <div className="lp-stat lp-rv" style={{'--d':'.2s'} as React.CSSProperties}><span className="lp-kicker lp-k">Recovery totals</span><strong><span data-count="100">100</span><sup>%</sup></strong><p>built from verified receipts only. Pending ones are listed, never counted.</p></div>
-          </div>
-        </div>
-      </section>
-
       {/* CORE CAPABILITIES */}
-      <section className="lp-band" id="features" style={{paddingTop:0}} aria-labelledby="features-title">
+      <section className="lp-band lp-feature-section" id="features" aria-labelledby="features-title">
         <div className="lp-wrap">
           <div className="lp-stages-head">
             <span className="lp-kicker">Core platform</span>
-            <h2 id="features-title">All moving parts, in one workspace.</h2>
-            <p>Less back-and-forth. More clarity across submissions, decisions, and case activity.</p>
+            <h2 id="features-title">Keep the work moving.</h2>
+            <p>The case register, review queue and recovery ledger share the same record. Choose a capability to see where it fits in the workflow.</p>
           </div>
           <div className="cdl-feature-grid">
-            {capabilities.map(item=>(
-              <a className="cdl-feature" key={item.title} href="#stages" aria-label={`Explore ${item.title} in the case lifecycle`}>
+            {capabilities.map((item,index)=>(
+              <a className="cdl-feature" key={item.title} href={`#stage-${[0,2,3,5,5,4][index]}`} aria-label={`Explore ${item.title} in the case lifecycle`}>
                 <span className="cdl-feature-icon"><Ic n={item.icon} size={22}/></span>
                 <h3>{item.title}</h3>
-                <p>{item.copy}</p>
+                <p>{item.copy}</p><span className="lp-feature-link">Explore workflow <Ic n="right"/></span>
               </a>
             ))}
           </div>
@@ -226,8 +188,8 @@ export default function LandingPage(){
         <div className="lp-wrap">
           <div className="lp-stages-head">
             <span className="lp-kicker">Getting started</span>
-            <h2 id="how-title">From first sign-in to your first case.</h2>
-            <p>Customer onboarding is designed around three straightforward steps.</p>
+            <h2 id="how-title">Get started in three steps.</h2>
+            <p>Create a fictional case in a creditor workspace and follow its progress.</p>
           </div>
           <div className="cdl-steps">
             {steps.map(step=>(
@@ -241,56 +203,47 @@ export default function LandingPage(){
         </div>
       </section>
 
-      {/* STAGES */}
-      <section className="lp-band" id="stages" style={{paddingTop:0}} aria-labelledby="stages-title">
+      {/* Case walkthrough: real native controls, no automatic scrolling or moving targets. */}
+      <section className="lp-band lp-lifecycle" id="stages" aria-labelledby="stages-title">
         <div className="lp-wrap">
           <div className="lp-stages-head">
-            <span className="lp-kicker">How a case moves</span>
-            <h2 id="stages-title">From first draft to verified recovery.</h2>
-            <p>Scroll through the lifecycle. Each stage shows who acts and what the creditor sees.</p>
+            <span className="lp-kicker">Interactive walkthrough · sample data</span>
+            <h2 id="stages-title">One case. Seven decisions.</h2>
+            <p>Explore the same fictional invoice from draft to closure. Open any stage to see who acts, what changes and how the record is preserved.</p>
           </div>
-          <div className="lp-stages">
-            <div className="lp-steps">
-              {stages.map((s,i)=><div key={s.title} id={`stage-${i}`} className={i===0?'lp-step lp-on':'lp-step'} data-i={i}>
-                <span className="lp-no">STAGE {i+1} OF {stages.length}</span><h3>{s.title}</h3><p>{s.copy}</p>
-                <span className="lp-who"><Ic n={s.icon}/>{s.who}</span>
-              </div>)}
-            </div>
-            <div className="lp-visual" aria-live="polite">
-              {stages.map((s,i)=><div key={s.title} className={i===0?'lp-panel lp-on':'lp-panel'} data-i={i}>
-                <div className="lp-panel-top"><b>{s.code}</b><span className={`st st-${s.pillTone}`.split(' ').map(c=>'lp-'+c).join(' ')}>{s.pill}</span></div>
-                <h4>{s.heading}</h4><p>{s.sub}</p>
-                <div className="lp-track" aria-hidden="true">{stages.map((_,j)=><i key={j} className={j<=i?'lp-f':undefined}/>)}</div>
+          <div className="lp-lifecycle-list">
+            {stages.map((s,i)=><details key={s.title} id={`stage-${i}`} className="lp-lifecycle-stage" name="case-lifecycle" open={i===0}>
+              <summary>
+                <span className="lp-stage-index">{String(i+1).padStart(2,'0')}</span>
+                <span className="lp-stage-title"><strong>{s.title}</strong><small>{s.who}</small></span>
+                <span className="lp-stage-description">{s.copy}</span>
+                <span className="lp-stage-toggle" aria-hidden="true"><Ic n="plus"/></span>
+              </summary>
+              <div className="lp-stage-body">
+                <div className="lp-stage-context"><span className="lp-kicker">{s.code}</span><h3>{s.heading}</h3><p>{s.sub}</p><span className={`lp-st lp-st-${s.pillTone}`}>{s.pill}</span>
+                  {i===5&&<p className="lp-stage-rule">Verified receipts minus reversals determine the recovery total. Pending receipts do not count.</p>}
+                  {i===6&&<p className="lp-stage-rule">Closing a case is not the same as collecting its full balance.</p>}
+                </div>
                 <Ledger rows={s.rows}/>
-              </div>)}
-            </div>
+              </div>
+            </details>)}
           </div>
         </div>
       </section>
 
-      {/* ROLES (cream) */}
+      {/* ROLE-BASED ACCESS */}
       <section className="lp-paper lp-band" id="roles" aria-labelledby="roles-title">
         <div className="lp-wrap">
           <span className="lp-kicker">Built for collaboration</span>
           <h2 id="roles-title">The right workspace for the right people.</h2>
           <p className="lp-lead">Your account sets your permissions, so nobody picks or switches roles at sign-in.</p>
-          <div className="lp-paper-grid">
-            <div>
-              <div className="lp-roles">
-                {roles.map(r=><div key={r.title} className="lp-role lp-rv">
-                  <span className="lp-role-ico"><Ic n={r.icon}/></span>
-                  <div><h3>{r.title}</h3><p>{r.copy}</p><ul>{r.tags.map(t=><li key={t}>{t}</li>)}</ul></div>
-                </div>)}
-              </div>
-              <div className="lp-note"><Ic n="lock"/><span>Public registration creates creditor accounts only. Administrator and operator access is set up by authorized staff.</span></div>
-            </div>
-            <aside className="lp-ledger lp-rv" aria-label="Sample recovery ledger">
-              <div className="lp-ledger-head"><span>CC-1050 · RECOVERY LEDGER</span><span className="lp-sample">SAMPLE</span></div>
-              <h3>Recorded is not recovered.</h3>
-              <p>Every receipt is listed. Only verified ones count.</p>
-              <Ledger rows={[['R-01 · Receipt','+ ₹40,000','ok'],['R-02 · Pending verification','₹25,000','dim'],['R-03 · Reversal','− ₹5,000','neg'],['Net verified recovery','₹35,000','','total']]}/>
-            </aside>
+          <div className="lp-role-grid">
+            {roles.map(r=><article key={r.title} className="lp-role">
+              <span className="lp-role-ico"><Ic n={r.icon}/></span>
+              <div><h3>{r.title}</h3><p>{r.copy}</p><ul>{r.tags.map(t=><li key={t}>{t}</li>)}</ul></div>
+            </article>)}
           </div>
+          <div className="lp-note"><Ic n="lock"/><span>Public registration creates creditor accounts only. Administrator and operator access is set up by authorized staff.</span></div>
         </div>
       </section>
 

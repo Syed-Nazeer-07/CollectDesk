@@ -53,6 +53,16 @@ try {
             const artwork=await page.locator('.lp-hero-art,.lp-hero-image,.story-visual,.story-image').count();
             if(artwork!==0) failures.push({route,theme,width,height,artwork});
           }
+          if(route==='/'){
+            const stage=page.locator('#stage-5');
+            await stage.locator('summary').click();
+            const fit=await stage.evaluate(el=>{
+              const body=el.querySelector('.lp-stage-body');
+              return {open:el.open,overflow:body.scrollWidth-body.clientWidth};
+            });
+            if(!fit.open||fit.overflow>1)failures.push({route,theme,width,height,stage:fit});
+            await stage.locator('summary').click();
+          }
           const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
           if(role!=='public'&&width>=1366){
             const rail=await page.locator('.sidebar').evaluate(el=>({background:getComputedStyle(el).backgroundColor,text:getComputedStyle(el.querySelector('.nav-link')).color}));

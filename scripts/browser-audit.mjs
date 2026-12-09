@@ -94,7 +94,7 @@ async function session(email, mobile = false) {
   if (email === 'creditor@demo.collectdesk.test') {
     // Public customer onboarding must be accessible at the main URL on desktop and mobile.
     await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
-    await page.getByRole('heading', { name: /Every overdue invoice deserves/i }).waitFor();
+    await page.getByRole('heading', { name: /Know what is owed/i }).waitFor();
     const startLink = page.getByRole('link', { name: /Create a creditor account/i });
     assert.equal(await startLink.getAttribute('href'), '/login?mode=signup',
       'Landing page account creation must open the existing registration flow');
@@ -132,10 +132,17 @@ async function session(email, mobile = false) {
       'Website favicon should be present in the browser tab');
     assert.equal(await page.locator('.lp-f-orange, .lp-f-sky').count(),0,
       'Unnecessary circular floating graphics must not be displayed');
-    assert.equal(await page.locator('.cdl-feature[href="#stages"]').count(),6,
-      'Feature cards should be real links into the case lifecycle');
-    assert.equal(await page.locator('.lp-chip[href^="#stage-"]').count(),7,
-      'Rotating lifecycle labels should link to their stages');
+    assert.equal(await page.locator('.cdl-feature[href^="#stage-"]').count(),6,
+      'Feature cards link directly to relevant stages');
+    assert.equal(await page.locator('.lp-lifecycle-stage').count(),7,
+      'All seven lifecycle stages must be available');
+    assert.equal(await page.locator('.lp-orbit').count(),0,'No continuously rotating lifecycle controls');
+    await page.locator('.cdl-feature[href="#stage-5"]').first().click();
+    await page.waitForFunction(()=>document.querySelector('#stage-5')?.hasAttribute('open'));
+    await page.locator('#stage-5').getByText('Net verified recovery',{exact:true}).waitFor();
+    await page.locator('#stage-6 summary').click();
+    await page.waitForFunction(()=>document.querySelector('#stage-6')?.hasAttribute('open')&&!document.querySelector('#stage-5')?.hasAttribute('open'));
+    await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
     if(mobile){
       await page.locator('.lp-mobile-nav summary').click();
       await page.locator('.lp-mobile-nav').getByRole('link',{name:'FAQ'}).click();
