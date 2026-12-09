@@ -296,6 +296,14 @@ try {
 
   step = 'creditor login and case creation';
   const creditor = await session('creditor@demo.collectdesk.test');
+  const priority=creditor.locator('.dashboard-priority');
+  await priority.getByRole('heading',{name:'Your next actions'}).waitFor();
+  assert.equal(await priority.locator('.priority-entry').count(),2,'Creditor queue exposes both actionable case statuses');
+  assert.equal(await priority.locator('a[href="/cases?status=needs_info"]').count(),1);
+  assert.equal(await priority.locator('a[href="/cases?status=draft"]').count(),1);
+  assert.equal(await priority.locator('a[href="/follow-ups"]').count(),0,'Creditor must not receive staff actions');
+  const order=await creditor.evaluate(()=>({priority:document.querySelector('.dashboard-priority').getBoundingClientRect().top,report:document.querySelector('.dashboard-report-strip').getBoundingClientRect().top}));
+  assert.ok(order.priority<order.report,'Actionable work must precede reporting shortcuts');
   await creditor.screenshot({ path: 'browser-audit-results/creditor-dashboard.png', fullPage: true });
   step='dashboard retry after a server failure';
   const summaryPattern='**/api/v1/dashboard/summary';

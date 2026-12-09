@@ -62,6 +62,7 @@ try {
             });
             if(!fit.open||fit.overflow>1)failures.push({route,theme,width,height,stage:fit});
             await stage.locator('summary').click();
+            await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
           }
           const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
           if(role!=='public'&&width>=1366){

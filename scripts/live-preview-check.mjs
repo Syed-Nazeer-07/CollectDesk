@@ -59,7 +59,7 @@ else
   console.log('Public release:',{commit:releaseInfo.commit,version:releaseInfo.version});
 const landing=await request('/');
 assert.equal(landing.status,200,'Public customer onboarding page failed');
-assert.match(landing.body,/Every overdue invoice deserves/i,
+assert.match(landing.body,/Know what is owed/i,
   'Public homepage is missing the customer onboarding landing page');
 const login=await request('/login');
 assert.equal(login.status,200,'Public login page failed');
