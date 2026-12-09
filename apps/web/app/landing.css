@@ -645,3 +645,35 @@ html[data-theme="dark"] .lp .lp-btn-accent{border:1px solid #df1827}
 .lp .lp-visual .lp-kv .lp-dim{text-decoration:none}
 .lp .lp-visual .lp-kv .lp-total b{color:var(--mint)}
 @media(prefers-reduced-motion:reduce){.lp .lp-statement .lp-w,.lp .lp-step{opacity:1}.lp .lp-panel,.lp .lp-step{transition:none}}
+
+/* Motion system: one easing family, short controls, deliberate section reveals. */
+.lp{--lp-ease:cubic-bezier(.22,1,.36,1);--lp-control:180ms;--lp-reveal:480ms;--lp-stage:360ms}
+.lp .lp-btn,.lp .lp-nav-link,.lp .lp-chip,.lp .cdl-feature,.lp .lp-orbit-toggle{transition:background-color var(--lp-control) ease,border-color var(--lp-control) ease,color var(--lp-control) ease,box-shadow var(--lp-control) ease}
+.lp .lp-btn:active{transform:scale(.985)}
+.lp .lp-nav-pill{transition:background-color var(--lp-control) ease,border-color var(--lp-control) ease}
+.lp.lp-js .lp-rv{transform:translateY(16px);transition:opacity var(--lp-reveal) var(--lp-ease),transform var(--lp-reveal) var(--lp-ease);transition-delay:var(--d,0ms)}
+.lp.lp-js .lp-rv.lp-in{opacity:1;transform:none}
+.lp .lp-stat strong{font-variant-numeric:tabular-nums}
+.lp .lp-statement .lp-w{opacity:.54;transition:opacity 170ms ease-out}
+.lp .lp-statement .lp-w.lp-on{opacity:1}
+.lp .lp-step{transition:opacity 240ms ease-out}
+.lp .lp-panel{transform:translateY(9px);transition:opacity var(--lp-stage) var(--lp-ease),transform var(--lp-stage) var(--lp-ease)}
+.lp .lp-panel.lp-on{opacity:1;transform:none}
+.lp .lp-visual .lp-kv div{min-width:0;overflow-wrap:anywhere}
+.lp .lp-panel-top b{min-width:0;overflow-wrap:anywhere}
+.lp .lp-orbit{isolation:isolate;height:clamp(360px,45vw,490px)}
+.lp .lp-orbit-ring{left:50%;right:auto;top:50%;width:86%;height:74%;transform:translate(-50%,-50%);box-shadow:none;pointer-events:none}
+.lp .lp-coin{animation-duration:8s;animation-play-state:paused;pointer-events:none}
+.lp .lp-orbit.lp-orbit-running .lp-coin{animation-play-state:running}
+.lp .lp-chip{opacity:1;transform:translate(-50%,-50%);left:50%;top:13%;will-change:transform}
+.lp .lp-chip:nth-of-type(2){left:83%;top:27%}.lp .lp-chip:nth-of-type(3){left:91%;top:57%}
+.lp .lp-chip:nth-of-type(4){left:68%;top:83%}.lp .lp-chip:nth-of-type(5){left:32%;top:83%}
+.lp .lp-chip:nth-of-type(6){left:9%;top:57%}.lp .lp-chip:nth-of-type(7){left:17%;top:27%}
+.lp .lp-orbit-ready .lp-chip{left:0;top:0}
+.lp .lp-orbit-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:34px;border:1px solid var(--border);border-radius:6px;padding:6px 12px;font-size:12px;color:var(--fg-dim);background:var(--panel);margin-top:4px}
+.lp .lp-orbit-toggle[hidden]{display:none}
+.lp .lp-orbit-toggle:hover{color:var(--fg);background:var(--panel-hover)}
+.lp .lp-orbit-note{margin-top:18px}
+.lp summary .lp-pl{transition:transform 220ms var(--lp-ease),background-color var(--lp-control) ease}
+@media(max-width:640px){.lp .lp-orbit{height:390px}.lp .lp-coin{width:94px}.lp .lp-coin-face svg{font-size:44px}.lp .lp-chip{font-size:11px;padding:8px 10px;min-height:34px}.lp .lp-visual{height:390px}.lp .lp-panel{padding:16px}.lp .lp-visual .lp-kv div{padding:10px 11px;font-size:12px;gap:8px}}
+@media(prefers-reduced-motion:reduce){html:has(.lp){scroll-behavior:auto}.lp .lp-btn,.lp .lp-nav-link,.lp .lp-chip,.lp .cdl-feature,.lp .lp-orbit-toggle,.lp .lp-panel,.lp .lp-step,.lp .lp-statement .lp-w,.lp.lp-js .lp-rv,.lp summary .lp-pl{transition:none!important;animation:none!important}.lp .lp-statement .lp-w,.lp .lp-step{opacity:1}.lp .lp-coin{animation:none}}

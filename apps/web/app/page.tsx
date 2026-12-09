@@ -182,6 +182,7 @@ export default function LandingPage(){
             <div className="lp-coin" aria-hidden="true"><div className="lp-coin-face"><Ic n="tick"/></div></div>
             {orbitChips.map((c,i)=><a key={c.name} className="lp-chip" href={`#stage-${i}`} title={`Explore ${c.name} stage`} style={{'--c':c.color} as React.CSSProperties}>{c.name}</a>)}
           </div>
+          <button type="button" className="lp-orbit-toggle" aria-controls="orbit" aria-pressed="false" hidden>Pause animation</button>
           <div className="lp-orbit-note">
             <span><Ic n="check"/>Pending receipts never count</span>
             <span><Ic n="check"/>Reversals are separate entries</span>
@@ -196,8 +197,8 @@ export default function LandingPage(){
           <p id="statement">{statement.map((w,i)=><span key={i}><span className="lp-w">{w}</span>{' '}</span>)}</p>
           <div className="lp-stats">
             <div className="lp-stat lp-rv"><span className="lp-kicker lp-k">Lifecycle</span><strong><span data-count="7">7</span></strong><p>case stages, from draft to closed, with a status on every step.</p></div>
-            <div className="lp-stat lp-rv" style={{'--d':'.1s'} as React.CSSProperties}><span className="lp-kicker lp-k">Workspaces</span><strong><span data-count="3">3</span></strong><p>role-based views for creditors, administrators, and case operators.</p></div>
-            <div className="lp-stat lp-rv" style={{'--d':'.2s'} as React.CSSProperties}><span className="lp-kicker lp-k">Recovery totals</span><strong><span data-count="100">100</span><sup>%</sup></strong><p>built from verified receipts only. Pending ones are listed, never counted.</p></div>
+            <div className="lp-stat lp-rv" data-reveal-delay={80} style={{'--d':'80ms'} as React.CSSProperties}><span className="lp-kicker lp-k">Workspaces</span><strong><span data-count="3">3</span></strong><p>role-based views for creditors, administrators, and case operators.</p></div>
+            <div className="lp-stat lp-rv" data-reveal-delay={160} style={{'--d':'160ms'} as React.CSSProperties}><span className="lp-kicker lp-k">Recovery totals</span><strong><span data-count="100">100</span><sup>%</sup></strong><p>built from verified receipts only. Pending ones are listed, never counted.</p></div>
           </div>
         </div>
       </section>
@@ -257,8 +258,8 @@ export default function LandingPage(){
                 <span className="lp-who"><Ic n={s.icon}/>{s.who}</span>
               </div>)}
             </div>
-            <div className="lp-visual" aria-live="polite">
-              {stages.map((s,i)=><div key={s.title} className={i===0?'lp-panel lp-on':'lp-panel'} data-i={i}>
+            <div className="lp-visual" aria-label="Case stage preview">
+              {stages.map((s,i)=><div key={s.title} className={i===0?'lp-panel lp-on':'lp-panel'} data-i={i} aria-hidden={i!==0}>
                 <div className="lp-panel-top"><b>{s.code}</b><span className={`st st-${s.pillTone}`.split(' ').map(c=>'lp-'+c).join(' ')}>{s.pill}</span></div>
                 <h4>{s.heading}</h4><p>{s.sub}</p>
                 <div className="lp-track" aria-hidden="true">{stages.map((_,j)=><i key={j} className={j<=i?'lp-f':undefined}/>)}</div>

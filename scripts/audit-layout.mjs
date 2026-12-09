@@ -54,6 +54,14 @@ try {
             if(artwork!==0) failures.push({route,theme,width,height,artwork});
           }
           if(route==='/'){
+            await page.waitForFunction(()=>document.querySelector('#orbit')?.classList.contains('lp-orbit-ready'));
+            const orbitFit=await page.locator('#orbit').evaluate(el=>{
+              const r=el.getBoundingClientRect();
+              return Array.from(el.querySelectorAll('.lp-chip')).every(chip=>{
+                const c=chip.getBoundingClientRect();return c.left>=r.left-1&&c.right<=r.right+1&&c.top>=r.top-1&&c.bottom<=r.bottom+1;
+              });
+            });
+            if(!orbitFit)failures.push({route,theme,width,height,orbit:'Labels exceed orbit bounds'});
             await page.evaluate(()=>document.querySelector('#stage-5')?.scrollIntoView({behavior:'instant',block:'start'}));
             await page.waitForFunction(()=>document.querySelector('.lp-panel[data-i="5"]')?.classList.contains('lp-on'));
             const fit=await page.locator('.lp-panel[data-i="5"]').evaluate(el=>({overflow:el.scrollWidth-el.clientWidth}));
