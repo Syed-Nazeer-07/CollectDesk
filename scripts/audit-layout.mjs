@@ -55,6 +55,7 @@ try {
           }
           if(route==='/'){
             await page.waitForFunction(()=>document.querySelector('#orbit')?.classList.contains('lp-orbit-ready'));
+            await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
             const orbitFit=await page.locator('#orbit').evaluate(el=>{
               const r=el.getBoundingClientRect();
               return Array.from(el.querySelectorAll('.lp-chip')).every(chip=>{
@@ -62,6 +63,7 @@ try {
               });
             });
             if(!orbitFit)failures.push({route,theme,width,height,orbit:'Labels exceed orbit bounds'});
+            if(await page.locator('.lp-orbit-toggle').isVisible()||await page.locator('#orbit').evaluate(el=>el.classList.contains('lp-orbit-running')))failures.push({route,theme,width,height,orbit:'Reduced motion should not rotate'});
             await page.evaluate(()=>document.querySelector('#stage-5')?.scrollIntoView({behavior:'instant',block:'start'}));
             await page.waitForFunction(()=>document.querySelector('.lp-panel[data-i="5"]')?.classList.contains('lp-on'));
             const fit=await page.locator('.lp-panel[data-i="5"]').evaluate(el=>({overflow:el.scrollWidth-el.clientWidth}));

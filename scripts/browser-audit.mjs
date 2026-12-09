@@ -142,8 +142,8 @@ async function session(email, mobile = false) {
     await page.waitForFunction(()=>document.querySelector('#orbit')?.classList.contains('lp-orbit-running'));
     const orbit=page.locator('#orbit');
     const chip=orbit.locator('.lp-chip').first();
-    const before=await chip.evaluate(el=>el.style.transform);
     await orbit.hover({position:{x:10,y:10}});
+    const before=await chip.evaluate(el=>el.style.transform);
     await page.waitForFunction(value=>document.querySelector('#orbit .lp-chip')?.style.transform!==value,before);
     assert.ok(await orbit.evaluate(el=>el.classList.contains('lp-orbit-running')),'Hover must not pause orbit');
     const pause=page.getByRole('button',{name:'Pause animation',exact:true});
@@ -151,8 +151,13 @@ async function session(email, mobile = false) {
     await page.waitForFunction(()=>!document.querySelector('#orbit')?.classList.contains('lp-orbit-running'));
     await page.getByRole('button',{name:'Resume animation',exact:true}).click();
     await page.waitForFunction(()=>document.querySelector('#orbit')?.classList.contains('lp-orbit-running'));
-    await page.locator('.lp-stats').scrollIntoViewIfNeeded();
-    await page.waitForFunction(()=>Array.from(document.querySelectorAll('[data-count]')).every(el=>el.textContent===el.dataset.count),null,{timeout:5000});
+    for(const counter of await page.locator('.lp-stat [data-count]').all()){
+      await counter.scrollIntoViewIfNeeded();
+      await counter.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+      await page.waitForFunction(el=>el.textContent===el.dataset.count,await counter.elementHandle(),{timeout:5000});
+    }
+    await page.waitForFunction(()=>Array.from(document.querySelectorAll('[data-count]')).every(el=>el.textContent===el.dataset.count));
+
 
     await page.evaluate(()=>document.querySelector('#stage-5')?.scrollIntoView({behavior:'instant',block:'start'}));
     await page.waitForFunction(()=>document.querySelector('.lp-panel[data-i="5"]')?.classList.contains('lp-on'));

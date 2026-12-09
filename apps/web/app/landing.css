@@ -677,3 +677,7 @@ html[data-theme="dark"] .lp .lp-btn-accent{border:1px solid #df1827}
 .lp summary .lp-pl{transition:transform 220ms var(--lp-ease),background-color var(--lp-control) ease}
 @media(max-width:640px){.lp .lp-orbit{height:390px}.lp .lp-coin{width:94px}.lp .lp-coin-face svg{font-size:44px}.lp .lp-chip{font-size:11px;padding:8px 10px;min-height:34px}.lp .lp-visual{height:390px}.lp .lp-panel{padding:16px}.lp .lp-visual .lp-kv div{padding:10px 11px;font-size:12px;gap:8px}}
 @media(prefers-reduced-motion:reduce){html:has(.lp){scroll-behavior:auto}.lp .lp-btn,.lp .lp-nav-link,.lp .lp-chip,.lp .cdl-feature,.lp .lp-orbit-toggle,.lp .lp-panel,.lp .lp-step,.lp .lp-statement .lp-w,.lp.lp-js .lp-rv,.lp summary .lp-pl{transition:none!important;animation:none!important}.lp .lp-statement .lp-w,.lp .lp-step{opacity:1}.lp .lp-coin{animation:none}}
+
+/* Keep server-rendered orbit labels inside the frame until geometry is ready. */
+.lp .lp-orbit:not(.lp-orbit-ready) .lp-chip:nth-of-type(2),.lp .lp-orbit:not(.lp-orbit-ready) .lp-chip:nth-of-type(3){left:clamp(50%,83%,calc(100% - 72px))}
+.lp .lp-orbit:not(.lp-orbit-ready) .lp-chip:nth-of-type(6),.lp .lp-orbit:not(.lp-orbit-ready) .lp-chip:nth-of-type(7){left:clamp(72px,17%,50%)}
