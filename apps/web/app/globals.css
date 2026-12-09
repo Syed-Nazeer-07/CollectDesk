@@ -2,7 +2,7 @@
    CollectDesk — Unified Design System & Multi-Page Theme (Light & Dark)
    Aesthetic aligned with the signature CollectDesk landing page.
    Fonts: 'DM Sans' (headings and body), 'DM Mono' (tabular/codes)
-   Palette: Charcoal, off-white, muted burgundy, semantic status colors
+   Palette: Charcoal, off-white, signal red, semantic status colors
    ========================================================================== */
 
 
@@ -3841,26 +3841,26 @@ html[data-theme="light"],html.light{--accent-soft:rgba(112,112,112,.10);--accent
 .login-layout .login-card{background:var(--panel);border-color:var(--border)}
 .login-layout .story-content h2 em{color:var(--ink-accent)}
 
-/* Muted oxblood: neutral surfaces with a restrained red brand accent.
-   Destructive actions retain the separate semantic rose palette. */
+/* Signal red: crisp, saturated brand accent against neutral surfaces.
+   Keep financial and error statuses separate from primary actions. */
 :root,html[data-theme="dark"],html.dark{
-  --accent:#c58f94;--accent-hover:#d5a6aa;--accent-active:#b67d82;
-  --accent-ink:#202020;--accent-text:#c58f94;
-  --accent-soft:rgba(197,143,148,.11);--accent-glow:transparent;
-  --action-slate:#85454b;--action-slate-hover:#96555b;--ink-accent:#c58f94
+  --accent:#ff4d55;--accent-hover:#ff6970;--accent-active:#e51f32;
+  --accent-ink:#141414;--accent-text:#ff4d55;
+  --accent-soft:rgba(255,77,85,.10);--accent-glow:transparent;
+  --action-slate:#df1827;--action-slate-hover:#c81020;--ink-accent:#ff4d55
 }
 html[data-theme="light"],html.light{
-  --accent:#843e46;--accent-hover:#77383f;--accent-active:#642e34;
-  --accent-ink:#ffffff;--accent-text:#843e46;
-  --accent-soft:rgba(132,62,70,.08);--accent-glow:transparent;
-  --action-slate:#77383f;--action-slate-hover:#642e34;--ink-accent:#c58f94
+  --accent:#df1827;--accent-hover:#c81020;--accent-active:#b81120;
+  --accent-ink:#ffffff;--accent-text:#d01827;
+  --accent-soft:rgba(223,24,39,.075);--accent-glow:transparent;
+  --action-slate:#df1827;--action-slate-hover:#c81020;--ink-accent:#ff4d55
 }
-.app-root .sidebar,.login-layout .login-story{--ink-accent:#c58f94;--accent-soft:rgba(197,143,148,.12)}
-.app-root .sidebar .sidebar-nav .nav-link.active{background:#37292b;color:#e3b8bb}
-.app-root .sidebar .nav-link.active::before{background:#c58f94}
+.app-root .sidebar,.login-layout .login-story{--ink-accent:#ff4d55;--accent-soft:rgba(255,77,85,.10)}
+.app-root .sidebar .sidebar-nav .nav-link.active{background:#382324;color:#ff6970}
+.app-root .sidebar .nav-link.active::before{background:#ff4d55}
 .app-root .metrics-grid .metric-card.metric-financial{box-shadow:none}
 .app-root .metric-financial{border-block-start-color:var(--border)}
 .login-layout .story-content h2 em{color:var(--ink-accent)}
 .login-layout .story-tag{color:var(--ink-accent)}
 .app-root .button-primary,.login-layout .login-submit{box-shadow:none;border:1px solid transparent}
-html[data-theme="dark"] .app-root .button-primary,html[data-theme="dark"] .login-layout .login-submit{border-color:#a16369}
+html[data-theme="dark"] .app-root .button-primary,html[data-theme="dark"] .login-layout .login-submit{border-color:#df1827}
