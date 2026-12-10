@@ -249,7 +249,7 @@ export default function LandingPage(){
           <div className="lp-stages-head">
             <span className="lp-kicker">How a case moves</span>
             <h2 id="stages-title">From first draft to verified recovery.</h2>
-            <p>Scroll through the lifecycle. Each stage shows who acts and what the creditor sees.</p>
+            <p>Scroll through the lifecycle or use the preview arrows to explore each stage. See who acts and what changes in the case record.</p>
           </div>
           <div className="lp-stages">
             <div className="lp-steps">
@@ -259,12 +259,21 @@ export default function LandingPage(){
               </div>)}
             </div>
             <div className="lp-visual" aria-label="Case stage preview">
+              <nav className="lp-stage-controls" aria-label="Walkthrough navigation">
+                <span className="lp-stage-control-label"><span>CASE WALKTHROUGH</span><strong data-stage-current>01 / 07</strong></span>
+                <span className="lp-stage-control-actions">
+                  <a className="lp-stage-prev" href="#stage-0" aria-label="Previous stage" aria-disabled="true" tabIndex={-1}><Ic n="right"/></a>
+                  <a className="lp-stage-next" href="#stage-1" aria-label="Next stage"><Ic n="right"/></a>
+                </span>
+              </nav>
+              <div className="lp-panel-stack">
               {stages.map((s,i)=><div key={s.title} className={i===0?'lp-panel lp-on':'lp-panel'} data-i={i} aria-hidden={i!==0}>
                 <div className="lp-panel-top"><b>{s.code}</b><span className={`st st-${s.pillTone}`.split(' ').map(c=>'lp-'+c).join(' ')}>{s.pill}</span></div>
                 <h4>{s.heading}</h4><p>{s.sub}</p>
                 <div className="lp-track" aria-hidden="true">{stages.map((_,j)=><i key={j} className={j<=i?'lp-f':undefined}/>)}</div>
                 <Ledger rows={s.rows}/>
               </div>)}
+              </div>
             </div>
           </div>
         </div>

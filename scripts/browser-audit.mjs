@@ -162,8 +162,13 @@ async function session(email, mobile = false) {
     await page.evaluate(()=>document.querySelector('#stage-5')?.scrollIntoView({behavior:'instant',block:'start'}));
     await page.waitForFunction(()=>document.querySelector('.lp-panel[data-i="5"]')?.classList.contains('lp-on'));
     await page.locator('.lp-panel[data-i="5"]').getByText('Net verified recovery',{exact:true}).waitFor();
-    await page.evaluate(()=>document.querySelector('#stage-6')?.scrollIntoView({behavior:'instant',block:'start'}));
+    assert.equal(await page.locator('[data-stage-current]').innerText(),'06 / 07');
+    await page.getByRole('link',{name:'Next stage',exact:true}).click();
     await page.waitForFunction(()=>document.querySelector('.lp-panel[data-i="6"]')?.classList.contains('lp-on'));
+    assert.equal(await page.getByRole('link',{name:'Next stage',exact:true}).getAttribute('aria-disabled'),'true');
+    assert.equal(await page.locator('[data-stage-current]').innerText(),'07 / 07');
+    await page.getByRole('link',{name:'Previous stage',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector('.lp-panel[data-i="5"]')?.classList.contains('lp-on'));
     await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
     if(mobile){
       await page.locator('.lp-mobile-nav summary').click();

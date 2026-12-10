@@ -16,6 +16,21 @@ export default function LandingEffects(){
     const targets=links.map(link=>({link,id:link.hash.slice(1),element:document.getElementById(link.hash.slice(1))}));
     const steps=Array.from(root.querySelectorAll<HTMLElement>('.lp-step'));
     const panels=Array.from(root.querySelectorAll<HTMLElement>('.lp-visual .lp-panel'));
+    const preview=root.querySelector<HTMLElement>('.lp-visual');
+    const stageCount=root.querySelector<HTMLElement>('[data-stage-current]');
+    const previous=root.querySelector<HTMLAnchorElement>('.lp-stage-prev');
+    const next=root.querySelector<HTMLAnchorElement>('.lp-stage-next');
+    const setStageLink=(link:HTMLAnchorElement|null,index:number,disabled:boolean)=>{
+      if(!link)return;
+      link.href='#stage-'+index;
+      link.setAttribute('aria-disabled',String(disabled));
+      link.tabIndex=disabled?-1:0;
+    };
+    [previous,next].forEach(link=>{
+      if(!link)return;
+      const click=(event:MouseEvent)=>{if(link.getAttribute('aria-disabled')==='true')event.preventDefault()};
+      link.addEventListener('click',click);cleanups.push(()=>link.removeEventListener('click',click));
+    });
     const statement=root.querySelector<HTMLElement>('#statement');
     const words=Array.from(statement?.querySelectorAll<HTMLElement>('.lp-w')??[]);
     let activeSection='',activeStage=-1,lit=-1,scrollFrame=0;
@@ -34,7 +49,11 @@ export default function LandingEffects(){
       const line=Math.min(300,Math.max(205,vh*.38));
       let section='';
       targets.forEach(({id,element})=>{if(element&&element.getBoundingClientRect().top<=line)section=id});
-      let stage=0;steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<=line)stage=i});
+      // On stacked mobile layouts, the reading line begins below the sticky preview.
+      // Desktop keeps its existing bounded reading line and anchor position.
+      const stacked=window.innerWidth<=900&&vh>=700;
+      const stageLine=stacked?Math.min(vh-72,78+(preview?.offsetHeight??0)+36):line;
+      let stage=0;steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<=stageLine)stage=i});
       const r=statement?.getBoundingClientRect();
       const progress=r?Math.min(1,Math.max(0,(vh*.88-r.top)/(r.height+vh*.20))):1;
       const count=motion.matches?words.length:Math.round(progress*words.length);
@@ -44,6 +63,9 @@ export default function LandingEffects(){
         activeStage=stage;
         steps.forEach((s,i)=>s.classList.toggle('lp-on',i===stage));
         panels.forEach((p,i)=>{p.classList.toggle('lp-on',i===stage);p.setAttribute('aria-hidden',String(i!==stage))});
+        if(stageCount)stageCount.textContent=String(stage+1).padStart(2,'0')+' / '+String(steps.length).padStart(2,'0');
+        setStageLink(previous,Math.max(0,stage-1),stage===0);
+        setStageLink(next,Math.min(steps.length-1,stage+1),stage===steps.length-1);
       }
       if(count!==lit){lit=count;words.forEach((w,i)=>w.classList.toggle('lp-on',i<count))}
     };
