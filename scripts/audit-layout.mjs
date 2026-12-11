@@ -47,7 +47,8 @@ try {
         await page.reload({waitUntil:'domcontentloaded'});
         await page.locator(ready).first().waitFor();
         await page.waitForFunction(theme=>document.documentElement.dataset.theme===theme,theme);
-        for(const {width,height} of viewports){
+        const sizes=route==='/'?[...viewports,{width:390,height:640},{width:844,height:390},{width:1280,height:600}]:viewports;
+        for(const {width,height} of sizes){
           await page.setViewportSize({width,height});
           if(role==='public'&&['/','/login','/signup'].includes(route)){
             const artwork=await page.locator('.lp-hero-art,.lp-hero-image,.story-visual,.story-image').count();
@@ -68,6 +69,15 @@ try {
             await page.waitForFunction(()=>document.querySelector('.lp-panel[data-i="5"]')?.classList.contains('lp-on'));
             const fit=await page.locator('.lp-panel[data-i="5"]').evaluate(el=>({overflow:el.scrollWidth-el.clientWidth,verticalOverflow:el.scrollHeight-el.clientHeight}));
             if(fit.verticalOverflow>2)failures.push({route,theme,width,height,stageVertical:fit.verticalOverflow});
+            const arrangement=await page.locator('.lp-stages').evaluate(el=>{
+              const card=el.querySelector('.lp-visual').getBoundingClientRect();
+              const stage=el.querySelector('#stage-5').getBoundingClientRect();
+              const heading=el.querySelector('#stage-5 h3').getBoundingClientRect();
+              return {columns:getComputedStyle(el).gridTemplateColumns.split(' ').length,overlap:card.left<heading.right&&card.right>heading.left&&card.bottom>heading.top&&card.top<heading.bottom,stageTop:stage.top,cardBottom:card.bottom};
+            });
+            if(width>=600&&width<=900&&width>height&&arrangement.columns!==2)failures.push({route,theme,width,height,layout:'Landscape preview must use two columns'});
+            if(arrangement.overlap)failures.push({route,theme,width,height,layout:'Preview covers the active stage heading'});
+
             if(fit.overflow>1)failures.push({route,theme,width,height,stage:fit});
             await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
           }

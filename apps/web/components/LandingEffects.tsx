@@ -51,8 +51,11 @@ export default function LandingEffects(){
       targets.forEach(({id,element})=>{if(element&&element.getBoundingClientRect().top<=line)section=id});
       // On stacked mobile layouts, the reading line begins below the sticky preview.
       // Desktop keeps its existing bounded reading line and anchor position.
-      const stacked=window.innerWidth<=900&&vh>=700;
-      const stageLine=stacked?Math.min(vh-72,78+(preview?.offsetHeight??0)+36):line;
+      const stacked=window.matchMedia('(max-width:900px) and (orientation:portrait)').matches||
+        window.matchMedia('(max-width:599px)').matches;
+      // Use the actual sticky card height, including controls, for short portrait windows.
+      const stickyTop=stacked&&preview?parseFloat(getComputedStyle(preview).top)||78:78;
+      const stageLine=stacked?Math.min(vh-48,stickyTop+(preview?.offsetHeight??0)+28):line;
       let stage=0;steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<=stageLine)stage=i});
       const r=statement?.getBoundingClientRect();
       const progress=r?Math.min(1,Math.max(0,(vh*.88-r.top)/(r.height+vh*.20))):1;
