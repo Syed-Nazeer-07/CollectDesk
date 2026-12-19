@@ -1,40 +1,48 @@
 <div align="center">
+  <img src="apps/web/app/icon.svg" width="72" alt="CollectDesk logo" />
 
-<img src="apps/web/app/icon.svg" width="64" height="64" alt="CollectDesk logo">
-
-# CollectDesk
-
-**A role-based commercial collections workspace**
-
-Case intake, review, team operations and verified recovery reporting — built around a transactional ledger.
-
-[Live application](https://collectdesk.onrender.com/) · [Sign in](https://collectdesk.onrender.com/login) · [Architecture](docs/ARCHITECTURE.md) · [Setup](docs/DEVELOPMENT.md)
-
-[![CI](https://github.com/Syed-Nazeer-07/CollectDesk/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Syed-Nazeer-07/CollectDesk/actions/workflows/ci.yml)
-
-Next.js 16 · React 19 · TypeScript · Express 5 · MongoDB
-
+  <h1>CollectDesk</h1>
+  <p><strong>A collections operations workspace built around a transactional ledger.</strong></p>
+  <p>Manage fictional overdue invoices from creditor intake to operator follow-up and verified recovery reporting.</p>
+  <p><a href="https://collectdesk.onrender.com/">Hosted preview</a> &nbsp;·&nbsp; <a href="#run-locally">Local setup</a> &nbsp;·&nbsp; <a href="docs/ARCHITECTURE.md">Architecture</a> &nbsp;·&nbsp; <a href="#verification">Verification</a></p>
+  <p><sub>Next.js · React · TypeScript · Express · MongoDB</sub></p>
+  <a href="https://github.com/Syed-Nazeer-07/CollectDesk/actions/workflows/ci.yml"><img alt="Main branch CI" src="https://github.com/Syed-Nazeer-07/CollectDesk/actions/workflows/ci.yml/badge.svg?branch=main" /></a>
 </div>
 
-> **Portfolio and technical evaluation only.** Use fictional records. CollectDesk does not process payments or contact debtors. Do not upload real invoices, identities or financial information. The free hosted preview may take time to wake.
+---
 
-## Product
+> [!IMPORTANT]
+> Portfolio and technical evaluation only. Use fictional records. CollectDesk does not process payments or contact debtors. Do not upload real invoices, identities or financial information. The free hosted preview may take time to wake.
 
-CollectDesk centralizes the workflow for an overdue fictional invoice, from creditor submission to administrator review and operator follow-up. Verified receipts and reversals determine recovery totals; closing a case does not imply full repayment.
+## How it works
+
+A case begins with a creditor's overdue fictional invoice, proceeds through administrator review and assignment, and is worked by an operator. Verified receipts and reversals determine recovery totals; closing a case does not imply full repayment.
+
+```mermaid
+flowchart LR
+  C[Creditor intake] --> R[Administrator review]
+  R --> A[Operator assignment]
+  A --> F[Case follow-up]
+  F --> L[Receipt verification and ledger]
+  L --> P[Recovery reporting]
+```
 
 | Workspace | Responsibilities |
 | --- | --- |
-| Creditor | Create and restore drafts, submit overdue invoices, respond to review requests, track shared activity and export company cases. |
-| Administrator | Review cases, assign operators, verify or reject sample receipts, reconcile ledger entries, manage staff and support. |
-| Operator | Work assigned cases, schedule internal follow-ups, and record shared or private case updates. |
+| Creditor | Create and restore drafts, submit cases, respond to review requests, track shared activity and export company cases |
+| Administrator | Review submissions, assign operators, verify or reject sample receipts, reconcile ledger entries, manage staff and support |
+| Operator | Work assigned cases, schedule internal follow-ups, and record shared or private updates |
 
-### Key features
+## Engineering highlights
 
-- Responsive dashboard, case register, modal intake, and light/dark/system appearance.
-- Server-side case search, filtering, sorting, pagination and scoped CSV exports.
-- Integer-paise accounting, transaction-backed mutations, audit history and receipt reversals.
-- Role- and organization-scoped access, revocable sessions, and optional identity/email providers.
-- Recovery reports, follow-up queues, notification history, and operational health views.
+| Design choice | Why it matters |
+| --- | --- |
+| Transaction-backed ledger | Case and receipt mutations commit with audit records; reversals preserve accounting history |
+| Integer-paise accounting | Avoids floating-point rounding in stored currency values |
+| Server-side authorization | Role and organization scopes are enforced independently of the frontend |
+| Case register | Server-side search, filtering, sorting, pagination and scoped CSV exports |
+| Operational workspace | Recovery reports, follow-up queues, notifications, revocable sessions and optional identity/email providers |
+| Responsive interface | Dashboard, modal intake, and light/dark/system appearance |
 
 ## Architecture
 
@@ -76,7 +84,7 @@ Open [localhost:3000](http://localhost:3000). The fictional fixture includes cre
 
 ## Verification
 
-Latest verified application revision at the time of this documentation update: [`2dccf35`](https://github.com/Syed-Nazeer-07/CollectDesk/commit/2dccf35ad72a77086781115c070a48562dadef46), deployed November 28, 2026.
+Historical verified application release (not a claim about later commits): [`2dccf35`](https://github.com/Syed-Nazeer-07/CollectDesk/commit/2dccf35ad72a77086781115c070a48562dadef46), deployed November 28, 2026.
 
 | Check | Result |
 | --- | --- |
