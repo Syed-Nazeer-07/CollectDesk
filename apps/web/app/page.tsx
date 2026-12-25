@@ -5,6 +5,7 @@ import BrandMark from '../components/BrandMark';
 import {ThemeToggle} from '../components/ThemeProvider';
 import {ArrowDown, ArrowRight, ArrowUpRight, BookOpenCheck, BriefcaseBusiness, ChartNoAxesCombined,
   Check, ClipboardCheck, Clock3, LockKeyhole, Menu, Plus, ShieldCheck, Users} from 'lucide-react';
+import InvoiceStory from '../components/InvoiceStory';
 import CasePreview from '../components/CasePreview';
 import './landing.css';
 
@@ -102,6 +103,7 @@ export default function LandingPage(){
       <nav className="lp-nav-pill" aria-label="Main navigation">
         <Brand/>
         <div className="lp-links">
+          <a className="lp-nav-link" href="#preview">Demo</a>
           <a className="lp-nav-link" href="#features">Features</a>
           <a className="lp-nav-link" href="#stages">Lifecycle</a>
           <a className="lp-nav-link" href="#roles">Roles</a>
@@ -110,6 +112,7 @@ export default function LandingPage(){
         <details className="lp-mobile-nav">
           <summary aria-label="Menu"><Menu size={21}/></summary>
           <div>
+            <a href="#preview">Demo</a>
             <a href="#features">Features</a>
             <a href="#stages">Lifecycle</a>
             <a href="#roles">Roles</a>
@@ -125,28 +128,36 @@ export default function LandingPage(){
     </header>
 
     <main id="main-content" tabIndex={-1}>
-      {/* HERO */}
       <section className="lp-hero" aria-labelledby="landing-title">
-        <div className="lp-wrap">
-          <div className="lp-hero-copy">
-            <h1 id="landing-title">Know what is owed<span>.</span></h1>
-            <div className="lp-intro">
-              <p>Manage overdue invoices, assign follow-ups and trace every recovery back to a verified receipt.</p>
-              <div className="lp-actions">
-                <Link className="lp-btn lp-btn-accent" href="/login?mode=signup">Get started <Ic n="up"/></Link>
-                <a className="lp-btn lp-btn-ghost" href="#stages">See how it works <ArrowDown size={17}/></a>
-              </div>
+        <div className="lp-wrap lp-hero-copy">
+          <div className="lp-intro">
+            <div className="lp-category">Invoice collections</div>
+            <h1 id="landing-title">
+              <span>Every invoice,</span>{' '}
+              <em>accounted for.</em>
+            </h1>
+            <p>Give every overdue invoice an owner. Track follow-ups, verify receipts and see what’s still outstanding.</p>
+            <div className="lp-actions">
+              <Link className="lp-btn lp-btn-accent" href="/login?mode=signup">Get started <Ic n="up"/></Link>
+              <a className="lp-btn lp-btn-ghost" href="#preview">Explore demo <ArrowDown size={17}/></a>
             </div>
           </div>
-          <div className="lp-hero-stage">
-            <svg className="lp-engraving" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true">
-              {Array.from({length: 54}, (_, i) => (
-                <path key={i} d={`M-10 ${50+i*8} C190 ${50+i*2} 230 ${610-i*6} 600 ${360-i*4} S970 ${-150+i*13} 1210 ${115+i*7}`}/>
-              ))}
-            </svg>
+          <InvoiceStory/>
+        </div>
+      </section>
+
+      <section id="preview" className="lp-preview" aria-labelledby="preview-title">
+        <div className="lp-wrap">
+          <div className="lp-preview-head lp-rv">
+            <div>
+              <span className="lp-kicker">Interactive demo</span>
+              <h2 id="preview-title">Know what is owed.</h2>
+            </div>
+            <p>Pick a sample invoice to see how verified receipts and reversals change its balance.</p>
+          </div>
+          <div className="lp-hero-stage lp-rv">
             <CasePreview/>
           </div>
-          <p className="lp-legal">Select a case to explore its ledger. This preview uses fictional invoices only.</p>
         </div>
       </section>
 
@@ -179,17 +190,17 @@ export default function LandingPage(){
       {/* CORE CAPABILITIES */}
       <section className="lp-band lp-feature-section" id="features" aria-labelledby="features-title">
         <div className="lp-wrap">
-          <div className="lp-stages-head">
+          <div className="lp-stages-head lp-rv">
             <span className="lp-kicker">Core platform</span>
-            <h2 id="features-title">One record for every invoice.</h2>
-            <p>Choose a feature to see it in the case walkthrough.</p>
+            <h2 id="features-title">From overdue to resolved.</h2>
+            <p>Explore each step with the same sample invoice.</p>
           </div>
           <div className="cdl-feature-grid">
             {capabilities.map((item,index)=>(
-              <a className="cdl-feature" key={item.title} href={`#stage-${[0,2,3,5,5,4][index]}`} aria-label={`Explore ${item.title} in the case lifecycle`}>
+              <a className="cdl-feature lp-rv" key={item.title} href={`#stage-${[0,2,3,5,5,4][index]}`} aria-label={`Explore ${item.title} in the case lifecycle`}>
                 <span className="cdl-feature-icon"><Ic n={item.icon} size={22}/></span>
                 <h3>{item.title}</h3>
-                <p>{item.copy}</p><span className="lp-feature-link">Explore workflow <Ic n="right"/></span>
+                <p>{item.copy}</p><span className="lp-feature-link">See stage <Ic n="right"/></span>
               </a>
             ))}
           </div>
@@ -199,7 +210,7 @@ export default function LandingPage(){
       {/* STAGES */}
       <section className="lp-band" id="stages" aria-labelledby="stages-title">
         <div className="lp-wrap">
-          <div className="lp-stages-head">
+          <div className="lp-stages-head lp-rv">
             <span className="lp-kicker">How a case moves</span>
             <h2 id="stages-title">Follow one case from draft to close.</h2>
             <p>Scroll through the lifecycle or use the preview arrows to explore each stage. See who acts and what changes in the case record.</p>
@@ -239,7 +250,7 @@ export default function LandingPage(){
           <h2 id="roles-title">Who can do what?</h2>
           <p className="lp-lead">Each role has a different view of the same case.</p>
           <div className="lp-role-grid">
-            {roles.map(r=><article key={r.title} className="lp-role">
+            {roles.map(r=><article key={r.title} className="lp-role lp-rv">
               <span className="lp-role-ico"><Ic n={r.icon}/></span>
               <div><h3>{r.title}</h3><p>{r.copy}</p><ul>{r.tags.map(t=><li key={t}>{t}</li>)}</ul></div>
             </article>)}
@@ -251,14 +262,14 @@ export default function LandingPage(){
       {/* CUSTOMER ONBOARDING */}
       <section className="lp-band" id="how-it-works" aria-labelledby="how-title">
         <div className="lp-wrap">
-          <div className="lp-stages-head">
+          <div className="lp-stages-head lp-rv">
             <span className="lp-kicker">Getting started</span>
             <h2 id="how-title">Get started in three steps.</h2>
             <p>Use fictional information only. CollectDesk does not contact debtors or process payments.</p>
           </div>
           <div className="cdl-steps">
             {steps.map(step=>(
-              <div className="cdl-step" key={step.number}>
+              <div className="cdl-step lp-rv" key={step.number}>
                 <span className="cdl-step-number">{step.number}</span>
                 <h3>{step.title}</h3>
                 <p>{step.copy}</p>
@@ -277,7 +288,7 @@ export default function LandingPage(){
               {faqs.map((f,i)=><details key={f.q} open={i===0}><summary>{f.q}<span className="lp-pl"><Ic n="plus"/></span></summary><p>{f.a}</p></details>)}
             </div>
           </div>
-          <div className="lp-cta">
+          <div className="lp-cta lp-rv">
             <div><h2>Try your first case.</h2><p>Explore the workspace with a fictional overdue invoice.</p></div>
             <div className="lp-cta-actions">
               <Link className="lp-btn lp-btn-accent lp-btn-lg" href="/login?mode=signup">Create a creditor account <Ic n="right"/></Link>

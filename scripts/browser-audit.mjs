@@ -98,6 +98,17 @@ async function session(email, mobile = false) {
     const startLink = page.getByRole('link', { name: /Create a creditor account/i });
     assert.equal(await startLink.getAttribute('href'), '/login?mode=signup',
       'Landing page account creation must open the existing registration flow');
+    const story = page.getByRole('group',{name:'Sample invoice walkthrough'});
+    await page.waitForFunction(()=>document.querySelector('.invoice-story')?.dataset.playing==='true');
+    await story.getByRole('button',{name:'Pause invoice walkthrough'}).click();
+    await story.getByRole('button',{name:'Verified',exact:true}).click();
+    assert.equal(await story.getAttribute('data-step'),'2');
+    assert.equal(await story.getAttribute('data-playing'),'false');
+    await story.getByRole('button',{name:'Play invoice walkthrough'}).click();
+    await page.waitForFunction(()=>document.querySelector('.invoice-story')?.dataset.step==='0');
+    await page.getByRole('link',{name:'Explore demo'}).click();
+    await page.waitForURL(/#preview$/);
+    await page.waitForFunction(()=>document.querySelector('.invoice-story')?.dataset.playing==='false');
     const sample = page.getByRole('group', {name:'Interactive sample workspace'});
     const ledger = sample.locator('#sample-ledger');
     await page.waitForFunction(()=>document.querySelector('.lp-motion-ready'));
