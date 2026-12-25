@@ -98,6 +98,22 @@ async function session(email, mobile = false) {
     const startLink = page.getByRole('link', { name: /Create a creditor account/i });
     assert.equal(await startLink.getAttribute('href'), '/login?mode=signup',
       'Landing page account creation must open the existing registration flow');
+    const sample = page.getByRole('group', {name:'Interactive sample workspace'});
+    const ledger = sample.locator('#sample-ledger');
+    await page.waitForFunction(()=>document.querySelector('.lp-motion-ready'));
+    for (const [invoice, outstanding, recovered] of [
+      ['INV-213','₹28,000','₹54,000'],
+      ['INV-214','₹48,000','₹0'], // Pending receipts carry no credit.
+      ['INV-215','₹0','₹96,000'],
+      ['INV-212','₹1,45,000','₹35,000'], // Verified less reversals.
+    ]) {
+      const row = sample.getByRole('button',{name:new RegExp(invoice)});
+      await row.click();
+      await ledger.getByText(invoice,{exact:true}).waitFor();
+      assert.equal(await row.getAttribute('aria-pressed'),'true');
+      assert.equal(await row.locator('strong').innerText(),outstanding);
+      assert.equal(await ledger.locator('.sample-summary strong').innerText(),recovered);
+    }
     assert.equal(await page.locator('.cdl-feature').count(), 6,
       'Landing page should explain the core product capabilities');
     await page.getByRole('heading',{name:'Monthly recovery reports'}).waitFor();
