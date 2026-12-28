@@ -55,16 +55,14 @@ try {
             if(artwork!==0) failures.push({route,theme,width,height,artwork});
           }
           if(route==='/'){
-            await page.waitForFunction(()=>document.querySelector('#orbit')?.classList.contains('lp-orbit-ready'));
             await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-            const orbitFit=await page.locator('#orbit').evaluate(el=>{
+            const deskFit=await page.locator('.lp-desk').evaluate(el=>{
               const r=el.getBoundingClientRect();
-              return Array.from(el.querySelectorAll('.lp-chip')).every(chip=>{
-                const c=chip.getBoundingClientRect();return c.left>=r.left-1&&c.right<=r.right+1&&c.top>=r.top-1&&c.bottom<=r.bottom+1;
+              return Array.from(el.querySelectorAll('button')).every(button=>{
+                const b=button.getBoundingClientRect();return b.left>=r.left-1&&b.right<=r.right+1&&button.scrollWidth<=button.clientWidth+1;
               });
             });
-            if(!orbitFit)failures.push({route,theme,width,height,orbit:'Labels exceed orbit bounds'});
-            if(await page.locator('.lp-orbit-toggle').isVisible()||await page.locator('#orbit').evaluate(el=>el.classList.contains('lp-orbit-running')))failures.push({route,theme,width,height,orbit:'Reduced motion should not rotate'});
+            if(!deskFit)failures.push({route,theme,width,height,desk:'Controls exceed the verification desk'});
             await page.evaluate(()=>document.querySelector('#stage-5')?.scrollIntoView({behavior:'instant',block:'start'}));
             await page.waitForFunction(()=>document.querySelector('.lp-panel[data-i="5"]')?.classList.contains('lp-on'));
             const fit=await page.locator('.lp-panel[data-i="5"]').evaluate(el=>({overflow:el.scrollWidth-el.clientWidth,verticalOverflow:el.scrollHeight-el.clientHeight}));

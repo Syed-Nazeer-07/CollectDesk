@@ -82,19 +82,6 @@ html.light .lp { --sheet:#fbfcfd; --signal:#27507d; --wash:#e9f0f8; --base:#2750
 .lp #statement {font-size:clamp(34px,3.6vw,60px); line-height:1.13; letter-spacing:-.055em; font-weight:600; color:var(--fg); margin-bottom:24px}
 .lp .lp-w {transition:color .24s}
 .lp.lp-motion-ready .lp-w:not(.lp-on) {color:var(--fg-faint)}
-.lp .lp-orbit {position:relative; height:clamp(290px,27vw,425px); display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:8px}
-.lp .lp-orbit-ring,.lp .lp-coin {position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); border-radius:50%}
-.lp .lp-orbit-ring {border:1px dashed var(--border)}
-.lp .lp-coin {display:none; background:var(--base); color:white; width:clamp(66px,7vw,105px); aspect-ratio:1; box-shadow:inset 0 0 0 7px #ffffff1f,var(--shadow-md); place-items:center}
-.lp .lp-orbit-ready .lp-coin {display:grid}
-.lp .lp-coin-face {display:flex}
-.lp .lp-coin svg {width:38px; height:38px; stroke-width:2.6}
-.lp .lp-chip {display:flex; align-items:center; gap:8px; font-size:14px; padding:9px 15px; font-weight:600; border-radius:30px; background:var(--panel); border:1px solid var(--border); box-shadow:var(--shadow-sm)}
-.lp .lp-chip::before {content:''; background:var(--c); border-radius:50%; width:7px; height:7px}
-.lp .lp-orbit-ready .lp-chip {position:absolute; left:0; top:0}
-.lp .lp-chip:hover {border-color:var(--signal)}
-.lp .lp-orbit-toggle {display:block; margin:auto; font-size:13px; color:var(--fg-dim); text-decoration:underline; text-underline-offset:4px; padding:10px}
-.lp .lp-orbit-toggle[hidden] {display:none}
 .lp .lp-stats,.lp .cdl-feature-grid,.lp .cdl-steps,.lp .lp-role-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 4%; margin-top:clamp(34px,4vw,74px)}
 .lp .lp-stats {padding-top:42px; border-top:1px solid var(--border)}
 .lp .lp-stat strong {display:block; font-size:clamp(52px,5vw,86px); line-height:1; margin-bottom:12px; letter-spacing:-.06em}
@@ -154,13 +141,6 @@ html.light .lp { --sheet:#fbfcfd; --signal:#27507d; --wash:#e9f0f8; --base:#2750
 .lp #faq details p {margin-top:14px}
 .lp .lp-pl {display:flex; transition:transform .2s}
 .lp #faq details[open] .lp-pl {transform:rotate(45deg)}
-.lp .lp-cta {margin-top:var(--space); padding:clamp(26px,4vw,68px); display:flex; align-items:center; justify-content:space-between; gap:32px; border-radius:20px; background:#182a44; color:#fff}
-.lp .lp-cta h2 {font-size:clamp(34px,3.7vw,64px); color:white}
-.lp .lp-cta p {margin-top:12px; color:#c3d0e2}
-.lp .lp-cta .lp-btn-ghost {border-color:#56709a}
-.lp .lp-cta .lp-btn-ghost:hover {background:#24395a}
-.lp .lp-cta .lp-btn-accent {background:#fff; color:#182a44}
-.lp .lp-cta .lp-btn-accent:hover {background:#e4ebf5}
 .lp .lp-foot {border-top:1px solid var(--line); padding:56px 0 32px; font-size:15px}
 .lp .lp-foot-cols {display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:32px; margin-bottom:56px}
 .lp .lp-foot-cols p {max-width:33ch; margin-top:16px}
@@ -175,7 +155,6 @@ html.light .lp { --sheet:#fbfcfd; --signal:#27507d; --wash:#e9f0f8; --base:#2750
   .lp .lp-btn {font-size:15px; padding:0 16px; gap:10px}
   .lp .lp-rule,.lp .lp-stages,.lp .lp-faq-grid {gap:4%}
   .lp .lp-actions {gap:8px}
-  .lp .lp-cta {flex-direction:column; align-items:start}
 }
 @media(max-width:900px) {
   .lp .lp-nav-pill {height:64px}
@@ -186,10 +165,8 @@ html.light .lp { --sheet:#fbfcfd; --signal:#27507d; --wash:#e9f0f8; --base:#2750
   .lp .lp-hero-stage {padding:28px 3%}
   .lp .sample-list,.lp .sample-detail {padding:18px}
   .lp .sample-list button {padding:14px 10px; gap:8px}
-  .lp .lp-chip {font-size:12px; padding:8px 10px}
   .lp .cdl-feature-grid {grid-template-columns:1fr 1fr}
   .lp .lp-rule {grid-template-columns:1fr; gap:22px}
-  .lp .lp-rule>div:last-child {width:min(100%,560px); margin:auto}
   .lp .lp-foot-cols {grid-template-columns:repeat(3,1fr)}
   .lp .lp-foot-cols>div:first-child {grid-column:1/-1}
 }
@@ -262,7 +239,6 @@ html.light .lp { --sheet:#fbfcfd; --signal:#27507d; --wash:#e9f0f8; --base:#2750
   .lp .sample-list button {font-size:13px}
   .lp .sample-head h2 {font-size:18px}
   .lp .sample-gauge {font-size:16px}
-  .lp .lp-chip {font-size:11px; padding:7px 9px; gap:5px}
 }
 @media(max-width:380px) {
   .lp .sample-list button svg:first-child {display:none}
@@ -275,101 +251,215 @@ html.light .lp { --sheet:#fbfcfd; --signal:#27507d; --wash:#e9f0f8; --base:#2750
   .lp * {transition:none !important}
 }
 
-/* Cover and invoice player */
+/* Hero: centred headline over a live verification desk. */
+.lp :is(h1,h2) {font-family:'Manrope',var(--display); font-weight:800}
 .lp .lp-hero {overflow:clip; position:relative; isolation:isolate}
-.lp .lp-hero-copy {min-height:clamp(610px,49vw,840px); display:grid; grid-template-columns:50% 50%; align-items:center; padding-block:3vw 5vw}
-.lp .lp-intro {position:relative; z-index:1}
-.lp .lp-hero h1 {font:700 min(6.2vw,104px)/1.02 var(--display); letter-spacing:-.052em; margin-left:-.04em}
-.lp .lp-hero h1>* {display:block; white-space:nowrap}
-.lp .lp-intro p {font-size:clamp(18px,1.48vw,24px); line-height:1.48; max-width:39ch; letter-spacing:-.02em; margin:28px 6% 34px 0}
+.lp .lp-hero-copy {display:flex; flex-direction:column; align-items:center; gap:clamp(28px,2.8vw,48px); padding-block:clamp(32px,3.2vw,72px) clamp(44px,5vw,80px)}
+.lp .lp-intro {text-align:center; display:flex; flex-direction:column; align-items:center}
+.lp .lp-hero h1 {font-size:clamp(44px,6.9vw,128px); line-height:1; letter-spacing:-.055em}
+.lp .lp-hero h1>* {display:block}
+.lp .lp-hero h1>*+* {color:var(--signal)}
+.lp .lp-intro p {font-size:clamp(17px,1.4vw,22px); line-height:1.55; max-width:50ch; margin:18px 0 24px}
 .lp .lp-btn svg,.lp .lp-feature-link svg {transition:transform .28s}
 .lp .lp-btn-accent:hover svg {transform:translate(2px,-2px)}
 .lp .lp-btn-ghost:hover svg {transform:translateY(3px)}
-.lp .invoice-story {width:100%; max-width:740px; justify-self:end; position:relative; container-type:inline-size}
-.lp .file-scene {position:relative; width:100%; aspect-ratio:1.18; perspective:125cqw; color:#211e1d; user-select:none}
-.lp .file-shadow {position:absolute; width:72%; left:16%; height:8%; bottom:5%; border-radius:50%; background:#1a2a4533; filter:blur(2.1cqw); transform:rotate(-4deg)}
-html.dark .lp .file-shadow {background:#000a}
-.lp .file-tilt {position:absolute; inset:0; transform:var(--tilt,rotateX(0deg)); transition:transform .42s ease-out; transform-style:preserve-3d}
-.lp .file-stack {position:absolute; inset:0; transform:rotate(-6deg) rotateY(-12deg) rotateX(4deg); animation:cd-drift 6s ease-in-out infinite; transform-style:preserve-3d}
-.lp .file-stack>* {position:absolute; transform-origin:center bottom}
-.lp .file-back {inset:35% 13% 11% 14%; background:#1d3557; border-radius:3cqw; box-shadow:0 2cqw 4cqw #0b16283d}
-.lp .file-back::before {content:""; position:absolute; left:0; top:-8%; width:40%; height:21%; background:#1d3557; border-radius:3cqw 2cqw 0 0; transform:skew(16deg)}
-.lp .file-paper {bottom:18%; left:23%; width:55%; height:65%; border-radius:1.55cqw; padding:4cqw; background:#fdfdfc; border:1px solid #1b293d24; box-shadow:0 .3cqw .6cqw #10203a1f,0 2cqw 5cqw #10203a1f; transition:transform .95s cubic-bezier(.22,.8,.25,1)}
-.lp .file-paper:not(.paper-main) {bottom:26%; height:55%}
-.lp .file-paper i {display:block; height:1cqw; margin:2.7cqw 0; background:#dedbd6; border-radius:1cqw}
-.lp .paper-left {transform:translate3d(-6%,11%,.5cqw) rotate(-9deg)}
-.lp .paper-right {transform:translate3d(7%,10%,1cqw) rotate(13deg)}
-.lp .paper-main {transform:translate3d(0,0,1.5cqw) rotate(2deg); font-size:2.45cqw; line-height:1.2}
-.lp .invoice-code,.lp .invoice-receipt {display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); letter-spacing:.015em}
-.lp .invoice-bars {height:3.4cqw; width:12cqw; background:repeating-linear-gradient(90deg,#211e1d 0 .23cqw,transparent .23cqw .6cqw,#211e1d .6cqw 1.2cqw,transparent 1.2cqw 1.45cqw,#211e1d 1.45cqw 1.6cqw,transparent 1.6cqw 2.05cqw)}
-.lp .paper-main strong {display:block; font-size:5.85cqw; letter-spacing:-.055em; margin:3.4cqw 0 .6cqw}
-.lp .invoice-name {font-weight:500; color:#6a6563}
-.lp .invoice-receipt {margin-top:3.2cqw; padding-top:2.4cqw; border-top:1px dashed #b1aba4; font-size:2.15cqw}
-.lp .invoice-stamp {position:absolute; top:25%; right:5%; display:flex; align-items:center; gap:.5cqw; border:.37cqw solid; color:#05724d; border-radius:.8cqw; padding:1cqw; font:600 2.3cqw var(--mono); text-transform:uppercase; opacity:0; transform:rotate(-13deg) scale(2); background:#f8fff8d9}
-.lp .invoice-stamp svg {width:2.5cqw; height:2.5cqw}
-.lp .invoice-scan {position:absolute; left:-2%; width:104%; top:4%; height:.4cqw; background:#4f7fb8; opacity:0}
-.lp .file-front {
-  left:13%; right:12%; bottom:10%; height:41%; padding:4cqw 5cqw;
-  border-radius:3.5cqw; transform:translateZ(3cqw) rotateX(-11deg); transition:transform .9s cubic-bezier(.22,.8,.25,1);
-  display:flex; align-items:end; justify-content:space-between; color:white;
-  background:#2b4c74;
-  border:1px solid #6d8db8;
-  box-shadow:0 1.2cqw 2.4cqw #0b16283d;
-  overflow:hidden
+
+/* Faint ledger entries drifting past both edges. */
+.lp .lp-drift {position:absolute; inset:0; z-index:-1; pointer-events:none; display:none; mask-image:linear-gradient(transparent,black 12%,black 42%,transparent 64%)}
+.lp .lp-drift-col {position:absolute; top:0; display:flex; flex-direction:column}
+.lp .lp-drift-col span {display:block; width:134px; margin-bottom:64px; padding:10px 14px; border:1px solid var(--line); border-radius:10px; background:var(--panel); font:600 15px var(--body); color:var(--fg-faint)}
+.lp .lp-drift-col small {display:block; font:400 11px var(--mono)}
+.lp .lp-drift-col span.ok {border-color:var(--mint); color:var(--mint)}
+.lp .lp-drift-left {left:2.5%}
+.lp .lp-drift-right {right:2.5%}
+.lp .lp-drift-right span:nth-child(odd) {transform:translateX(-36px)}
+.lp .lp-drift-left span:nth-child(even) {transform:translateX(36px)}
+@media(min-width:1280px) {.lp .lp-drift {display:block}}
+
+/* Verification desk */
+.lp .lp-desk {width:min(1180px,100%); border:1px solid var(--border); border-radius:18px; background:var(--panel); box-shadow:var(--shadow-lg); overflow:hidden; font-size:15px; font-variant-numeric:tabular-nums; letter-spacing:-.01em}
+.lp .desk-bar {display:flex; align-items:center; gap:14px; padding:12px 18px; border-bottom:1px solid var(--line); color:var(--fg-dim); font-size:13px}
+.lp .desk-dots {display:flex; gap:6px}
+.lp .desk-dots i {width:10px; height:10px; border-radius:50%; background:var(--border)}
+.lp .desk-sample {margin-left:auto; color:var(--fg-faint)}
+.lp .desk-motion {display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:6px 11px; border:1px solid var(--border); border-radius:8px; color:var(--fg)}
+.lp .desk-grid {display:grid; grid-template-columns:1fr 1.15fr 1fr; background:var(--bg-2)}
+.lp .desk-queue,.lp .desk-ledger {padding:24px; min-width:0}
+.lp .desk-label {font-size:13px; color:var(--fg-faint); font-weight:600}
+.lp .desk-queue ul {list-style:none; margin:14px 0 0; padding:0; display:grid; gap:9px}
+.lp .desk-queue li {display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 14px; border:1px solid var(--line); border-radius:11px; background:var(--panel); transition:border-color .3s,translate .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.lp .desk-queue li.on {border-color:var(--signal); translate:12px 0; box-shadow:var(--shadow-md)}
+.lp .desk-queue b {display:block; font-weight:600; color:var(--fg); line-height:1.3}
+.lp .desk-queue small {font:400 12px var(--mono); color:var(--fg-faint)}
+.lp .desk-days {font-size:12px; color:var(--amber); white-space:nowrap}
+.lp .desk-gate {display:grid; place-items:center; padding:16px 22px; border-inline:1px solid var(--line); background-image:linear-gradient(var(--line) 1px,transparent 1px); background-size:100% 34px}
+.lp .desk-receipt {position:relative; width:100%; max-width:350px; padding:16px 18px 18px; border-radius:14px; background:var(--panel); border:1px solid var(--border); box-shadow:var(--shadow-lg); overflow:hidden; transition:border-color .3s}
+.lp .desk-receipt-top {display:flex; justify-content:space-between; align-items:center; gap:10px}
+.lp .desk-tag {font-size:12px; font-weight:600; padding:4px 10px; border-radius:20px; background:var(--amber-soft); color:var(--amber)}
+.lp [data-phase=verified] .desk-receipt {border-color:var(--mint)}
+.lp [data-phase=verified] .desk-tag {background:var(--mint-soft); color:var(--mint)}
+.lp [data-phase=rejected] .desk-tag {background:var(--bg-3); color:var(--fg-dim)}
+.lp .desk-receipt>strong {display:block; font:800 clamp(34px,3.2vw,46px)/1.1 'Manrope',var(--display); letter-spacing:-.04em; margin:8px 0 6px}
+.lp .desk-receipt dl {margin:0 0 12px}
+.lp .desk-receipt dl div {display:flex; justify-content:space-between; gap:10px; padding:4px 0; border-top:1px dashed var(--border); font-size:13px}
+.lp .desk-receipt dt {color:var(--fg-faint)}
+.lp .desk-receipt dd {margin:0; font-weight:600}
+.lp .desk-actions {display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.lp .desk-actions button {display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px; border-radius:9px; font-size:13px; font-weight:600; border:1px solid var(--border); color:var(--fg); white-space:nowrap}
+.lp .desk-actions .desk-verify {background:var(--base); border-color:var(--base); color:#fff}
+.lp .desk-actions button:disabled {opacity:.4; cursor:default}
+.lp .desk-timer {position:absolute; left:0; bottom:0; height:3px; width:100%; background:var(--signal); transform:scaleX(0); transform-origin:left}
+.lp [data-phase=waiting][data-playing=true][data-held=false] .desk-timer {animation:cd-fill 3.6s linear forwards}
+.lp .desk-figure {display:block; font:800 clamp(32px,3.1vw,46px)/1.15 'Manrope',var(--display); letter-spacing:-.045em; margin-top:8px}
+.lp .desk-of {font-size:13px; color:var(--fg-faint)}
+.lp .desk-bar-track {display:block; height:8px; border-radius:8px; background:var(--bg-3); overflow:hidden; margin:16px 0 10px}
+.lp .desk-bar-track i {display:block; height:100%; background:var(--mint); transform-origin:left}
+.lp .desk-recovered {display:flex; justify-content:space-between; gap:10px; font-size:13px}
+.lp .desk-recovered b {color:var(--mint)}
+.lp .desk-ledger ol {list-style:none; margin:16px 0 0; padding:0; font-size:13px; color:var(--fg-dim)}
+.lp .desk-ledger li {display:flex; align-items:center; gap:8px; padding:9px 0; border-top:1px solid var(--line)}
+.lp .desk-ledger li.ok {color:var(--mint); font-weight:600}
+.lp .desk-ledger li.no {color:var(--fg); font-weight:600}
+.lp .desk-next {display:flex; align-items:center; gap:7px; margin-top:12px; font-size:13px; font-weight:600; color:var(--signal)}
+
+/* Event ribbon */
+.lp .lp-ribbon {overflow:hidden; border-block:1px solid var(--line); background:var(--panel); padding:17px 0}
+.lp .lp-ribbon>div {display:flex; width:max-content}
+.lp .lp-ribbon span {display:flex; align-items:center; gap:10px; padding-right:56px; white-space:nowrap; font-size:17px; color:var(--fg-dim)}
+.lp .lp-ribbon b {font:500 14px var(--mono); color:var(--signal)}
+
+/* Dark panels, in both themes */
+.lp :is(.lp-invert,.lp-final) {--fg:#f3f6fb; --fg-dim:#b9c7dc; --fg-faint:#54678a; --signal:#9cc0ee; --border:#2c3f62; --line:#263757; background:#111d33; color:var(--fg)}
+.lp :is(.lp-invert,.lp-final) :is(h2,h3,p,strong) {color:var(--fg)}
+.lp :is(.lp-invert,.lp-final) p {color:var(--fg-dim)}
+.lp .lp-invert #statement {max-width:20ch; margin-inline:auto; font-size:clamp(38px,6vw,96px); line-height:1.08; color:var(--fg); font-family:'Manrope',var(--display); font-weight:800}
+.lp .lp-invert .lp-kicker {color:var(--signal)}
+.lp .lp-rule {display:block; text-align:center}
+.lp .lp-rule>p:last-child {max-width:56ch; margin-inline:auto}
+.lp .lp-rail {position:relative; display:grid; grid-template-columns:repeat(7,1fr); margin-top:clamp(48px,6vw,90px)}
+.lp .lp-rail::before {content:""; position:absolute; left:7.14%; right:7.14%; top:9px; height:2px; background:var(--line)}
+.lp .lp-rail .lp-chip {position:relative; display:flex; flex-direction:column; align-items:center; gap:14px; font-size:14px; font-weight:600; color:var(--fg-dim); text-align:center}
+.lp .lp-rail i {width:20px; height:20px; border-radius:50%; background:#111d33; border:2px solid var(--signal); transition:background .2s,scale .2s}
+.lp .lp-rail .lp-chip:hover {color:var(--fg)}
+.lp .lp-rail .lp-chip:hover i {background:var(--signal); scale:1.25}
+
+/* Feature cards with a small picture of each feature */
+.lp .cdl-feature-grid {grid-template-columns:repeat(6,minmax(0,1fr)); gap:18px}
+.lp .cdl-feature {grid-column:span 2; padding:18px 22px 22px; border:1px solid var(--border); border-radius:18px; background:var(--panel)}
+.lp .cdl-feature:is(:nth-child(1),:nth-child(4),:nth-child(5)) {grid-column:span 4}
+.lp .lp-visual-box {display:flex; align-items:center; justify-content:center; align-self:stretch; height:168px; margin-bottom:20px; border-radius:12px; background:var(--bg-3); overflow:hidden; font-size:13px; font-weight:600; letter-spacing:0; color:var(--fg)}
+.lp .cdl-feature .cdl-feature-icon {display:none}
+.lp .cdl-feature p {margin:8px 0 18px; color:var(--fg-dim)}
+.lp .cdl-feature:hover {border-color:var(--signal)}
+.lp .fv-form {display:grid; gap:10px; width:min(330px,82%)}
+.lp .fv-form i {height:22px; border-radius:6px; background:var(--panel); border:1px solid var(--border); position:relative; overflow:hidden}
+.lp .fv-form i::after {content:""; position:absolute; inset:7px auto 7px 10px; width:58%; border-radius:4px; background:var(--fg-faint); opacity:.45; transform-origin:left}
+.lp .fv-form i:nth-child(2)::after {width:74%}
+.lp .fv-form i:nth-child(3)::after {width:41%}
+.lp .fv-form b {justify-self:end; padding:6px 14px; border-radius:8px; background:var(--base); color:#fff}
+.lp .fv-flip {display:grid; gap:9px; justify-items:center}
+.lp .fv-flip span {min-width:150px; text-align:center; padding:8px 14px; border-radius:30px; background:var(--panel); border:1px solid var(--border)}
+.lp .fv-flip span:last-child {background:var(--mint-soft); border-color:var(--mint); color:var(--mint)}
+.lp .fv-assign {display:flex; align-items:center; gap:0; width:86%}
+.lp .fv-assign :is(span,b) {padding:10px 14px; border-radius:10px; background:var(--panel); border:1px solid var(--border)}
+.lp .fv-assign b {border-color:var(--signal); color:var(--signal)}
+.lp .fv-assign i {flex:1; height:2px; background:var(--signal); transform-origin:left}
+.lp .fv-receipts {width:min(360px,84%); display:grid; gap:8px}
+.lp .cdl-feature .fv-receipts p,.lp .cdl-feature .fv-tasks p {margin:0; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 14px; border-radius:10px; background:var(--panel); border:1px solid var(--line); color:var(--fg)}
+.lp .fv-receipts b {color:var(--mint)}
+.lp .fv-receipts p:last-child b {color:var(--negative-text)}
+.lp .fv-chart {display:flex; align-items:flex-end; gap:clamp(8px,1.4vw,20px); width:84%; height:100%; padding-top:26px}
+.lp .fv-chart i {flex:1; height:var(--h); border-radius:6px 6px 0 0; background:var(--base); transform-origin:bottom}
+.lp .fv-chart i:last-child {background:var(--mint)}
+.lp .fv-tasks {display:grid; gap:8px; width:86%}
+.lp .cdl-feature .fv-tasks p {justify-content:flex-start}
+.lp .fv-tasks i {width:15px; height:15px; flex:none; border-radius:5px; background:var(--mint); box-shadow:inset 0 0 0 3px var(--panel),0 0 0 1px var(--mint)}
+
+/* Closing section and footer */
+.lp .lp-final {text-align:center; padding-block:clamp(84px,11vw,180px)}
+.lp .lp-final h2 {font-size:clamp(46px,8.6vw,138px); line-height:1}
+.lp .lp-final p {margin:22px 0 34px; font-size:clamp(17px,1.4vw,22px)}
+.lp .lp-final .lp-cta-actions {justify-content:center}
+.lp .lp-final .lp-btn-accent {background:#fff; color:#111d33}
+.lp .lp-final .lp-btn-accent:hover {background:#e2eaf6}
+.lp .lp-final .lp-btn-ghost {border-color:#3d5684; color:#f3f6fb}
+.lp .lp-final .lp-btn-ghost:hover {background:#1d2d4b}
+.lp .lp-foot {overflow:hidden; padding-bottom:0}
+.lp .lp-word {font:800 clamp(48px,15.2vw,260px)/.82 'Manrope',var(--display); letter-spacing:-.065em; text-align:center; margin-top:44px; color:var(--bg-3); user-select:none}
+
+@media(max-width:1000px) {
+  .lp .desk-grid {grid-template-columns:1fr 1fr}
+  .lp .desk-queue {display:none}
+  .lp .desk-gate {border-left:0}
+  .lp .cdl-feature-grid {grid-template-columns:1fr 1fr}
+  .lp .cdl-feature-grid .cdl-feature {grid-column:auto}
 }
-.lp .file-lines {position:absolute; inset:0; width:100%; height:100%; stroke:#fff; opacity:.12; fill:none; stroke-width:.75}
-.lp .file-front span {font:500 2.15cqw var(--mono); letter-spacing:.05em; opacity:.9}
-.lp .file-logo {width:11cqw; height:11cqw; margin:0 0 -2.7cqw -2cqw; opacity:.95}
-.lp [data-step="1"] .paper-main {transform:translate3d(-2%,-16%,2cqw) rotate(6deg)}
-.lp [data-step="1"] .paper-left {transform:translate3d(-7%,8%,.5cqw) rotate(-15deg)}
-.lp [data-step="1"] .paper-right {transform:translate3d(7%,10%,1cqw) rotate(19deg)}
-.lp [data-step="1"] .file-front {transform:translateZ(3cqw) rotateX(-24deg)}
-.lp [data-step="1"] .invoice-scan {animation:cd-scan 2.2s .46s ease-in-out both}
-.lp [data-step="2"] .paper-main {transform:translate3d(0,-9%,2cqw) rotate(2deg)}
-.lp [data-step="2"] .invoice-stamp {opacity:1; transform:rotate(-13deg) scale(1); transition:transform .36s .4s cubic-bezier(.25,1.55,.44,1),opacity .18s .4s}
-.lp .file-player {display:flex; justify-content:center; align-items:center; gap:clamp(12px,1.3vw,26px)}
-.lp .file-player button {position:relative; height:44px; padding:0 4px; font-weight:500; font-size:14px; color:var(--fg-faint)}
-.lp .file-player .file-toggle {display:grid; place-items:center; width:36px; height:36px; border:1px solid var(--border); border-radius:50%}
-.lp .file-player button:is(:hover,[aria-pressed=true]) {color:var(--fg)}
-.lp .file-player button[aria-pressed=true]::before,.lp .file-player i {content:""; position:absolute; left:0; right:0; bottom:3px; height:2px; background:var(--line)}
-.lp .file-player i {background:var(--signal); transform-origin:left; animation:cd-duration 3.1s linear forwards}
-.lp .invoice-story[data-playing=false] :is(.file-stack,.invoice-scan,.file-player i) {animation-play-state:paused}
-.lp .invoice-story[data-playing=false] .file-player button[aria-pressed=true]::before {background:var(--signal)}
-@keyframes cd-duration {from {transform:scaleX(0)} to {transform:scaleX(1)}}
-@keyframes cd-drift {0%,100% {transform:translateY(1%) rotate(-6deg) rotateY(-12deg) rotateX(4deg)} 50% {transform:translateY(-1%) rotate(-3deg) rotateY(-6deg) rotateX(1deg)}}
-@keyframes cd-scan {0%,100% {opacity:0} 15%,80% {opacity:1} 0% {transform:translateY(0)} 100% {transform:translateY(30cqw)}}
-@keyframes cd-arrive {from {opacity:0; transform:translateY(20px)} to {opacity:1; transform:translateY(0)}}
-@keyframes cd-unfold {from {opacity:0; transform:translateY(30px) rotate(9deg) scale(.85)} to {opacity:1; transform:none}}
+@media(max-width:680px) {
+  .lp .desk-grid {grid-template-columns:1fr}
+  .lp .desk-gate {border-right:0; border-bottom:1px solid var(--line); padding:18px 14px}
+  /* Phones: the balance sits above the receipt, so the change is visible. */
+  .lp .desk-ledger {order:-1; padding:14px 18px; border-bottom:1px solid var(--line)}
+  .lp .desk-ledger :is(.desk-of,ol) {display:none}
+  .lp .desk-bar-track {margin:10px 0 8px}
+  .lp .desk-bar {gap:8px; padding:10px 12px}
+  .lp .desk-bar>span:nth-child(2) {display:none}
+  .lp .desk-motion {margin-left:0}
+  .lp .cdl-feature-grid {grid-template-columns:1fr}
+  .lp .lp-rail {grid-template-columns:1fr; gap:4px; width:max-content; margin-inline:auto}
+  .lp .lp-rail::before {left:9px; right:auto; top:18px; bottom:18px; width:2px; height:auto}
+  .lp .lp-rail .lp-chip {flex-direction:row; padding:8px 0}
+  .lp .lp-ribbon span {font-size:14px; padding-right:34px}
+}
+
 @media (prefers-reduced-motion:no-preference) {
-  .lp .lp-intro :is(p,.lp-actions),.lp .invoice-story {animation:cd-arrive .66s cubic-bezier(.17,.85,.26,1) backwards}
+  .lp .lp-intro :is(p,.lp-actions) {animation:cd-arrive .66s cubic-bezier(.17,.85,.26,1) backwards}
   .lp .lp-intro p {animation-delay:.23s}
   .lp .lp-intro .lp-actions {animation-delay:.3s}
-  .lp .invoice-story {animation-name:cd-unfold; animation-duration:1s}
+  .lp .lp-desk {animation:cd-rise .9s .35s cubic-bezier(.17,.85,.26,1) backwards}
+  .lp .desk-receipt {animation:cd-receipt .7s cubic-bezier(.2,.9,.25,1.15) backwards}
+  .lp .desk-ledger li {animation:cd-slide .4s ease backwards}
+  .lp [data-phase=verified] .desk-tag {animation:cd-pop .45s cubic-bezier(.3,1.6,.5,1)}
+
+  .lp .lp-drift-col {animation:cd-drift-up 46s linear infinite}
+  .lp .lp-drift-right {animation-duration:58s; animation-direction:reverse}
+  .lp .lp-ribbon>div {animation:cd-ribbon 48s linear infinite}
+  .lp[data-motion=paused] :is(.lp-drift-col,.lp-ribbon>div) {animation-play-state:paused}
+
   .lp.lp-js .lp-rv:not(.lp-in) {opacity:0}
-  .lp.lp-js .lp-rv.lp-in,.lp .lp-panel.lp-on h4,.lp .lp-panel.lp-on .lp-kv {animation:cd-arrive .62s var(--d,0ms) cubic-bezier(.17,.85,.26,1) backwards}
+  .lp.lp-js .lp-rv.lp-in,.lp .lp-panel.lp-on h4 {animation:cd-arrive .62s var(--d,0ms) cubic-bezier(.17,.85,.26,1) backwards}
   .lp .lp-rv:nth-child(2) {--d:70ms}
   .lp .lp-rv:nth-child(3) {--d:130ms}
   .lp .cdl-feature:hover .lp-feature-link svg {transform:translateX(6px)}
-  .lp .cdl-feature-icon,.lp .lp-role-ico {transition:background .3s,color .3s,transform .3s}
-  .lp .cdl-feature:hover .cdl-feature-icon,.lp .lp-role:hover .lp-role-ico {background:var(--base); color:white; transform:rotate(-6deg) translateY(-4px)}
+  .lp .lp-role-ico {transition:background .3s,color .3s,transform .3s}
+  .lp .lp-role:hover .lp-role-ico {background:var(--base); color:white; transform:rotate(-6deg) translateY(-4px)}
+
+  .lp.lp-js .lp-rail.lp-in i {animation:cd-pop .45s calc(var(--n) * .16s) cubic-bezier(.3,1.6,.5,1) backwards}
+
+  /* Feature pictures play once as each card appears. */
+  .lp.lp-js .cdl-feature:not(.lp-in) .fv * {animation:none}
+  .lp.lp-js .lp-in .fv-form i::after {animation:cd-fill .6s .3s ease backwards}
+  .lp.lp-js .lp-in .fv-form i:nth-child(2)::after {animation-delay:.75s}
+  .lp.lp-js .lp-in .fv-form i:nth-child(3)::after {animation-delay:1.2s}
+  .lp.lp-js .lp-in .fv-form b {animation:cd-pop .5s 1.8s cubic-bezier(.3,1.6,.5,1) backwards}
+  .lp.lp-js .lp-in .fv-flip span {animation:cd-arrive .5s .3s backwards}
+  .lp.lp-js .lp-in .fv-flip span:nth-child(2) {animation-delay:.9s}
+  .lp.lp-js .lp-in .fv-flip span:nth-child(3) {animation-delay:1.5s}
+  .lp.lp-js .lp-in .fv-assign i {animation:cd-fill .8s .5s ease backwards}
+  .lp.lp-js .lp-in .fv-assign b {animation:cd-pop .5s 1.3s cubic-bezier(.3,1.6,.5,1) backwards}
+  .lp.lp-js .lp-in .fv-receipts p {animation:cd-slide .5s .35s ease backwards}
+  .lp.lp-js .lp-in .fv-receipts p:nth-child(2) {animation-delay:.8s}
+  .lp.lp-js .lp-in .fv-receipts p:nth-child(3) {animation-delay:1.25s}
+  .lp.lp-js .lp-in .fv-chart i {animation:cd-grow .7s calc(.25s + var(--n) * .09s) cubic-bezier(.2,.8,.2,1) backwards}
+  .lp.lp-js .lp-in .fv-tasks i {animation:cd-pop .45s .6s cubic-bezier(.3,1.6,.5,1) backwards}
+  .lp.lp-js .lp-in .fv-tasks p:nth-child(2) i {animation-delay:1.2s}
+  .lp.lp-js .lp-in .fv-tasks p:nth-child(3) i {animation-delay:1.8s}
 }
-@media(max-width:1000px) {
-  .lp .lp-hero-copy {min-height:520px}
-  .lp .lp-intro p {font-size:17px}
-  .lp .lp-intro .lp-btn {padding:0 12px; gap:8px}
-}
-@media(max-width:760px) {
-  .lp .lp-hero-copy {display:flex; flex-direction:column; padding-block:42px 34px; gap:20px}
-  .lp .lp-intro {align-self:stretch; text-align:center}
-  .lp .lp-intro .lp-actions {justify-content:center}
-  .lp .lp-hero h1 {font-size:min(12vw,70px)}
-  .lp .lp-intro p {font-size:16px; margin:20px auto 24px; max-width:40ch}
-  .lp .invoice-story {max-width:470px}
-  .lp .lp-preview-head p {max-width:48ch}
-}
-@media(prefers-reduced-motion:reduce) {
-  .lp .invoice-story * {animation:none!important}
-}
+@keyframes cd-arrive {from {opacity:0; transform:translateY(20px)} to {opacity:1; transform:translateY(0)}}
+@keyframes cd-rise {from {opacity:0; translate:0 56px; scale:.97} to {opacity:1; translate:0 0; scale:1}}
+@keyframes cd-receipt {from {opacity:0; translate:0 -34px; rotate:-4deg} to {opacity:1; translate:0 0; rotate:0deg}}
+@keyframes cd-drift-up {from {translate:0 0} to {translate:0 -50%}}
+@keyframes cd-ribbon {from {translate:0 0} to {translate:-50% 0}}
+@keyframes cd-grow {from {transform:scaleY(0)} to {transform:scaleY(1)}}
 
 /* Motion. Each effect shows progress or a change; all of it is off for reduced motion. */
 .lp .lp-nav::after {content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--signal); transform:scaleX(var(--scroll,0)); transform-origin:left}
@@ -393,9 +483,6 @@ html.dark .lp .file-shadow {background:#000a}
 .lp .cdl-step {position:relative; border-top-color:var(--line)}
 .lp .cdl-step::before {content:""; position:absolute; left:0; right:0; top:-1px; height:2px; background:var(--signal); transform-origin:left}
 .lp .cdl-feature {position:relative}
-.lp .cdl-feature::before {content:""; position:absolute; left:0; right:0; top:-1px; height:2px; background:var(--signal); transform:scaleX(0); transform-origin:left; transition:transform .35s ease}
-.lp .cdl-feature:is(:hover,:focus-visible)::before {transform:scaleX(1)}
-.lp .cdl-feature:hover {border-color:var(--border); color:inherit}
 
 .lp {interpolate-size:allow-keywords}
 .lp #faq details::details-content {block-size:0; overflow:clip; transition:block-size .3s ease,content-visibility .3s allow-discrete}
@@ -430,7 +517,6 @@ html.dark .lp .file-shadow {background:#000a}
   .lp.lp-js .lp-role.lp-in li:nth-child(1) {animation-delay:.2s}
   .lp.lp-js .lp-role.lp-in li:nth-child(2) {animation-delay:.3s}
   .lp.lp-js .lp-role.lp-in li:nth-child(3) {animation-delay:.4s}
-  .lp.lp-js .cdl-feature.lp-in .lp-i:first-child {animation:cd-pop .5s .25s cubic-bezier(.3,1.5,.5,1) backwards}
 }
 @keyframes cd-line {from {clip-path:inset(0 0 100% 0); transform:translateY(.4em)} to {clip-path:inset(-.2em -.2em -.3em -.2em); transform:none}}
 @keyframes cd-value {from {opacity:0; translate:0 8px} to {opacity:1; translate:0 0}}

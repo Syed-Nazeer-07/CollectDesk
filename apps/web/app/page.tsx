@@ -5,7 +5,7 @@ import BrandMark from '../components/BrandMark';
 import {ThemeToggle} from '../components/ThemeProvider';
 import {ArrowDown, ArrowRight, ArrowUpRight, BookOpenCheck, BriefcaseBusiness, ChartNoAxesCombined,
   Check, ClipboardCheck, Clock3, LockKeyhole, Menu, Plus, ShieldCheck, Users} from 'lucide-react';
-import InvoiceStory from '../components/InvoiceStory';
+import HeroDesk from '../components/HeroDesk';
 import CasePreview from '../components/CasePreview';
 import './landing.css';
 import './public-theme.css';
@@ -53,9 +53,15 @@ const stages:Stage[]=[
     rows:[['Invoice amount','₹1,80,000'],['Net verified recovery','₹35,000','ok'],['Balance not recovered','₹1,45,000','neg'],['Case history','Full ledger kept']]}
 ];
 
-const orbitChips=[
-  {name:'Draft',color:'#9aa3b2'},{name:'Submitted',color:'var(--sky)'},{name:'Review',color:'var(--amber)'},{name:'Assigned',color:'var(--sky)'},
-  {name:'Progress',color:'var(--mint)'},{name:'Reconciliation',color:'var(--mint)'},{name:'Closed',color:'var(--fg)'}
+const stageNames=['Draft','Submitted','Review','Assigned','Progress','Reconciliation','Closed'];
+
+/* Ribbon and backdrop entries: illustrative events, the same fictional cases as the demos. */
+const events=[
+  ['INV-212','₹40,000 verified'],['INV-213','Assigned to an operator'],['INV-214','₹12,000 pending'],['INV-215','Closed, ₹96,000 recovered'],
+  ['INV-212','₹5,000 reversed'],['INV-213','₹54,000 verified'],['INV-214','Information requested'],['INV-215','Submitted for review']
+];
+const drift=[
+  ['INV-207','₹36,500'],['INV-209','₹1,12,000'],['INV-212','₹40,000'],['INV-218','₹8,750'],['INV-221','₹64,200'],['INV-224','₹2,05,000']
 ];
 
 const capabilities=[
@@ -89,6 +95,16 @@ const faqs=[
 
 
 const statement='A receipt comes in. A reviewer checks it. Only then does it count toward recovery.'.split(' ');
+
+/* Small product pictures for the feature cards. Each plays once when its card appears. */
+const visuals=[
+  <div className="fv fv-form" key="form"><i/><i/><i/><b>Submitted</b></div>,
+  <div className="fv fv-flip" key="flip"><span>Submitted</span><span>In review</span><span>Accepted</span></div>,
+  <div className="fv fv-assign" key="assign"><span>CC-1050</span><i/><b>Operator</b></div>,
+  <div className="fv fv-receipts" key="receipts">{[['R-01','+ ₹40,000'],['R-02','+ ₹54,000'],['R-03','− ₹5,000']].map(([r,v])=><p key={r}><span>{r}</span><b>{v}</b></p>)}</div>,
+  <div className="fv fv-chart" key="chart">{[34,52,41,68,57,83,72,96].map((h,i)=><i key={i} style={{'--h':h+'%','--n':i} as React.CSSProperties}/>)}</div>,
+  <div className="fv fv-tasks" key="tasks">{['Call the debtor','Share payment plan','Record receipt'].map(t=><p key={t}><i/>{t}</p>)}</div>
+];
 
 function Ledger({rows}:{rows:Row[]}){
   return <div className="lp-kv">{rows.map(([l,v,vc,rc])=><div key={l} className={rc?`lp-${rc}`:undefined}><span>{l}</span><b className={vc?`lp-${vc}`:undefined}>{v}</b></div>)}</div>;
@@ -130,6 +146,11 @@ export default function LandingPage(){
 
     <main id="main-content" tabIndex={-1}>
       <section className="lp-hero" aria-labelledby="landing-title">
+        <div className="lp-drift" aria-hidden="true">
+          {['left','right'].map(side=><div key={side} className={'lp-drift-col lp-drift-'+side}>
+            {[...drift,...drift].map(([inv,amt],i)=><span key={i} className={i%3===1?'ok':undefined}><small>{inv}</small>{amt}</span>)}
+          </div>)}
+        </div>
         <div className="lp-wrap lp-hero-copy">
           <div className="lp-intro">
             <h1 id="landing-title">
@@ -142,9 +163,13 @@ export default function LandingPage(){
               <a className="lp-btn lp-btn-ghost" href="#preview">Explore demo <ArrowDown size={17}/></a>
             </div>
           </div>
-          <InvoiceStory/>
+          <HeroDesk/>
         </div>
       </section>
+
+      <div className="lp-ribbon" aria-hidden="true">
+        <div>{[...events,...events].map(([inv,what],i)=><span key={i}><b>{inv}</b>{what}</span>)}</div>
+      </div>
 
       <section id="preview" className="lp-preview" aria-labelledby="preview-title">
         <div className="lp-wrap">
@@ -161,24 +186,17 @@ export default function LandingPage(){
         </div>
       </section>
 
-      {/* Ledger rule and case navigation */}
-      <section className="lp-band lp-orbit-band" aria-labelledby="orbit-title">
+      {/* Verification rule */}
+      <section className="lp-band lp-invert" aria-labelledby="rule-title">
         <div className="lp-wrap">
           <div className="lp-rule">
-            <div>
-              <h2 className="lp-kicker" id="orbit-title">Verified recovery</h2>
-              <p id="statement">{statement.map((w,i)=><span key={i}><span className="lp-w">{w}</span>{' '}</span>)}</p>
-              <p>Pending receipts stay separate. If a reviewer reverses a receipt, the ledger records the correction and keeps the original entry.</p>
-            </div>
-            <div>
-              <div className="lp-orbit" role="group" id="orbit" aria-label="Navigate the seven case stages">
-                <div className="lp-orbit-ring" aria-hidden="true"/>
-                <div className="lp-coin" aria-hidden="true"><div className="lp-coin-face"><Ic n="tick"/></div></div>
-                {orbitChips.map((c,i)=><a key={c.name} className="lp-chip" href={`#stage-${i}`} title={`Explore ${c.name} stage`} style={{'--c':c.color} as React.CSSProperties}>{c.name}</a>)}
-              </div>
-              <button type="button" className="lp-orbit-toggle" aria-controls="orbit" aria-pressed="false" hidden>Pause animation</button>
-            </div>
+            <h2 className="lp-kicker" id="rule-title">Verified recovery</h2>
+            <p id="statement">{statement.map((w,i)=><span key={i}><span className="lp-w">{w}</span>{' '}</span>)}</p>
+            <p>Pending receipts stay separate. If a reviewer reverses a receipt, the ledger records the correction and keeps the original entry.</p>
           </div>
+          <nav className="lp-rail lp-rv" aria-label="Seven case stages">
+            {stageNames.map((name,i)=><a key={name} className="lp-chip" href={`#stage-${i}`} title={`Explore ${name} stage`} style={{'--n':i} as React.CSSProperties}><i aria-hidden="true"/>{name}</a>)}
+          </nav>
           <div className="lp-stats">
             <div className="lp-stat lp-rv"><span className="lp-kicker lp-k">Lifecycle</span><strong><span data-count="7">7</span></strong><p>case stages, from draft to closed, with a status on every step.</p></div>
             <div className="lp-stat lp-rv" data-reveal-delay={80} style={{'--d':'80ms'} as React.CSSProperties}><span className="lp-kicker lp-k">Workspaces</span><strong><span data-count="3">3</span></strong><p>role-based views for creditors, administrators, and case operators.</p></div>
@@ -198,7 +216,8 @@ export default function LandingPage(){
           <div className="cdl-feature-grid">
             {capabilities.map((item,index)=>(
               <a className="cdl-feature lp-rv" key={item.title} href={`#stage-${[0,2,3,5,5,4][index]}`} aria-label={`Explore ${item.title} in the case lifecycle`}>
-                <span className="cdl-feature-icon"><Ic n={item.icon} size={22}/></span>
+                <span className="lp-visual-box" aria-hidden="true">{visuals[index]}</span>
+                <span className="cdl-feature-icon"><Ic n={item.icon} size={20}/></span>
                 <h3>{item.title}</h3>
                 <p>{item.copy}</p><span className="lp-feature-link">See stage <Ic n="right"/></span>
               </a>
@@ -288,12 +307,16 @@ export default function LandingPage(){
               {faqs.map((f,i)=><details key={f.q} open={i===0}><summary>{f.q}<span className="lp-pl"><Ic n="plus"/></span></summary><p>{f.a}</p></details>)}
             </div>
           </div>
-          <div className="lp-cta lp-rv">
-            <div><h2>Try your first case.</h2><p>Explore the workspace with a fictional overdue invoice.</p></div>
-            <div className="lp-cta-actions">
-              <Link className="lp-btn lp-btn-accent lp-btn-lg" href="/login?mode=signup">Create a creditor account <Ic n="right"/></Link>
-              <Link className="lp-btn lp-btn-ghost lp-btn-lg" href="/login">Sign in</Link>
-            </div>
+        </div>
+      </section>
+
+      <section className="lp-final" aria-labelledby="final-title">
+        <div className="lp-wrap lp-rv">
+          <h2 id="final-title">Try your first case.</h2>
+          <p>Explore the workspace with a fictional overdue invoice.</p>
+          <div className="lp-cta-actions">
+            <Link className="lp-btn lp-btn-accent lp-btn-lg" href="/login?mode=signup">Create a creditor account <Ic n="right"/></Link>
+            <Link className="lp-btn lp-btn-ghost lp-btn-lg" href="/login">Sign in</Link>
           </div>
         </div>
       </section>
@@ -308,6 +331,7 @@ export default function LandingPage(){
           <div><h5>Project</h5><a href="https://github.com/Syed-Nazeer-07/CollectDesk" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#faq">Preview information</a></div>
         </div>
         <div className="lp-foot-note"><span>© 2026 collectDesk · Commercial collections case management</span><span>Sample data only. No real payments are processed.</span></div>
+        <p className="lp-word" aria-hidden="true">collectDesk</p>
       </div>
     </footer>
   </div>;

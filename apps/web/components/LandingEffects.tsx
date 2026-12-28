@@ -127,66 +127,6 @@ export default function LandingEffects(){
     }else reveals.forEach(el=>reveal(el,false));
     cleanups.push(()=>{root.classList.remove('lp-js');counters.forEach(frame=>cancelAnimationFrame(frame))});
 
-    // One cached geometry pass per resize, not seven layout reads per animation frame.
-    const orbit=root.querySelector<HTMLElement>('#orbit');
-    const toggle=root.querySelector<HTMLButtonElement>('.lp-orbit-toggle');
-    if(orbit){
-      const chips=Array.from(orbit.querySelectorAll<HTMLElement>('.lp-chip'));
-      const ring=orbit.querySelector<HTMLElement>('.lp-orbit-ring');
-      let geometry={cx:0,cy:0,rx:0,ry:0,sizes:[] as {w:number;h:number}[]};
-      let angle=-Math.PI/2,last=0,frame=0,visible=true,paused=false;
-      const period=24000;
-      const running=()=>!motion.matches&&!paused&&visible&&!document.hidden&&!orbit.matches(':has(:focus-visible)');
-      const draw=()=>{
-        const {cx,cy,rx,ry,sizes}=geometry;
-        chips.forEach((chip,i)=>{
-          const a=angle+i*2*Math.PI/chips.length,y=Math.sin(a),depth=(y+1)/2,scale=.93+.09*depth;
-          const {w,h}=sizes[i];
-          chip.style.transform=`translate3d(${cx+Math.cos(a)*rx-w/2}px,${cy+y*ry-h/2}px,0) scale(${scale})`;
-          chip.style.zIndex=y>0?'7':'3';
-          chip.style.opacity=String(.86+.14*depth);
-        });
-      };
-      const measure=()=>{
-        const w=orbit.clientWidth,h=orbit.clientHeight;
-        const sizes=chips.map(chip=>({w:chip.offsetWidth,h:chip.offsetHeight}));
-        const maxW=Math.max(0,...sizes.map(s=>s.w)),maxH=Math.max(0,...sizes.map(s=>s.h));
-        geometry={cx:w/2,cy:h/2,rx:Math.max(0,Math.min(w*.43,(w-maxW*1.02)/2-5)),ry:Math.max(0,Math.min(h*.37,(h-maxH*1.02)/2-5)),sizes};
-        if(ring){ring.style.width=geometry.rx*2+'px';ring.style.height=geometry.ry*2+'px'}
-        orbit.classList.add('lp-orbit-ready');
-        draw();
-      };
-      const sync=()=>{
-        orbit.classList.toggle('lp-orbit-running',running());
-        if(toggle){toggle.hidden=motion.matches;toggle.textContent=paused?'Resume animation':'Pause animation';toggle.setAttribute('aria-pressed',String(paused))}
-      };
-      const tick=(now:number)=>{
-        frame=0;
-        if(!running()){last=0;sync();return}
-        if(last)angle=(angle+Math.min(now-last,64)*2*Math.PI/period)%(2*Math.PI);
-        last=now;draw();frame=requestAnimationFrame(tick);
-      };
-      const schedule=()=>{
-        sync();
-        if(running()){if(!frame){last=0;frame=requestAnimationFrame(tick)}}
-        else{cancelAnimationFrame(frame);frame=0;last=0}
-      };
-      const activate=()=>{paused=!paused;schedule()};
-      toggle?.addEventListener('click',activate);
-      const focusChange=()=>queueMicrotask(schedule);
-      orbit.addEventListener('focusin',focusChange);orbit.addEventListener('focusout',focusChange);
-      document.addEventListener('visibilitychange',schedule);
-      motion.addEventListener('change',schedule);
-      if('IntersectionObserver' in window){
-        const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()},{threshold:.01});
-        io.observe(orbit);cleanups.push(()=>io.disconnect());
-      }
-      if('ResizeObserver' in window){
-        const ro=new ResizeObserver(measure);ro.observe(orbit);chips.forEach(chip=>ro.observe(chip));cleanups.push(()=>ro.disconnect());
-      }else on('resize',measure);
-      measure();schedule();
-      cleanups.push(()=>{visible=false;cancelAnimationFrame(frame);toggle?.removeEventListener('click',activate);orbit.removeEventListener('focusin',focusChange);orbit.removeEventListener('focusout',focusChange);document.removeEventListener('visibilitychange',schedule);motion.removeEventListener('change',schedule);orbit.classList.remove('lp-orbit-running','lp-orbit-ready')});
-    }
     const changeMotion=()=>{
       if(motion.matches){root.classList.remove('lp-js');reveals.forEach(el=>reveal(el,false));counters.forEach((frame,el)=>{cancelAnimationFrame(frame);finishCounter(el)});counters.clear()}
       queueScroll();

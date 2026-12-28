@@ -98,17 +98,23 @@ async function session(email, mobile = false) {
     const startLink = page.getByRole('link', { name: /Create a creditor account/i });
     assert.equal(await startLink.getAttribute('href'), '/login?mode=signup',
       'Landing page account creation must open the existing registration flow');
-    const story = page.getByRole('group',{name:'Sample invoice walkthrough'});
-    await page.waitForFunction(()=>document.querySelector('.invoice-story')?.dataset.playing==='true');
-    await story.getByRole('button',{name:'Pause invoice walkthrough'}).click();
-    await story.getByRole('button',{name:'Verified',exact:true}).click();
-    assert.equal(await story.getAttribute('data-step'),'2');
-    assert.equal(await story.getAttribute('data-playing'),'false');
-    await story.getByRole('button',{name:'Play invoice walkthrough'}).click();
-    await page.waitForFunction(()=>document.querySelector('.invoice-story')?.dataset.step==='0');
+    const desk = page.getByRole('group',{name:'Sample receipt verification'});
+    await page.waitForFunction(()=>document.querySelector('.lp-desk')?.dataset.playing==='true');
+    await desk.getByRole('button',{name:'Pause motion'}).click();
+    assert.equal(await desk.getAttribute('data-playing'),'false');
+    const outstandingShows=value=>page.waitForFunction(v=>
+      document.querySelector('[data-testid="desk-outstanding"]')?.textContent===v,value);
+    await desk.getByRole('button',{name:'Verify receipt'}).click();
+    assert.equal(await desk.getAttribute('data-phase'),'verified');
+    await outstandingShows('₹1,40,000');
+    await desk.getByRole('button',{name:'Next receipt'}).click();
+    await desk.getByRole('button',{name:'Reject receipt'}).click();
+    await outstandingShows('₹82,000'); // A rejected receipt carries no credit.
+    await desk.getByRole('button',{name:'Play motion'}).click();
+    await page.waitForFunction(()=>document.querySelector('.lp-desk')?.dataset.playing==='true');
     await page.getByRole('link',{name:'Explore demo'}).click();
     await page.waitForURL(/#preview$/);
-    await page.waitForFunction(()=>document.querySelector('.invoice-story')?.dataset.playing==='false');
+    await page.waitForFunction(()=>document.querySelector('.lp-desk')?.dataset.playing==='false');
     const sample = page.getByRole('group', {name:'Interactive sample workspace'});
     const ledger = sample.locator('#sample-ledger');
     await page.waitForFunction(()=>document.querySelector('.lp-motion-ready'));
@@ -161,23 +167,9 @@ async function session(email, mobile = false) {
       'Unnecessary circular floating graphics must not be displayed');
     assert.equal(await page.locator('.cdl-feature[href^="#stage-"]').count(),6,
       'Feature cards link directly to relevant stages');
-    assert.equal(await page.locator('.lp-orbit').count(),1,'Signature orbit must remain present');
-    assert.equal(await page.locator('.lp-chip[href^="#stage-"]').count(),7,'All orbit links must be present');
+    assert.equal(await page.locator('.lp-chip[href^="#stage-"]').count(),7,'All stage links must be present');
     assert.equal(await page.locator('.lp-step').count(),7,'All scroll-driven stages must be present');
     assert.ok(await page.locator('#statement .lp-w').count()>10,'Scroll-reveal statement must remain');
-    await page.locator('#orbit').scrollIntoViewIfNeeded();
-    await page.waitForFunction(()=>document.querySelector('#orbit')?.classList.contains('lp-orbit-running'));
-    const orbit=page.locator('#orbit');
-    const chip=orbit.locator('.lp-chip').first();
-    await orbit.hover({position:{x:10,y:10}});
-    const before=await chip.evaluate(el=>el.style.transform);
-    await page.waitForFunction(value=>document.querySelector('#orbit .lp-chip')?.style.transform!==value,before);
-    assert.ok(await orbit.evaluate(el=>el.classList.contains('lp-orbit-running')),'Hover must not pause orbit');
-    const pause=page.getByRole('button',{name:'Pause animation',exact:true});
-    await pause.click();
-    await page.waitForFunction(()=>!document.querySelector('#orbit')?.classList.contains('lp-orbit-running'));
-    await page.getByRole('button',{name:'Resume animation',exact:true}).click();
-    await page.waitForFunction(()=>document.querySelector('#orbit')?.classList.contains('lp-orbit-running'));
     for(const counter of await page.locator('.lp-stat [data-count]').all()){
       await counter.scrollIntoViewIfNeeded();
       await counter.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
