@@ -21,7 +21,7 @@ try {
   const page=await context.newPage();
   page.on('pageerror',error=>failures.push(error.message));
   const roles=[
-    ['public',[['/','.lp-workspace'],['/login','.auth-form, .auth-field'],['/signup','.auth-unavailable, .auth-field'],['/forgot-password','.auth-unavailable, .auth-form'],['/reset-password?token=layout-test-only','.auth-card'],['/signup/verify?token=layout-test-only','.auth-card'],['/staff/activate?token=layout-test-only','.staff-activation-card']]],
+    ['public',[['/','.lp-hero'],['/login','.auth-form, .auth-field'],['/signup','.auth-unavailable, .auth-field'],['/forgot-password','.auth-unavailable, .auth-form'],['/reset-password?token=layout-test-only','.auth-card'],['/signup/verify?token=layout-test-only','.auth-card'],['/staff/activate?token=layout-test-only','.staff-activation-card']]],
     ['creditor',[['/dashboard','.metrics-grid'],['/reports','.report-table'],['/cases','.cases-table'],['/cases/new','.new-case-form'],['/account','.profile-form'],['/support','.support-form'],['/notifications','[aria-label="Filter activity updates"]']]],
     ['admin',[['/dashboard','.metrics-grid'],['/cases','.cases-table'],['/staff','.staff-form'],['/follow-ups','.ops-metrics'],['/reports','.report-table'],['/operations','.health-grid']]],
     ['operator',[['/dashboard','.metrics-grid'],['/cases','.cases-table'],['/follow-ups','.ops-metrics'],['/reports','.report-table']]]
@@ -56,8 +56,8 @@ try {
           }
           if(route==='/'){
             await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-            const clipped=await page.evaluate(()=>Array.from(document.querySelectorAll('.lp-panel'))
-              .filter(panel=>panel.scrollWidth>panel.clientWidth+1).map(panel=>panel.querySelector('h2,h3,th,summary')?.textContent));
+            const clipped=await page.evaluate(()=>Array.from(document.querySelectorAll('.lp-card'))
+              .filter(panel=>panel.scrollWidth>panel.clientWidth+1).map(panel=>panel.textContent.slice(0,40)));
             if(clipped.length)failures.push({route,theme,width,height,clipped});
             await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
           }
@@ -71,11 +71,11 @@ try {
           // layout actually grows and forms retain a readable bounded width.
           if(width>=2560){
             if(route==='/'){
-              const layout=await page.locator('.lp-demo').evaluate(el=>{
-                const demo=el.getBoundingClientRect(),body=document.querySelector('.lp-body').getBoundingClientRect();
-                return {width:demo.width,offset:Math.abs(demo.left+demo.width/2-(body.left+body.width/2))};
+              const layout=await page.locator('.lp-hero').evaluate(el=>{
+                const rect=el.getBoundingClientRect();
+                return {width:rect.width,offset:Math.abs(rect.left+rect.width/2-document.documentElement.clientWidth/2)};
               });
-              if(layout.width<1600||layout.offset>2) failures.push({route,theme,width,height,layout});
+              if(layout.width<1500||layout.offset>2) failures.push({route,theme,width,height,layout});
             }else if(role==='public'&&['/login','/signup'].includes(route)){
               const layout=await page.locator('.login-layout').evaluate(el=>({
                 columns:getComputedStyle(el).gridTemplateColumns.split(' ').length,

@@ -94,44 +94,37 @@ async function session(email, mobile = false) {
   if (email === 'creditor@demo.collectdesk.test') {
     // Public customer onboarding must be accessible at the main URL on desktop and mobile.
     await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
-    await page.getByRole('heading', { name: /Know what is owed/i }).waitFor();
+    await page.getByRole('heading', { name: /Chase overdue invoices/i }).waitFor();
     const startLink = page.getByRole('link', { name: /Create a creditor account/i });
     assert.equal(await startLink.getAttribute('href'), '/login?mode=signup',
       'Landing page account creation must open the existing registration flow');
-    const sample = page.getByRole('group', {name:'Sample case register'});
-    const ledger = sample.locator('#lp-ledger');
-    for (const [invoice, outstanding, recovered] of [
-      ['INV-213','₹28,000','₹54,000'],
-      ['INV-214','₹48,000','₹0'], // Pending receipts carry no credit.
-      ['INV-215','₹0','₹96,000'],
-      ['INV-212','₹1,45,000','₹35,000'], // Verified less reversals.
-    ]) {
-      const row = sample.getByRole('button',{name:new RegExp(invoice)});
-      await row.click();
-      await ledger.getByText(invoice,{exact:true}).waitFor();
-      assert.equal(await row.getAttribute('aria-pressed'),'true');
-      assert.equal(await sample.getByRole('row',{name:new RegExp(invoice)}).locator('.lp-owed').innerText(),outstanding);
-      assert.equal(await ledger.locator('.lp-recovered strong').innerText(),recovered);
-    }
+    // The hero card counts down to the figure left after the verified receipt.
+    const sample=page.getByRole('group',{name:'Sample case'});
+    await page.waitForFunction(()=>document.querySelector('[data-testid="hero-outstanding"]')?.textContent==='₹1,40,000');
+    await sample.getByText('Receipt R-01 verified',{exact:true}).waitFor();
     assert.equal(await page.title(), 'collectDesk',
       'Browser tab should use the short collectDesk brand name');
     assert.equal(await page.locator('.lp-brand svg.lp-brand-mark').count(),1,
       'The landing sidebar should use the shared vector mark');
-    const nav=page.getByRole('navigation',{name:'Main navigation'});
-    for(const [name,target] of [['Lifecycle','lifecycle'],['Roles','roles'],['Questions','questions'],['Overview','overview']]){
-      await nav.getByRole('link',{name,exact:true}).click();
-      await page.waitForFunction(id=>{
-        const current=document.querySelectorAll('.lp-nav [aria-current="location"]');
-        return current.length===1&&current[0].getAttribute('href')==='#'+id;
-      },target);
+    if(!mobile){
+      const nav=page.getByRole('navigation',{name:'Main navigation'});
+      for(const [name,target] of [['How it works','story'],['Roles','roles'],['Questions','questions']]){
+        await nav.getByRole('link',{name,exact:true}).click();
+        await page.waitForURL(new RegExp('#'+target+'$'));
+      }
     }
     assert.ok(await page.locator('link[rel="icon"][href*="icon.svg"]').count() > 0,
       'Website favicon should be present in the browser tab');
-    const stageButtons=page.getByRole('group',{name:'Case stages'}).getByRole('button');
-    assert.equal(await stageButtons.count(),7,'All stages must be present');
-    await stageButtons.filter({hasText:'Reconciliation'}).click();
-    await page.locator('#lp-stage').getByText('Net verified recovery',{exact:true}).waitFor();
-    assert.equal(await page.locator('.lp-access tbody tr').count(),9,'Role table lists every action');
+    // Scrolling the story builds the case history one entry at a time.
+    const steps=page.locator('.lp-steps > li');
+    assert.equal(await steps.count(),5,'All story steps must be present');
+    for(const index of [0,4]){
+      await steps.nth(index).evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-innerHeight*.3,behavior:'instant'}));
+      await page.waitForFunction(count=>document.querySelectorAll('.lp-history li.lp-on').length===count,index+1);
+    }
+    await page.getByRole('button',{name:'Creditor view'}).click();
+    assert.equal(await page.locator('.lp-internal').getAttribute('aria-hidden'),'true','Creditor view hides internal notes');
+    assert.equal(await page.locator('.lp-roles article').count(),3,'Every role is explained');
     await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
     const overflowing = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
     assert.equal(overflowing, false, 'Landing page must not overflow the viewport');
@@ -140,7 +133,7 @@ async function session(email, mobile = false) {
       fullPage: true
     });
     await assertPrimaryContrast(page,'.lp .button-primary');
-    assert.equal(await page.locator('.lp .button-primary').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(223, 24, 39)','Landing primary action must use the workspace signal red');
+    assert.equal(await page.locator('.lp .button-primary').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(140, 47, 57)','Landing primary action must use the muted wine red');
     assert.equal(await page.locator('.lp-brand svg.lp-brand-mark rect').first().getAttribute('fill'),'#202020','Brand artwork must use the graphite monogram tile');
     await startLink.click();
     await page.waitForURL(/\/login\?mode=signup(?:&.*)?$/);

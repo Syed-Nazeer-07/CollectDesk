@@ -1,0 +1,12 @@
+/* Public pages use a deeper, muted wine red. The signed-in workspace is unchanged. */
+html:root:has(.lp), html:root:has(.login-layout) {
+  --accent:#d49499; --accent-hover:#deaaae; --accent-active:#bd777d;
+  --accent-ink:#141414; --accent-text:#d49499; --accent-soft:rgba(212,148,153,.13);
+  --action-slate:#8c2f39; --action-slate-hover:#76262f; --mark-accent:#c9737b;
+}
+html:root[data-theme="light"]:has(.lp), html:root[data-theme="light"]:has(.login-layout) {
+  --accent:#8c2f39; --accent-hover:#76262f; --accent-active:#641f27;
+  --accent-ink:#fff; --accent-text:#8c2f39; --accent-soft:rgba(140,47,57,.09);
+}
+html:root .login-layout .login-story {--ink-accent:#d49499; --accent-soft:rgba(212,148,153,.13)}
+html:root[data-theme="dark"] .login-layout .login-submit {border-color:var(--action-slate)}

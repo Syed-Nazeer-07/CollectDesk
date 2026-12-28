@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   LoaderCircle,
 } from 'lucide-react';
+import '../app/public-accent.css';
 import { api, User } from '@/lib/api';
 import { ThemeToggle } from '@/components/ThemeProvider';
 import {useWorkspaceSession} from '@/components/WorkspaceSessionProvider';
