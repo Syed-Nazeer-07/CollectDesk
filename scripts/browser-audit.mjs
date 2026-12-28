@@ -98,26 +98,8 @@ async function session(email, mobile = false) {
     const startLink = page.getByRole('link', { name: /Create a creditor account/i });
     assert.equal(await startLink.getAttribute('href'), '/login?mode=signup',
       'Landing page account creation must open the existing registration flow');
-    const desk = page.getByRole('group',{name:'Sample receipt verification'});
-    await page.waitForFunction(()=>document.querySelector('.lp-desk')?.dataset.playing==='true');
-    await desk.getByRole('button',{name:'Pause motion'}).click();
-    assert.equal(await desk.getAttribute('data-playing'),'false');
-    const outstandingShows=value=>page.waitForFunction(v=>
-      document.querySelector('[data-testid="desk-outstanding"]')?.textContent===v,value);
-    await desk.getByRole('button',{name:'Verify receipt'}).click();
-    assert.equal(await desk.getAttribute('data-phase'),'verified');
-    await outstandingShows('₹1,40,000');
-    await desk.getByRole('button',{name:'Next receipt'}).click();
-    await desk.getByRole('button',{name:'Reject receipt'}).click();
-    await outstandingShows('₹82,000'); // A rejected receipt carries no credit.
-    await desk.getByRole('button',{name:'Play motion'}).click();
-    await page.waitForFunction(()=>document.querySelector('.lp-desk')?.dataset.playing==='true');
-    await page.getByRole('link',{name:'Explore demo'}).click();
-    await page.waitForURL(/#preview$/);
-    await page.waitForFunction(()=>document.querySelector('.lp-desk')?.dataset.playing==='false');
-    const sample = page.getByRole('group', {name:'Interactive sample workspace'});
-    const ledger = sample.locator('#sample-ledger');
-    await page.waitForFunction(()=>document.querySelector('.lp-motion-ready'));
+    const sample = page.getByRole('group', {name:'Sample case register'});
+    const ledger = sample.locator('#lp-ledger');
     for (const [invoice, outstanding, recovered] of [
       ['INV-213','₹28,000','₹54,000'],
       ['INV-214','₹48,000','₹0'], // Pending receipts carry no credit.
@@ -128,85 +110,37 @@ async function session(email, mobile = false) {
       await row.click();
       await ledger.getByText(invoice,{exact:true}).waitFor();
       assert.equal(await row.getAttribute('aria-pressed'),'true');
-      assert.equal(await row.locator('strong').innerText(),outstanding);
-      assert.equal(await ledger.locator('.sample-summary strong').innerText(),recovered);
+      assert.equal(await sample.getByRole('row',{name:new RegExp(invoice)}).locator('.lp-owed').innerText(),outstanding);
+      assert.equal(await ledger.locator('.lp-recovered strong').innerText(),recovered);
     }
-    assert.equal(await page.locator('.cdl-feature').count(), 6,
-      'Landing page should explain the core product capabilities');
-    await page.getByRole('heading',{name:'Monthly recovery reports'}).waitFor();
-    await page.getByRole('heading',{name:'Internal follow-up queue'}).waitFor();
-    assert.equal(await page.locator('.cdl-step').count(), 3,
-      'Customer onboarding should clearly explain each step');
     assert.equal(await page.title(), 'collectDesk',
       'Browser tab should use the short collectDesk brand name');
-    assert.equal(await page.locator('.lp-brand svg.lp-brand-mark').count(),2,
-      'The landing header and footer should use the shared vector mark');
-    if(!mobile){
-      const nav=page.getByRole('navigation',{name:'Main navigation'});
-      for(const [name,target] of [
-        ['Features','features'],['Lifecycle','stages'],['Roles','roles'],['FAQ','faq']
-      ]){
-        await nav.getByRole('link',{name,exact:true}).click();
-        await page.waitForFunction(id=>{
-          const link=document.querySelector('.lp-nav-link[href="#'+id+'"]');
-          return link?.getAttribute('aria-current')==='location' &&
-            link.classList.contains('lp-active') &&
-            document.querySelectorAll('.lp-nav-link.lp-active').length===1;
-        },target);
-      }
-      await page.evaluate(()=>document.getElementById('roles')?.scrollIntoView({behavior:'instant',block:'start'}));
-      await page.waitForFunction(()=>
-        document.querySelector('.lp-nav-link[href="#roles"]')?.getAttribute('aria-current')==='location'
-      );
-      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
-      await page.waitForFunction(()=>window.scrollY<5);
+    assert.equal(await page.locator('.lp-brand svg.lp-brand-mark').count(),1,
+      'The landing sidebar should use the shared vector mark');
+    const nav=page.getByRole('navigation',{name:'Main navigation'});
+    for(const [name,target] of [['Lifecycle','lifecycle'],['Roles','roles'],['Questions','questions'],['Overview','overview']]){
+      await nav.getByRole('link',{name,exact:true}).click();
+      await page.waitForFunction(id=>{
+        const current=document.querySelectorAll('.lp-nav [aria-current="location"]');
+        return current.length===1&&current[0].getAttribute('href')==='#'+id;
+      },target);
     }
     assert.ok(await page.locator('link[rel="icon"][href*="icon.svg"]').count() > 0,
       'Website favicon should be present in the browser tab');
-    assert.equal(await page.locator('.lp-f-orange, .lp-f-sky').count(),0,
-      'Unnecessary circular floating graphics must not be displayed');
-    assert.equal(await page.locator('.cdl-feature[href^="#stage-"]').count(),6,
-      'Feature cards link directly to relevant stages');
-    assert.equal(await page.locator('.lp-chip[href^="#stage-"]').count(),7,'All stage links must be present');
-    assert.equal(await page.locator('.lp-step').count(),7,'All scroll-driven stages must be present');
-    assert.ok(await page.locator('#statement .lp-w').count()>10,'Scroll-reveal statement must remain');
-    for(const counter of await page.locator('.lp-stat [data-count]').all()){
-      await counter.scrollIntoViewIfNeeded();
-      await counter.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
-      await page.waitForFunction(el=>el.textContent===el.dataset.count,await counter.elementHandle(),{timeout:5000});
-    }
-    await page.waitForFunction(()=>Array.from(document.querySelectorAll('[data-count]')).every(el=>el.textContent===el.dataset.count));
-
-
-    await page.evaluate(()=>document.querySelector('#stage-5')?.scrollIntoView({behavior:'instant',block:'start'}));
-    await page.waitForFunction(()=>document.querySelector('.lp-panel[data-i="5"]')?.classList.contains('lp-on'));
-    await page.locator('.lp-panel[data-i="5"]').getByText('Net verified recovery',{exact:true}).waitFor();
-    assert.equal(await page.locator('[data-stage-current]').innerText(),'06 / 07');
-    await page.getByRole('link',{name:'Next stage',exact:true}).click();
-    await page.waitForFunction(()=>document.querySelector('.lp-panel[data-i="6"]')?.classList.contains('lp-on'));
-    assert.equal(await page.getByRole('link',{name:'Next stage',exact:true}).getAttribute('aria-disabled'),'true');
-    assert.equal(await page.locator('[data-stage-current]').innerText(),'07 / 07');
-    await page.getByRole('link',{name:'Previous stage',exact:true}).click();
-    await page.waitForFunction(()=>document.querySelector('.lp-panel[data-i="5"]')?.classList.contains('lp-on'));
+    const stageButtons=page.getByRole('group',{name:'Case stages'}).getByRole('button');
+    assert.equal(await stageButtons.count(),7,'All stages must be present');
+    await stageButtons.filter({hasText:'Reconciliation'}).click();
+    await page.locator('#lp-stage').getByText('Net verified recovery',{exact:true}).waitFor();
+    assert.equal(await page.locator('.lp-access tbody tr').count(),9,'Role table lists every action');
     await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
-    if(mobile){
-      await page.locator('.lp-mobile-nav summary').click();
-      await page.locator('.lp-mobile-nav').getByRole('link',{name:'FAQ'}).click();
-      await page.waitForURL(/#faq$/);
-      assert.equal(await page.locator('.lp-mobile-nav').getAttribute('open'),null);
-      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
-    }
-    const roleColor=await page.locator('#roles h2').evaluate(el=>getComputedStyle(el).color);
-    assert.notEqual(roleColor,'rgb(244, 238, 221)',
-      'Roles heading must remain readable on the role section');
     const overflowing = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
     assert.equal(overflowing, false, 'Landing page must not overflow the viewport');
     await page.screenshot({
       path: mobile ? 'browser-audit-results/mobile-landing.png' : 'browser-audit-results/desktop-landing.png',
       fullPage: true
     });
-    await assertPrimaryContrast(page,'.lp .lp-btn-accent');
-    assert.equal(await page.locator('.lp .lp-btn-accent').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(39, 80, 125)','Landing primary action must use ink blue');
+    await assertPrimaryContrast(page,'.lp .button-primary');
+    assert.equal(await page.locator('.lp .button-primary').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(223, 24, 39)','Landing primary action must use the workspace signal red');
     assert.equal(await page.locator('.lp-brand svg.lp-brand-mark rect').first().getAttribute('fill'),'#202020','Brand artwork must use the graphite monogram tile');
     await startLink.click();
     await page.waitForURL(/\/login\?mode=signup(?:&.*)?$/);

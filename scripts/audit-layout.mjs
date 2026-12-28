@@ -21,7 +21,7 @@ try {
   const page=await context.newPage();
   page.on('pageerror',error=>failures.push(error.message));
   const roles=[
-    ['public',[['/','.lp-hero'],['/login','.auth-form, .auth-field'],['/signup','.auth-unavailable, .auth-field'],['/forgot-password','.auth-unavailable, .auth-form'],['/reset-password?token=layout-test-only','.auth-card'],['/signup/verify?token=layout-test-only','.auth-card'],['/staff/activate?token=layout-test-only','.staff-activation-card']]],
+    ['public',[['/','.lp-workspace'],['/login','.auth-form, .auth-field'],['/signup','.auth-unavailable, .auth-field'],['/forgot-password','.auth-unavailable, .auth-form'],['/reset-password?token=layout-test-only','.auth-card'],['/signup/verify?token=layout-test-only','.auth-card'],['/staff/activate?token=layout-test-only','.staff-activation-card']]],
     ['creditor',[['/dashboard','.metrics-grid'],['/reports','.report-table'],['/cases','.cases-table'],['/cases/new','.new-case-form'],['/account','.profile-form'],['/support','.support-form'],['/notifications','[aria-label="Filter activity updates"]']]],
     ['admin',[['/dashboard','.metrics-grid'],['/cases','.cases-table'],['/staff','.staff-form'],['/follow-ups','.ops-metrics'],['/reports','.report-table'],['/operations','.health-grid']]],
     ['operator',[['/dashboard','.metrics-grid'],['/cases','.cases-table'],['/follow-ups','.ops-metrics'],['/reports','.report-table']]]
@@ -56,27 +56,9 @@ try {
           }
           if(route==='/'){
             await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-            const deskFit=await page.locator('.lp-desk').evaluate(el=>{
-              const r=el.getBoundingClientRect();
-              return Array.from(el.querySelectorAll('button')).every(button=>{
-                const b=button.getBoundingClientRect();return b.left>=r.left-1&&b.right<=r.right+1&&button.scrollWidth<=button.clientWidth+1;
-              });
-            });
-            if(!deskFit)failures.push({route,theme,width,height,desk:'Controls exceed the verification desk'});
-            await page.evaluate(()=>document.querySelector('#stage-5')?.scrollIntoView({behavior:'instant',block:'start'}));
-            await page.waitForFunction(()=>document.querySelector('.lp-panel[data-i="5"]')?.classList.contains('lp-on'));
-            const fit=await page.locator('.lp-panel[data-i="5"]').evaluate(el=>({overflow:el.scrollWidth-el.clientWidth,verticalOverflow:el.scrollHeight-el.clientHeight}));
-            if(fit.verticalOverflow>2)failures.push({route,theme,width,height,stageVertical:fit.verticalOverflow});
-            const arrangement=await page.locator('.lp-stages').evaluate(el=>{
-              const card=el.querySelector('.lp-visual').getBoundingClientRect();
-              const stage=el.querySelector('#stage-5').getBoundingClientRect();
-              const heading=el.querySelector('#stage-5 h3').getBoundingClientRect();
-              return {columns:getComputedStyle(el).gridTemplateColumns.split(' ').length,overlap:card.left<heading.right&&card.right>heading.left&&card.bottom>heading.top&&card.top<heading.bottom,stageTop:stage.top,cardBottom:card.bottom};
-            });
-            if(width>=600&&width<=900&&width>height&&arrangement.columns!==2)failures.push({route,theme,width,height,layout:'Landscape preview must use two columns'});
-            if(arrangement.overlap)failures.push({route,theme,width,height,layout:'Preview covers the active stage heading'});
-
-            if(fit.overflow>1)failures.push({route,theme,width,height,stage:fit});
+            const clipped=await page.evaluate(()=>Array.from(document.querySelectorAll('.lp-panel'))
+              .filter(panel=>panel.scrollWidth>panel.clientWidth+1).map(panel=>panel.querySelector('h2,h3,th,summary')?.textContent));
+            if(clipped.length)failures.push({route,theme,width,height,clipped});
             await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
           }
           const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
@@ -89,12 +71,11 @@ try {
           // layout actually grows and forms retain a readable bounded width.
           if(width>=2560){
             if(route==='/'){
-              const layout=await page.locator('.lp-hero-copy').evaluate(el=>{
-                const rect=el.getBoundingClientRect();
-                const preview=document.querySelector('.lp-dash').getBoundingClientRect();
-                return {width:rect.width,offset:Math.abs(rect.left+rect.width/2-innerWidth/2),previewWidth:preview.width};
+              const layout=await page.locator('.lp-demo').evaluate(el=>{
+                const demo=el.getBoundingClientRect(),body=document.querySelector('.lp-body').getBoundingClientRect();
+                return {width:demo.width,offset:Math.abs(demo.left+demo.width/2-(body.left+body.width/2))};
               });
-              if(layout.width<1000||layout.offset>2||layout.previewWidth<1100) failures.push({route,theme,width,height,layout});
+              if(layout.width<1600||layout.offset>2) failures.push({route,theme,width,height,layout});
             }else if(role==='public'&&['/login','/signup'].includes(route)){
               const layout=await page.locator('.login-layout').evaluate(el=>({
                 columns:getComputedStyle(el).gridTemplateColumns.split(' ').length,

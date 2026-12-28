@@ -18,7 +18,6 @@ import {
   ShieldCheck,
   LoaderCircle,
 } from 'lucide-react';
-import '../app/public-theme.css';
 import { api, User } from '@/lib/api';
 import { ThemeToggle } from '@/components/ThemeProvider';
 import {useWorkspaceSession} from '@/components/WorkspaceSessionProvider';
@@ -520,9 +519,6 @@ export default function AuthWorkspace({ initialMode }: { initialMode: AuthMode }
                 {/* Interactive Password Requirements Checklist */}
                 {password.length > 0 && (
                   <div className="password-checklist" aria-label="Password requirements">
-                    <span className="password-meter" aria-hidden="true">
-                      <i style={{ transform: `scaleX(${[hasMinLength, hasUpper && hasLower, hasNumber].filter(Boolean).length / 3})` }} />
-                    </span>
                     <span className={`check-pill ${hasMinLength ? 'valid' : ''}`}>
                       <Check size={12} /> 12+ characters
                     </span>
