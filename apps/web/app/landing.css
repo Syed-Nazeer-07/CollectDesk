@@ -1,7 +1,13 @@
 /* Landing page. Colours come from the workspace theme plus public-accent.css. */
 html:has(.lp) {scroll-behavior:smooth}
-.lp {--ease:cubic-bezier(.2,.8,.2,1); --radius-md:9px; overflow-x:clip}
-.lp-wrap {width:min(1200px,100% - 40px); margin-inline:auto}
+.lp {--ease:cubic-bezier(.2,.8,.2,1); --radius-md:9px; --z:1; zoom:var(--z); overflow-x:clip}
+.lp-wrap {width:min(1240px,100% - 40px); margin-inline:auto}
+/* Scale the whole page up on roomier screens, as browser zoom would.
+   Viewport units are divided by --z wherever they are used below. */
+@media (min-width:1280px) and (min-height:640px) {.lp {--z:1.1}}
+@media (min-width:1440px) and (min-height:720px) {.lp {--z:1.2}}
+@media (min-width:1800px) and (min-height:880px) {.lp {--z:1.42}}
+@media (min-width:2400px) and (min-height:1200px) {.lp {--z:1.9}}
 .lp h3 {font-size:22px}
 .lp section[id] {scroll-margin-top:76px}
 
@@ -14,13 +20,13 @@ html:has(.lp) {scroll-behavior:smooth}
 .lp-header nav {display:flex; gap:28px; font-size:15px; font-weight:500}
 .lp-header nav a, .lp-signin {padding-block:8px; background:linear-gradient(currentColor,currentColor) left bottom/0 1.5px no-repeat; transition:background-size .3s var(--ease)}
 .lp-header nav a:hover, .lp-signin:hover {background-size:100% 1.5px}
-.lp-account {display:flex; align-items:center; gap:18px; font-size:15px; font-weight:600}
+.lp-account {display:flex; align-items:center; gap:18px; font-size:15px; font-weight:600; white-space:nowrap}
 .lp .theme-toggle-text {display:none}
 .lp .theme-toggle-btn {padding:4px}
 .lp .button {min-height:46px; padding-inline:22px; font-size:15px}
 
-.lp-hero {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; align-items:center; min-height:min(720px,calc(100svh - 76px)); padding-block:40px 72px}
-.lp-hero h1 {font-size:clamp(40px,5.2vw,68px); line-height:1.06; letter-spacing:-.045em}
+.lp-hero {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; align-items:center; min-height:calc(100svh / var(--z) - 76px); padding-block:24px 28px; grid-template-rows:1fr auto; row-gap:28px}
+.lp-hero h1 {font-size:clamp(40px,calc(5.6vw / var(--z)),76px); line-height:1.06; letter-spacing:-.045em}
 .lp-hero h1 > span > span {display:inline-block}
 .lp-hero-copy > p {max-width:500px; margin:24px 0 32px; font-size:18px}
 .lp-hero-copy small {display:block; margin-top:18px; color:var(--fg-faint)}
@@ -39,23 +45,35 @@ html:has(.lp) {scroll-behavior:smooth}
 .lp-bad {color:var(--rose)}
 
 .lp-stage {--px:0; --py:0; position:relative; padding-bottom:112px}
-.lp-main-card {width:min(440px,100%); margin-left:auto; padding:28px; box-shadow:0 40px 70px -45px rgba(0,0,0,.45)}
+.lp-main-card {width:min(480px,100%); margin-left:auto; padding:28px; box-shadow:0 40px 70px -45px rgba(0,0,0,.45)}
 .lp-main-card .lp-label {margin-top:22px}
 .lp-main-card dl {margin:0}
 .lp-main-card dl div {display:flex; justify-content:space-between; padding:12px 0; border-top:1px solid var(--line); font-size:14px}
 .lp-main-card dl div:last-child {padding-bottom:0}
 .lp-main-card dd {margin:0; font-weight:700; font-variant-numeric:tabular-nums}
 .lp-meter {height:8px; margin:14px 0 22px; border-radius:8px; background:var(--bg-3); overflow:hidden}
-.lp-meter i {display:block; width:22%; height:100%; background:var(--mint); transform-origin:left}
+.lp-meter i {display:block; height:100%; background:var(--mint); transform-origin:left; transition:transform .9s var(--ease)}
+.lp-main-card .lp-pill, .lp-main-card dd {animation:lp-pop .4s var(--ease)}
 .lp-follow {position:absolute; left:0; bottom:8px; width:260px; padding:18px 20px; box-shadow:0 30px 45px -30px rgba(0,0,0,.5)}
 .lp-follow p:last-child {font-size:13px}
-.lp-toast {position:absolute; right:0; bottom:22px; display:flex; gap:12px; align-items:center; max-width:310px; padding:16px 18px; border-radius:14px; background:#202020; border:1px solid #404040; color:#fafafa; box-shadow:0 30px 45px -28px rgba(0,0,0,.6)}
+.lp-toast {position:absolute; right:0; bottom:22px; width:310px; padding:16px 18px; border-radius:14px; background:#202020; border:1px solid #404040; color:#fafafa; box-shadow:0 30px 45px -28px rgba(0,0,0,.6)}
 .lp-toast p {color:#bbb; font-size:13px; line-height:1.4}
-.lp-toast > span {display:grid; place-items:center; flex:none; width:30px; height:30px; border-radius:50%; background:#86b89a; color:#14241b}
+.lp-toast .lp-swap {display:flex; gap:12px; align-items:center}
+.lp-swap {animation:lp-rise .45s var(--ease)}
+.lp-toast .lp-swap > span {display:grid; place-items:center; flex:none; width:30px; height:30px; border-radius:50%; background:#86b89a; color:#14241b}
 .lp-main-card, .lp-follow, .lp-toast {transition:translate .5s var(--ease)}
 .lp-main-card {translate:calc(var(--px) * 8px) calc(var(--py) * 8px)}
 .lp-follow {translate:calc(var(--px) * 22px) calc(var(--py) * 18px)}
 .lp-toast {translate:calc(var(--px) * -18px) calc(var(--py) * -14px)}
+
+.lp-track {grid-column:1 / -1; display:flex; align-items:center; gap:16px}
+.lp-play {display:grid; place-items:center; flex:none; width:38px; height:38px; border-radius:50%; border:1px solid var(--border); background:var(--panel)}
+.lp-track ol {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; flex:1; margin:0; padding:0; list-style:none}
+.lp-track li button {display:block; width:100%; padding:0; text-align:left; font-size:14px; font-weight:600; color:var(--fg-faint); transition:color .3s}
+.lp-track i {display:block; height:4px; margin-bottom:10px; border-radius:4px; background:linear-gradient(var(--accent),var(--accent)) left/0% 100% no-repeat var(--bg-3); transition:background-size .6s var(--ease)}
+.lp-track li.lp-past i, .lp-track li.lp-now i {background-size:100% 100%}
+.lp-track li.lp-now button {color:var(--fg)}
+.lp-track li.lp-past button {color:var(--fg-dim)}
 
 .lp-band {padding-block:96px; background:var(--panel); border-block:1px solid var(--line)}
 .lp-section {padding-top:104px}
@@ -65,11 +83,11 @@ html:has(.lp) {scroll-behavior:smooth}
 
 .lp-story {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:72px; align-items:start}
 .lp-steps {--done:0; position:relative; margin:0; padding:0; list-style:none}
-.lp-steps::before, .lp-steps::after {content:""; position:absolute; left:5px; top:8px; width:2px; height:calc(100% - 24vh); background:var(--line)}
+.lp-steps::before, .lp-steps::after {content:""; position:absolute; left:5px; top:8px; width:2px; height:calc(100% - 38vh / var(--z)); background:var(--line)}
 .lp-steps::after {background:var(--accent); transform-origin:top; transform:scaleY(var(--done)); transition:transform .5s var(--ease)}
-.lp-steps li {position:relative; min-height:38vh; padding-left:40px; opacity:.45; transition:opacity .35s}
+.lp-steps li {position:relative; min-height:calc(34vh / var(--z)); padding-left:40px; opacity:.45; transition:opacity .35s}
 .lp-steps li::before {content:""; position:absolute; z-index:1; left:0; top:6px; width:12px; height:12px; border-radius:50%; background:var(--panel); border:2px solid var(--border); transition:background-color .3s,border-color .3s,box-shadow .3s}
-.lp-steps li:last-child {min-height:24vh}
+.lp-steps li:last-child {min-height:calc(38vh / var(--z))}
 .lp-steps li.lp-on {opacity:1}
 .lp-steps li.lp-on::before {background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 5px var(--accent-soft)}
 .lp-day {font-size:13px; font-weight:700; color:var(--accent-text)}
@@ -86,7 +104,8 @@ html:has(.lp) {scroll-behavior:smooth}
 .lp-history li.lp-on {grid-template-rows:1fr; opacity:1; translate:0 0}
 .lp-history li > div {border-top:1px solid var(--line)}
 .lp-history li > div > div {flex:1; min-width:0; padding:12px 0}
-.lp-history li p {font-size:13px}
+.lp-history li p {font-size:13px; max-height:0; overflow:hidden; opacity:0; transition:max-height .4s var(--ease),opacity .4s}
+.lp-history li.lp-current p {max-height:44px; opacity:1}
 .lp-history li small {padding-top:13px; color:var(--fg-faint); white-space:nowrap}
 .lp-dot {flex:none; width:8px; height:8px; margin-top:20px; border-radius:50%; background:currentColor}
 .lp-dot.lp-green, .lp-dot.lp-amber, .lp-dot.lp-blue {background:currentColor}
@@ -130,10 +149,6 @@ html:has(.lp) {scroll-behavior:smooth}
 .lp-foot {display:flex; flex-wrap:wrap; gap:12px 24px; padding-block:40px; font-size:13px; color:var(--fg-faint)}
 .lp-foot span {margin-right:auto}
 
-@media (min-width:2200px) {
-  .lp-wrap {width:1600px}
-  .lp-main-card {width:520px}
-}
 /* Short laptop screens: keep the whole case history in view. */
 @media (max-height:760px) and (min-width:981px) {
   .lp-history-wrap {top:88px}
@@ -148,6 +163,7 @@ html:has(.lp) {scroll-behavior:smooth}
   .lp-hero, .lp-story, .lp-questions {grid-template-columns:minmax(0,1fr)}
   .lp-hero {gap:40px; min-height:0}
   .lp-main-card {margin-inline:auto}
+  .lp-hero {grid-template-rows:auto}
   .lp-stage {width:100%; max-width:520px; margin-inline:auto}
   .lp-features, .lp-roles {grid-template-columns:minmax(0,1fr); gap:40px}
   .lp-roles {gap:16px}
@@ -167,6 +183,10 @@ html:has(.lp) {scroll-behavior:smooth}
   .lp-brand-mark {width:30px; height:30px}
   .lp-stage {padding-bottom:0}
   .lp-follow, .lp-toast {position:static; width:auto; max-width:none; margin-top:12px}
+  .lp-track {gap:10px}
+  .lp-track ol {gap:5px}
+  .lp-track li button {font-size:0; min-height:24px}
+  .lp-track li.lp-now button {font-size:11px; white-space:nowrap}
   .lp-band {padding-block:64px}
   .lp-section {padding-top:72px}
   .lp-final {margin-top:72px; padding:32px 24px}
@@ -176,10 +196,13 @@ html:has(.lp) {scroll-behavior:smooth}
   .lp-hero h1 > span > span {animation:lp-word .7s var(--ease) backwards; animation-delay:calc(var(--n) * 55ms)}
   .lp-hero-copy > :not(h1) {animation:lp-rise .7s var(--ease) .45s backwards}
   .lp-main-card {animation:lp-rise .9s var(--ease) .15s backwards}
-  .lp-meter i {animation:lp-fill .9s var(--ease) .7s backwards}
-  .lp-follow {animation:lp-rise .6s var(--ease) 1.5s backwards}
-  .lp-toast {animation:lp-slide .6s var(--ease) 2.1s backwards}
-  .lp-toast > span {animation:lp-pop .5s cubic-bezier(.3,1.7,.5,1) 2.4s backwards}
+  .lp-follow {animation:lp-rise .6s var(--ease) .6s backwards, lp-float 6s ease-in-out 1.2s infinite}
+  .lp-toast {animation:lp-slide .6s var(--ease) .9s backwards, lp-float 6s ease-in-out 3.5s infinite}
+  .lp-stage:not(.lp-playing) :is(.lp-follow,.lp-toast) {animation-play-state:paused}
+  .lp-toast .lp-swap > span {animation:lp-pop .5s cubic-bezier(.3,1.7,.5,1)}
+  .lp-assign .lp-owner i {animation:lp-ring 2.4s ease-out infinite}
+  .lp-roles article {transition:translate .3s var(--ease),box-shadow .3s}
+  .lp-roles article.lp-in:hover, .lp-roles article:hover {translate:0 -6px; box-shadow:0 26px 40px -30px rgba(0,0,0,.45)}
   .lp-anim [data-reveal] {opacity:0; translate:0 28px; transition:opacity .7s var(--ease),translate .7s var(--ease); transition-delay:calc(var(--n,0) * 110ms)}
   .lp-anim [data-reveal].lp-in {opacity:1; translate:0 0}
   .lp-anim [data-reveal].lp-in .lp-assign .lp-owner {animation:lp-slide .6s var(--ease) .6s backwards}
@@ -192,6 +215,12 @@ html:has(.lp) {scroll-behavior:smooth}
   html:has(.lp) {scroll-behavior:auto}
   .lp * {transition:none !important}
 }
+/* A reading-progress line, where the browser can drive it from scrolling. */
+@supports (animation-timeline:scroll()) {
+  .lp-header::after {content:""; position:absolute; left:0; bottom:-1px; width:100%; height:2px; background:var(--accent); transform-origin:left; animation:lp-fill linear; animation-timeline:scroll(root)}
+}
+@keyframes lp-float {50% {transform:translateY(-9px)}}
+@keyframes lp-ring {0% {box-shadow:0 0 0 0 var(--accent)} 70%,100% {box-shadow:0 0 0 9px transparent}}
 @keyframes lp-word {from {opacity:0; translate:0 .45em; filter:blur(6px)}}
 @keyframes lp-rise {from {opacity:0; translate:0 22px}}
 @keyframes lp-slide {from {opacity:0; translate:40px 0}}
