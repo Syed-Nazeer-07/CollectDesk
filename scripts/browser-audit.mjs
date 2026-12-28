@@ -20,7 +20,7 @@ const sessions = [];
 let step = 'initialization';
 
 
-// Primary actions use white text and a sufficiently dark signal red background.
+// Primary actions use white text on a sufficiently dark fill.
 // Calculate contrast from the browser's computed colors, not hard-coded tokens.
 async function assertPrimaryContrast(page,selector){
   const {textColor,background}=await page.locator(selector).first().evaluate(node=>{
@@ -40,7 +40,7 @@ async function assertPrimaryContrast(page,selector){
   const ratio=(Math.max(fg,bg)+0.05)/(Math.min(fg,bg)+0.05);
   assert.ok(ratio>=4.5,
     selector+' contrast below WCAG AA: '+ratio.toFixed(2)+' ('+textColor+' on '+background+')');
-  assert.ok(fg>bg,'Primary action should use light text on signal red.');
+  assert.ok(fg>bg,'Primary action should use light text on its filled background.');
 }
 
 // Measure actual browser layout: catch inline icon/text collisions in empty states.
@@ -214,7 +214,7 @@ async function session(email, mobile = false) {
       fullPage: true
     });
     await assertPrimaryContrast(page,'.lp .lp-btn-accent');
-    assert.equal(await page.locator('.lp .lp-btn-accent').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(223, 24, 39)','Landing primary action must use signal red');
+    assert.equal(await page.locator('.lp .lp-btn-accent').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(39, 80, 125)','Landing primary action must use ink blue');
     assert.equal(await page.locator('.lp-brand svg.lp-brand-mark rect').first().getAttribute('fill'),'#202020','Brand artwork must use the graphite monogram tile');
     await startLink.click();
     await page.waitForURL(/\/login\?mode=signup(?:&.*)?$/);

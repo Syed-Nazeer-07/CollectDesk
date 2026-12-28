@@ -8,6 +8,7 @@ import {ArrowDown, ArrowRight, ArrowUpRight, BookOpenCheck, BriefcaseBusiness, C
 import InvoiceStory from '../components/InvoiceStory';
 import CasePreview from '../components/CasePreview';
 import './landing.css';
+import './public-theme.css';
 
 export const metadata:Metadata={
   title:'collectDesk',
@@ -53,8 +54,8 @@ const stages:Stage[]=[
 ];
 
 const orbitChips=[
-  {name:'Draft',color:'#9aa3b2'},{name:'Submitted',color:'var(--sky)'},{name:'Review',color:'var(--amber)'},{name:'Assigned',color:'var(--rose)'},
-  {name:'Progress',color:'var(--mint)'},{name:'Reconciliation',color:'var(--accent)'},{name:'Closed',color:'var(--fg)'}
+  {name:'Draft',color:'#9aa3b2'},{name:'Submitted',color:'var(--sky)'},{name:'Review',color:'var(--amber)'},{name:'Assigned',color:'var(--sky)'},
+  {name:'Progress',color:'var(--mint)'},{name:'Reconciliation',color:'var(--mint)'},{name:'Closed',color:'var(--fg)'}
 ];
 
 const capabilities=[
@@ -131,10 +132,9 @@ export default function LandingPage(){
       <section className="lp-hero" aria-labelledby="landing-title">
         <div className="lp-wrap lp-hero-copy">
           <div className="lp-intro">
-            <div className="lp-category">Invoice collections</div>
             <h1 id="landing-title">
               <span>Every invoice,</span>{' '}
-              <em>accounted for.</em>
+              <span>accounted for.</span>
             </h1>
             <p>Give every overdue invoice an owner. Track follow-ups, verify receipts and see what’s still outstanding.</p>
             <div className="lp-actions">
@@ -150,7 +150,7 @@ export default function LandingPage(){
         <div className="lp-wrap">
           <div className="lp-preview-head lp-rv">
             <div>
-              <span className="lp-kicker">Interactive demo</span>
+              
               <h2 id="preview-title">Know what is owed.</h2>
             </div>
             <p>Pick a sample invoice to see how verified receipts and reversals change its balance.</p>
@@ -191,7 +191,7 @@ export default function LandingPage(){
       <section className="lp-band lp-feature-section" id="features" aria-labelledby="features-title">
         <div className="lp-wrap">
           <div className="lp-stages-head lp-rv">
-            <span className="lp-kicker">Core platform</span>
+            
             <h2 id="features-title">From overdue to resolved.</h2>
             <p>Explore each step with the same sample invoice.</p>
           </div>
@@ -211,20 +211,20 @@ export default function LandingPage(){
       <section className="lp-band" id="stages" aria-labelledby="stages-title">
         <div className="lp-wrap">
           <div className="lp-stages-head lp-rv">
-            <span className="lp-kicker">How a case moves</span>
+            
             <h2 id="stages-title">Follow one case from draft to close.</h2>
             <p>Scroll through the lifecycle or use the preview arrows to explore each stage. See who acts and what changes in the case record.</p>
           </div>
           <div className="lp-stages">
             <div className="lp-steps">
               {stages.map((s,i)=><div key={s.title} id={`stage-${i}`} className={i===0?'lp-step lp-on':'lp-step'} data-i={i}>
-                <span className="lp-no">STAGE {i+1} OF {stages.length}</span><h3>{s.title}</h3><p>{s.copy}</p>
+                <span className="lp-no">Stage {i+1} of {stages.length}</span><h3>{s.title}</h3><p>{s.copy}</p>
                 <span className="lp-who"><Ic n={s.icon}/>{s.who}</span>
               </div>)}
             </div>
             <div className="lp-visual" aria-label="Case stage preview">
               <nav className="lp-stage-controls" aria-label="Walkthrough navigation">
-                <span className="lp-stage-control-label"><span>CASE WALKTHROUGH</span><strong data-stage-current>01 / 07</strong></span>
+                <span className="lp-stage-control-label"><span>Case walkthrough</span><strong data-stage-current>01 / 07</strong></span>
                 <span className="lp-stage-control-actions">
                   <a className="lp-stage-prev" href="#stage-0" aria-label="Previous stage" aria-disabled="true" tabIndex={-1}><Ic n="right"/></a>
                   <a className="lp-stage-next" href="#stage-1" aria-label="Next stage"><Ic n="right"/></a>
@@ -246,7 +246,7 @@ export default function LandingPage(){
       {/* ROLE-BASED ACCESS */}
       <section className="lp-paper lp-band" id="roles" aria-labelledby="roles-title">
         <div className="lp-wrap">
-          <span className="lp-kicker">Built for collaboration</span>
+          
           <h2 id="roles-title">Who can do what?</h2>
           <p className="lp-lead">Each role has a different view of the same case.</p>
           <div className="lp-role-grid">
@@ -263,7 +263,7 @@ export default function LandingPage(){
       <section className="lp-band" id="how-it-works" aria-labelledby="how-title">
         <div className="lp-wrap">
           <div className="lp-stages-head lp-rv">
-            <span className="lp-kicker">Getting started</span>
+            
             <h2 id="how-title">Get started in three steps.</h2>
             <p>Use fictional information only. CollectDesk does not contact debtors or process payments.</p>
           </div>
@@ -283,7 +283,7 @@ export default function LandingPage(){
       <section className="lp-band" id="faq" aria-labelledby="faq-title">
         <div className="lp-wrap">
           <div className="lp-faq-grid">
-            <div><span className="lp-kicker">Questions</span><h2 id="faq-title">Before you sign up.</h2><p className="lp-lead">CollectDesk is a sample-data preview. Here is what it does and does not do.</p></div>
+            <div><h2 id="faq-title">Before you sign up.</h2><p className="lp-lead">CollectDesk is a sample-data preview. Here is what it does and does not do.</p></div>
             <div>
               {faqs.map((f,i)=><details key={f.q} open={i===0}><summary>{f.q}<span className="lp-pl"><Ic n="plus"/></span></summary><p>{f.a}</p></details>)}
             </div>

@@ -39,7 +39,7 @@ export default function CasePreview() {
           ))}
         </div>
         <div className="sample-detail" id="sample-ledger" aria-live="polite" aria-atomic="true">
-          <div className="sample-head"><h2>Recovery ledger</h2><span>{item.invoice}</span></div>
+          <div className="sample-head"><h2>Recovery ledger</h2><span key={item.invoice}>{item.invoice}</span></div>
           <div className="sample-summary">
             <div className="sample-gauge">
               <svg viewBox="0 0 80 80" aria-hidden="true">
@@ -48,11 +48,11 @@ export default function CasePreview() {
               </svg>
               {percent}%
             </div>
-            <div><span>Net recovered</span><strong>{inr.format(net)}</strong>of {inr.format(item.amount)}</div>
+            <div><span>Net recovered</span><strong key={item.invoice}>{inr.format(net)}</strong>of {inr.format(item.amount)}</div>
           </div>
-          <div className="sample-line"><CircleCheck size={16} aria-hidden="true"/>Verified receipts<b>{inr.format(item.verified)}</b></div>
-          <div className="sample-line"><RotateCcw size={16} aria-hidden="true"/>Reversals<b>{inr.format(0 - item.reversed)}</b></div>
-          <div className="sample-line"><Clock3 size={16} aria-hidden="true"/>Pending review<b>{inr.format(item.pending)}</b></div>
+          <div className="sample-line"><CircleCheck size={16} aria-hidden="true"/>Verified receipts<b key={item.invoice}>{inr.format(item.verified)}</b></div>
+          <div className="sample-line"><RotateCcw size={16} aria-hidden="true"/>Reversals<b key={item.invoice}>{inr.format(0 - item.reversed)}</b></div>
+          <div className="sample-line"><Clock3 size={16} aria-hidden="true"/>Pending review<b key={item.invoice}>{inr.format(item.pending)}</b></div>
         </div>
       </div>
     </div>

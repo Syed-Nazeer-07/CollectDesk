@@ -16,7 +16,9 @@ import {
   Mail,
   Check,
   ShieldCheck,
+  LoaderCircle,
 } from 'lucide-react';
+import '../app/public-theme.css';
 import { api, User } from '@/lib/api';
 import { ThemeToggle } from '@/components/ThemeProvider';
 import {useWorkspaceSession} from '@/components/WorkspaceSessionProvider';
@@ -260,7 +262,7 @@ export default function AuthWorkspace({ initialMode }: { initialMode: AuthMode }
         </div>
 
         <div className="story-footer">
-          <span>SAMPLE PREVIEW ENVIRONMENT · NO REAL MONEY PROCESSED</span>
+          <span>Sample preview environment. No real money is processed.</span>
         </div>
       </section>
 
@@ -273,7 +275,7 @@ export default function AuthWorkspace({ initialMode }: { initialMode: AuthMode }
 
         <div className="login-card auth-unified-card">
           {/* Mode Switcher Tabs */}
-          <div className="auth-mode-switch" role="tablist" aria-label="Account access">
+          <div className="auth-mode-switch" data-mode={mode} role="tablist" aria-label="Account access">
             <button
               type="button"
               role="tab"
@@ -299,11 +301,8 @@ export default function AuthWorkspace({ initialMode }: { initialMode: AuthMode }
           </div>
 
           <div id="auth-panel-content" role="tabpanel" aria-label={isSignup ? 'Create account' : 'Sign in'}>
-            <span className="eyebrow">
-              {isSignup ? 'CREDITOR ONBOARDING' : 'COLLECTDESK ACCESS'}
-            </span>
-            <h1>{isSignup ? 'Create your account' : 'Welcome back'}</h1>
-            <p className="auth-panel-lead">
+            <h1 key={'title-' + mode}>{isSignup ? 'Create your account' : 'Welcome back'}</h1>
+            <p key={'lead-' + mode} className="auth-panel-lead">
               {isSignup
                 ? 'Fill in your details below to activate your commercial creditor workspace.'
                 : 'Sign in to access your cases, operational timelines, and recovery totals.'}
@@ -315,7 +314,7 @@ export default function AuthWorkspace({ initialMode }: { initialMode: AuthMode }
 
             {!isSignup ? (
               /* --- Sign In Form --- */
-              <form className="form login-form" onSubmit={signIn}>
+              <form key="login" className="form login-form" onSubmit={signIn}>
                 <label className="auth-field">
                   <span>Work email address</span>
                   <div className="input-with-icon">
@@ -364,7 +363,7 @@ export default function AuthWorkspace({ initialMode }: { initialMode: AuthMode }
                 )}
 
                 <button className="button button-primary login-submit" type="submit" disabled={loading}>
-                  {loading ? 'Signing in…' : 'Sign in'} <ArrowRight size={18} />
+                  {loading ? 'Signing in…' : 'Sign in'} {loading ? <LoaderCircle className="auth-spin" size={18} /> : <ArrowRight size={18} />}
                 </button>
 
                 {slow && (
@@ -425,7 +424,7 @@ export default function AuthWorkspace({ initialMode }: { initialMode: AuthMode }
               </div>
             ) : emailSignupEnabled ? (
               /* --- Enhanced Create Account Form --- */
-              <form className="auth-form auth-inline-form" onSubmit={register}>
+              <form key="signup" className="auth-form auth-inline-form" onSubmit={register}>
                 <div className="signup-grid">
                   <label className="auth-field">
                     <span>Your full name</span>
@@ -486,7 +485,7 @@ export default function AuthWorkspace({ initialMode }: { initialMode: AuthMode }
                         required
                         minLength={12}
                         maxLength={128}
-                        placeholder="Min. 12 characters"
+                        placeholder="12+ characters"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                       />
@@ -510,7 +509,7 @@ export default function AuthWorkspace({ initialMode }: { initialMode: AuthMode }
                         required
                         minLength={12}
                         maxLength={128}
-                        placeholder="Repeat password"
+                        placeholder="Re-enter"
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                       />
@@ -521,6 +520,9 @@ export default function AuthWorkspace({ initialMode }: { initialMode: AuthMode }
                 {/* Interactive Password Requirements Checklist */}
                 {password.length > 0 && (
                   <div className="password-checklist" aria-label="Password requirements">
+                    <span className="password-meter" aria-hidden="true">
+                      <i style={{ transform: `scaleX(${[hasMinLength, hasUpper && hasLower, hasNumber].filter(Boolean).length / 3})` }} />
+                    </span>
                     <span className={`check-pill ${hasMinLength ? 'valid' : ''}`}>
                       <Check size={12} /> 12+ characters
                     </span>
@@ -546,7 +548,7 @@ export default function AuthWorkspace({ initialMode }: { initialMode: AuthMode }
 
                 <button className="button button-primary login-submit" type="submit" disabled={loading}>
                   {loading ? 'Creating workspace…' : 'Create creditor workspace'}{' '}
-                  <ArrowRight size={18} />
+                  {loading ? <LoaderCircle className="auth-spin" size={18} /> : <ArrowRight size={18} />}
                 </button>
 
                 <p className="auth-hint auth-verification-caption">

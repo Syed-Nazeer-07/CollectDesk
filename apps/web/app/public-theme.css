@@ -1,0 +1,114 @@
+/* Calm ink-blue theme for the public pages only (landing, sign in, sign up).
+   Scoped with :has() so the signed-in workspace keeps its own palette. */
+html:root:has(.lp), html:root:has(.login-layout) {
+  --bg:#141b25; --bg-2:#161e2a; --bg-3:#222c3b;
+  --panel:#19212d; --panel-hover:#222c3b;
+  --line:#263142; --border:#334156;
+  --fg:#e9eef5; --fg-dim:#b7c2d1; --fg-faint:#8f9db1;
+  --input-bg:#121924; --input-border:#3b4a61;
+  --accent:#8db4e2; --accent-hover:#a6c5ea; --accent-active:#6f9bd0;
+  --accent-ink:#10151d; --accent-text:#8db4e2; --accent-soft:rgba(141,180,226,.13);
+  --action-slate:#3a6496; --action-slate-hover:#335885; --action-foreground:#fff;
+  --mint:#6fc3a0; --mint-soft:rgba(111,195,160,.13);
+  --sky:#7cc0d4; --mark-accent:#8db4e2;
+}
+html:root.light:has(.lp), html:root.light:has(.login-layout) {
+  --bg:#f1f4f7; --bg-2:#f7f9fb; --bg-3:#e8edf3;
+  --panel:#fff; --panel-hover:#eef2f6;
+  --line:#e0e6ed; --border:#ccd5e0;
+  --fg:#17212f; --fg-dim:#45536a; --fg-faint:#5d6b80;
+  --input-bg:#fff; --input-border:#8d9bb0;
+  --accent:#27507d; --accent-hover:#1f4268; --accent-active:#183553;
+  --accent-ink:#fff; --accent-text:#27507d; --accent-soft:rgba(39,80,125,.10);
+  --action-slate:#27507d; --action-slate-hover:#1f4268;
+  --mint:#1d6b4b; --mint-soft:rgba(29,107,75,.11);
+  --sky:#12657b;
+}
+
+/* --- Sign in and sign up --- */
+html:root .login-layout .login-story {
+  background:#15233a; --ink-surface:#15233a; --ink-accent:#a6c5ea;
+  --ink-text:#f4f7fb; --ink-secondary:#c3d0e2; --ink-muted:#93a5c0; --ink-border:#2b3d5c;
+  --accent-soft:rgba(166,197,234,.13); --mark-accent:#8db4e2;
+}
+html:root .login-layout .story-brand > span:last-child > span {color:var(--ink-accent)}
+html:root .login-layout .story-content h2 em {color:inherit; font-style:normal}
+html:root .login-layout .story-tag {text-transform:none; letter-spacing:0; font-size:14px; color:var(--ink-accent)}
+html:root .login-layout .story-footer {text-transform:none; letter-spacing:0; font-size:12px}
+html:root .login-layout .login-submit {border-color:transparent; box-shadow:none}
+html:root .login-layout .login-card {border-radius:16px}
+html:root .login-layout .login-submit {border-radius:10px}
+
+/* The three benefits read as one path through a case. */
+.login-layout .story-feature-list {position:relative; border-top:0}
+.login-layout .story-feature-list > div {position:relative; border:0; gap:16px}
+.login-layout .story-feature-list > div > span {
+  position:relative; z-index:1; display:grid; place-items:center; flex:none;
+  width:40px !important; height:40px !important; border-radius:50%;
+  background:var(--ink-surface); border:1px solid var(--ink-border); color:var(--ink-accent);
+}
+.login-layout .story-feature-list > div:not(:last-child)::after {
+  content:""; position:absolute; left:19.5px; width:1px; top:54px; bottom:-14px;
+  background:var(--ink-accent); opacity:.5; transform-origin:top;
+}
+
+/* Sliding tab indicator */
+.login-layout .auth-mode-switch {position:relative; border-radius:12px; isolation:isolate}
+.login-layout .auth-mode-switch::before {
+  content:""; position:absolute; z-index:-1; top:4px; bottom:4px; left:4px; width:calc(50% - 6px);
+  border-radius:9px; background:var(--action-slate); transition:transform .32s cubic-bezier(.3,.8,.25,1);
+}
+.login-layout .auth-mode-switch[data-mode="signup"]::before {transform:translateX(calc(100% + 4px))}
+html:root .login-layout .auth-mode-switch button {border-radius:9px}
+html:root .login-layout .auth-mode-switch button.active {background:transparent; box-shadow:none}
+
+.login-layout .password-meter {flex:0 0 100%; height:4px; border-radius:4px; background:var(--border); overflow:hidden}
+.login-layout .password-meter i {display:block; height:100%; background:var(--mint); transform-origin:left; transition:transform .35s ease}
+
+@media (max-width:560px) {
+  .login-layout .signup-grid {grid-template-columns:1fr}
+}
+@media (max-width:820px) {
+  html:root .login-layout .login-panel {padding-top:88px}
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .login-layout .story-content :is(.story-tag, h2, p) {animation:auth-in .6s cubic-bezier(.17,.85,.26,1) backwards}
+  .login-layout .story-content h2 {animation-delay:.07s}
+  .login-layout .story-content > p {animation-delay:.14s}
+  .login-layout .story-feature-list > div {animation:auth-in .55s cubic-bezier(.17,.85,.26,1) backwards}
+  .login-layout .story-feature-list > div:nth-child(1) {animation-delay:.3s}
+  .login-layout .story-feature-list > div:nth-child(2) {animation-delay:.6s}
+  .login-layout .story-feature-list > div:nth-child(3) {animation-delay:.9s}
+  .login-layout .story-feature-list > div::after {animation:auth-draw .35s ease-out backwards}
+  .login-layout .story-feature-list > div:nth-child(1)::after {animation-delay:.55s}
+  .login-layout .story-feature-list > div:nth-child(2)::after {animation-delay:.85s}
+
+  .login-layout .login-card {animation:auth-in .6s cubic-bezier(.17,.85,.26,1) backwards}
+  .login-layout #auth-panel-content > :is(h1, .auth-panel-lead),
+  .login-layout form > :is(label, .signup-grid, .auth-login-help, .login-submit, .auth-verification-caption) {
+    animation:auth-in .45s cubic-bezier(.17,.85,.26,1) backwards;
+  }
+  .login-layout form > :nth-child(2) {animation-delay:50ms}
+  .login-layout form > :nth-child(3) {animation-delay:100ms}
+  .login-layout form > :nth-child(4) {animation-delay:150ms}
+  .login-layout form > :nth-child(5) {animation-delay:200ms}
+  .login-layout form > :nth-child(6) {animation-delay:250ms}
+  .login-layout .password-checklist {animation:auth-in .3s ease backwards}
+  .login-layout .check-pill.valid svg {animation:auth-pop .35s cubic-bezier(.3,1.6,.5,1)}
+  .login-layout .auth-success svg {animation:auth-pop .5s cubic-bezier(.3,1.6,.5,1)}
+  .login-layout :is(.auth-error, .message.error) {animation:auth-nudge .35s ease}
+  .login-layout .login-submit {transition:background-color .18s, transform .12s}
+  .login-layout .login-submit:active:not(:disabled) {transform:scale(.98)}
+  .login-layout .login-submit:hover svg:not(.auth-spin) {translate:3px 0}
+  .login-layout .login-submit svg {transition:translate .2s}
+  .login-layout .auth-spin {animation:auth-rotate .9s linear infinite}
+}
+@media (prefers-reduced-motion:reduce) {
+  .login-layout .auth-mode-switch::before, .login-layout .password-meter i {transition:none}
+}
+@keyframes auth-in {from {opacity:0; translate:0 14px} to {opacity:1; translate:0 0}}
+@keyframes auth-draw {from {scale:1 0} to {scale:1 1}}
+@keyframes auth-pop {from {scale:.3} to {scale:1}}
+@keyframes auth-nudge {25% {translate:-5px 0} 75% {translate:5px 0}}
+@keyframes auth-rotate {to {rotate:360deg}}

@@ -15,6 +15,7 @@ export default function LandingEffects(){
     const links=Array.from(root.querySelectorAll<HTMLAnchorElement>('.lp-nav-link[href^="#"]'));
     const targets=links.map(link=>({link,id:link.hash.slice(1),element:document.getElementById(link.hash.slice(1))}));
     const steps=Array.from(root.querySelectorAll<HTMLElement>('.lp-step'));
+    const rail=root.querySelector<HTMLElement>('.lp-steps');
     const panels=Array.from(root.querySelectorAll<HTMLElement>('.lp-visual .lp-panel'));
     const preview=root.querySelector<HTMLElement>('.lp-visual');
     const stageCount=root.querySelector<HTMLElement>('[data-stage-current]');
@@ -61,10 +62,17 @@ export default function LandingEffects(){
       const progress=r?Math.min(1,Math.max(0,(vh*.88-r.top)/(r.height+vh*.20))):1;
       const count=motion.matches?words.length:Math.round(progress*words.length);
       nav?.classList.toggle('lp-scrolled',window.scrollY>24);
+      const scrollable=document.documentElement.scrollHeight-vh;
+      nav?.style.setProperty('--scroll',String(scrollable>0?Math.min(1,window.scrollY/scrollable):0));
+      if(rail&&steps.length>1){
+        // The rail fills continuously; dots sit at the vertical middle of each stage.
+        const box=rail.getBoundingClientRect();
+        rail.style.setProperty('--stage-progress',String(Math.min(1,Math.max(0,(stageLine-box.top)/box.height))));
+      }
       setSection(section);
       if(stage!==activeStage){
         activeStage=stage;
-        steps.forEach((s,i)=>s.classList.toggle('lp-on',i===stage));
+        steps.forEach((s,i)=>{s.classList.toggle('lp-on',i===stage);s.classList.toggle('lp-done',i<=stage)});
         panels.forEach((p,i)=>{p.classList.toggle('lp-on',i===stage);p.setAttribute('aria-hidden',String(i!==stage))});
         if(stageCount)stageCount.textContent=String(stage+1).padStart(2,'0')+' / '+String(steps.length).padStart(2,'0');
         setStageLink(previous,Math.max(0,stage-1),stage===0);

@@ -1,13 +1,13 @@
 /* Public page only. Workspace screens keep the shared theme and typography. */
 .lp {
-  --sheet:#141414; --signal:#ff686f; --wash:#382224; --base:#df1827;
+  --sheet:#10151d; --signal:#8db4e2; --wash:#1d2a3d; --base:#3a6496; --base-hover:#335885;
   --frame:clamp(20px,6vw,104px);
   --space:clamp(64px,7.4vw,128px);
   background:var(--sheet); color:var(--fg);
   font-size:clamp(16px,1.15vw,19px);
   letter-spacing:-.015em;
 }
-html.light .lp { --sheet:#fdfdfc; --signal:#d81724; --wash:#fff0ef; }
+html.light .lp { --sheet:#fbfcfd; --signal:#27507d; --wash:#e9f0f8; --base:#27507d; --base-hover:#1f4268; }
 .lp :where(h1,h2,h3,h4,p) {text-wrap:pretty}
 .lp h2 {font-size:clamp(36px,4.6vw,78px); letter-spacing:-.06em; line-height:1.06; text-wrap:balance}
 .lp h3 {font-size:clamp(21px,1.7vw,29px); letter-spacing:-.04em}
@@ -16,12 +16,12 @@ html.light .lp { --sheet:#fdfdfc; --signal:#d81724; --wash:#fff0ef; }
 .lp :is(a,button,summary):focus-visible {outline:3px solid var(--signal); outline-offset:3px}
 .lp .lp-i {flex:none}
 .lp .lp-band {padding-block:var(--space)}
-.lp :is(.lp-kicker,.lp-no) {display:block; font:500 12px/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--signal); margin-bottom:18px}
+.lp :is(.lp-kicker,.lp-no) {display:block; font:600 14px/1.4 var(--body); letter-spacing:0; color:var(--signal); margin-bottom:14px}
 .lp .lp-lead,.lp .lp-stages-head p {max-width:56ch; margin-top:18px}
 .lp .lp-btn,.lp .lp-actions,.lp .lp-brand,.lp .lp-links,.lp .lp-nav-pill,.lp .lp-cta-actions {display:flex;align-items:center}
-.lp .lp-btn {justify-content:center; gap:16px; min-height:50px; padding:0 22px; border-radius:50px; font-size:16px; font-weight:600; letter-spacing:-.02em; border:1px solid transparent; transition:background .18s,border-color .18s}
+.lp .lp-btn {justify-content:center; gap:16px; min-height:50px; padding:0 22px; border-radius:10px; font-size:16px; font-weight:600; letter-spacing:-.02em; border:1px solid transparent; transition:background .18s,border-color .18s}
 .lp .lp-btn-accent {background:var(--base); color:white}
-.lp .lp-btn-accent:hover {background:#bf1020}
+.lp .lp-btn-accent:hover {background:var(--base-hover)}
 .lp .lp-btn-ghost {border-color:var(--border)}
 .lp .lp-btn-ghost:hover {background:var(--bg-3)}
 .lp .lp-actions,.lp .lp-cta-actions {gap:12px; flex:none}
@@ -49,14 +49,13 @@ html.light .lp { --sheet:#fdfdfc; --signal:#d81724; --wash:#fff0ef; }
 .lp .lp-preview {background:var(--bg); padding:clamp(46px,5vw,88px) 0 var(--space); border-block:1px solid var(--line)}
 .lp .lp-preview-head {display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:40px}
 .lp .lp-preview-head p {max-width:36ch}
-.lp .lp-hero-stage {padding:clamp(22px,4vw,76px) 7%; border-radius:22px; background:linear-gradient(118deg,#181819,#363538); position:relative; isolation:isolate; overflow:hidden}
-.lp .lp-hero-stage::before {content:""; position:absolute; inset:0; z-index:-1; background:repeating-linear-gradient(-55deg,#ffffff0c 0 1px,transparent 1px 8px); mask-image:linear-gradient(100deg,black,transparent,black)}
-.lp .lp-dash {max-width:1180px; margin-inline:auto; border-radius:15px; background:var(--panel); overflow:hidden; box-shadow:0 22px 44px -10px #0005,0 0 0 1px #ffffff26; font-size:clamp(14px,1.09vw,18px); font-variant-numeric:tabular-nums}
+.lp .lp-hero-stage {padding:clamp(22px,4vw,76px) 7%; border-radius:22px; background:var(--bg-3); border:1px solid var(--line); position:relative; isolation:isolate; overflow:hidden}
+.lp .lp-dash {max-width:1180px; margin-inline:auto; border-radius:15px; background:var(--panel); overflow:hidden; box-shadow:var(--shadow-lg),0 0 0 1px var(--border); font-size:clamp(14px,1.09vw,18px); font-variant-numeric:tabular-nums}
 .lp .sample-bar {display:flex; align-items:center; gap:12px; padding:15px 3%; border-bottom:1px solid var(--line); font-weight:500}
 .lp .sample-bar svg {width:25px; height:25px}
 .lp .sample-bar strong {margin-left:-5px; font-size:1.12em; letter-spacing:-.045em}
 .lp .sample-bar span {color:var(--fg-faint)}
-.lp .sample-bar small {margin-left:auto; color:var(--fg-dim); font:500 11px var(--mono); text-transform:uppercase; letter-spacing:.04em}
+.lp .sample-bar small {margin-left:auto; color:var(--fg-dim); font:500 12px var(--body)}
 .lp .sample-grid {display:grid; grid-template-columns:1.2fr 1fr}
 .lp .sample-list {padding:clamp(20px,2.2vw,38px); border-right:1px solid var(--line)}
 .lp .sample-head {display:flex; align-items:baseline; justify-content:space-between; gap:6px; margin-bottom:1.3em}
@@ -86,7 +85,7 @@ html.light .lp { --sheet:#fdfdfc; --signal:#d81724; --wash:#fff0ef; }
 .lp .lp-orbit {position:relative; height:clamp(290px,27vw,425px); display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:8px}
 .lp .lp-orbit-ring,.lp .lp-coin {position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); border-radius:50%}
 .lp .lp-orbit-ring {border:1px dashed var(--border)}
-.lp .lp-coin {display:none; background:var(--base); color:white; width:clamp(66px,7vw,105px); aspect-ratio:1; box-shadow:inset 0 0 0 7px #ffffff26,0 8px 24px #94041225; place-items:center}
+.lp .lp-coin {display:none; background:var(--base); color:white; width:clamp(66px,7vw,105px); aspect-ratio:1; box-shadow:inset 0 0 0 7px #ffffff1f,var(--shadow-md); place-items:center}
 .lp .lp-orbit-ready .lp-coin {display:grid}
 .lp .lp-coin-face {display:flex}
 .lp .lp-coin svg {width:38px; height:38px; stroke-width:2.6}
@@ -155,11 +154,13 @@ html.light .lp { --sheet:#fdfdfc; --signal:#d81724; --wash:#fff0ef; }
 .lp #faq details p {margin-top:14px}
 .lp .lp-pl {display:flex; transition:transform .2s}
 .lp #faq details[open] .lp-pl {transform:rotate(45deg)}
-.lp .lp-cta {margin-top:var(--space); padding:clamp(26px,4vw,68px); display:flex; align-items:center; justify-content:space-between; gap:32px; border-radius:20px; background:#202020; color:#fff}
+.lp .lp-cta {margin-top:var(--space); padding:clamp(26px,4vw,68px); display:flex; align-items:center; justify-content:space-between; gap:32px; border-radius:20px; background:#182a44; color:#fff}
 .lp .lp-cta h2 {font-size:clamp(34px,3.7vw,64px); color:white}
-.lp .lp-cta p {margin-top:12px; color:#ccc}
-.lp .lp-cta .lp-btn-ghost {border-color:#666}
-.lp .lp-cta .lp-btn-ghost:hover {background:#373737}
+.lp .lp-cta p {margin-top:12px; color:#c3d0e2}
+.lp .lp-cta .lp-btn-ghost {border-color:#56709a}
+.lp .lp-cta .lp-btn-ghost:hover {background:#24395a}
+.lp .lp-cta .lp-btn-accent {background:#fff; color:#182a44}
+.lp .lp-cta .lp-btn-accent:hover {background:#e4ebf5}
 .lp .lp-foot {border-top:1px solid var(--line); padding:56px 0 32px; font-size:15px}
 .lp .lp-foot-cols {display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:32px; margin-bottom:56px}
 .lp .lp-foot-cols p {max-width:33ch; margin-top:16px}
@@ -276,28 +277,24 @@ html.light .lp { --sheet:#fdfdfc; --signal:#d81724; --wash:#fff0ef; }
 
 /* Cover and invoice player */
 .lp .lp-hero {overflow:clip; position:relative; isolation:isolate}
-.lp .lp-hero::before {content:""; position:absolute; z-index:-1; inset:0; background:radial-gradient(circle,var(--border) 1px,transparent 1.2px) center/20px 20px; mask-image:radial-gradient(ellipse 40% 62% at 75% 46%,black 14%,transparent 96%)}
 .lp .lp-hero-copy {min-height:clamp(610px,49vw,840px); display:grid; grid-template-columns:50% 50%; align-items:center; padding-block:3vw 5vw}
 .lp .lp-intro {position:relative; z-index:1}
-.lp .lp-category {display:flex; align-items:center; gap:12px; font:500 12px var(--mono); text-transform:uppercase; letter-spacing:.09em; margin-bottom:26px; color:var(--fg-dim)}
-.lp .lp-category::before {content:""; height:2px; width:32px; background:var(--signal)}
-.lp .lp-hero h1 {font:650 min(6.9vw,120px)/1 var(--display); letter-spacing:-.062em; word-spacing:.018em; margin-left:-.055em}
+.lp .lp-hero h1 {font:700 min(6.2vw,104px)/1.02 var(--display); letter-spacing:-.052em; margin-left:-.04em}
 .lp .lp-hero h1>* {display:block; white-space:nowrap}
-.lp .lp-hero h1 em {font:italic 400 1.06em/1 Georgia,'Times New Roman',serif; letter-spacing:-.053em; word-spacing:.03em; color:var(--signal)}
 .lp .lp-intro p {font-size:clamp(18px,1.48vw,24px); line-height:1.48; max-width:39ch; letter-spacing:-.02em; margin:28px 6% 34px 0}
 .lp .lp-btn svg,.lp .lp-feature-link svg {transition:transform .28s}
 .lp .lp-btn-accent:hover svg {transform:translate(2px,-2px)}
 .lp .lp-btn-ghost:hover svg {transform:translateY(3px)}
 .lp .invoice-story {width:100%; max-width:740px; justify-self:end; position:relative; container-type:inline-size}
 .lp .file-scene {position:relative; width:100%; aspect-ratio:1.18; perspective:125cqw; color:#211e1d; user-select:none}
-.lp .file-shadow {position:absolute; width:72%; left:16%; height:8%; bottom:5%; border-radius:50%; background:#49061350; filter:blur(2.1cqw); transform:rotate(-4deg)}
-html.dark .lp .file-shadow {background:#000b}
+.lp .file-shadow {position:absolute; width:72%; left:16%; height:8%; bottom:5%; border-radius:50%; background:#1a2a4533; filter:blur(2.1cqw); transform:rotate(-4deg)}
+html.dark .lp .file-shadow {background:#000a}
 .lp .file-tilt {position:absolute; inset:0; transform:var(--tilt,rotateX(0deg)); transition:transform .42s ease-out; transform-style:preserve-3d}
 .lp .file-stack {position:absolute; inset:0; transform:rotate(-6deg) rotateY(-12deg) rotateX(4deg); animation:cd-drift 6s ease-in-out infinite; transform-style:preserve-3d}
 .lp .file-stack>* {position:absolute; transform-origin:center bottom}
-.lp .file-back {inset:35% 13% 11% 14%; background:linear-gradient(115deg,#fa2630,#8c0312 75%,#dc0016); border-radius:3cqw; box-shadow:inset 0 .35cqw .4cqw #ff8c87,0 2cqw 4cqw #90142644}
-.lp .file-back::before {content:""; position:absolute; left:0; top:-8%; width:40%; height:21%; background:linear-gradient(#fb4247,#ed1b2800); border-radius:3cqw 2cqw 0 0; transform:skew(16deg)}
-.lp .file-paper {bottom:18%; left:23%; width:55%; height:65%; border-radius:1.55cqw; padding:4cqw; background:linear-gradient(145deg,#fff,#fffefa 52%,#e6d8cf); border:1px solid #29292921; box-shadow:0 .3cqw .6cqw #4d171625,0 2cqw 5cqw #4d171625; transition:transform .95s cubic-bezier(.22,.8,.25,1)}
+.lp .file-back {inset:35% 13% 11% 14%; background:#1d3557; border-radius:3cqw; box-shadow:0 2cqw 4cqw #0b16283d}
+.lp .file-back::before {content:""; position:absolute; left:0; top:-8%; width:40%; height:21%; background:#1d3557; border-radius:3cqw 2cqw 0 0; transform:skew(16deg)}
+.lp .file-paper {bottom:18%; left:23%; width:55%; height:65%; border-radius:1.55cqw; padding:4cqw; background:#fdfdfc; border:1px solid #1b293d24; box-shadow:0 .3cqw .6cqw #10203a1f,0 2cqw 5cqw #10203a1f; transition:transform .95s cubic-bezier(.22,.8,.25,1)}
 .lp .file-paper:not(.paper-main) {bottom:26%; height:55%}
 .lp .file-paper i {display:block; height:1cqw; margin:2.7cqw 0; background:#dedbd6; border-radius:1cqw}
 .lp .paper-left {transform:translate3d(-6%,11%,.5cqw) rotate(-9deg)}
@@ -310,20 +307,19 @@ html.dark .lp .file-shadow {background:#000b}
 .lp .invoice-receipt {margin-top:3.2cqw; padding-top:2.4cqw; border-top:1px dashed #b1aba4; font-size:2.15cqw}
 .lp .invoice-stamp {position:absolute; top:25%; right:5%; display:flex; align-items:center; gap:.5cqw; border:.37cqw solid; color:#05724d; border-radius:.8cqw; padding:1cqw; font:600 2.3cqw var(--mono); text-transform:uppercase; opacity:0; transform:rotate(-13deg) scale(2); background:#f8fff8d9}
 .lp .invoice-stamp svg {width:2.5cqw; height:2.5cqw}
-.lp .invoice-scan {position:absolute; left:-2%; width:104%; top:4%; height:.4cqw; background:#f82935; box-shadow:0 .5cqw 2cqw #ff0000; opacity:0}
+.lp .invoice-scan {position:absolute; left:-2%; width:104%; top:4%; height:.4cqw; background:#4f7fb8; opacity:0}
 .lp .file-front {
   left:13%; right:12%; bottom:10%; height:41%; padding:4cqw 5cqw;
   border-radius:3.5cqw; transform:translateZ(3cqw) rotateX(-11deg); transition:transform .9s cubic-bezier(.22,.8,.25,1);
   display:flex; align-items:end; justify-content:space-between; color:white;
-  background:linear-gradient(150deg,#ff948870,#ff1c24cc 43%,#bd0018 95%),linear-gradient(0deg,#ef0013 8%,#ff3f3740 95%);
-  border:1px solid #ff8e83;
-  box-shadow:inset 0 .38cqw .45cqw #fff9,inset 0 -.6cqw 1cqw #96001155,inset .3cqw 0 1cqw #ffaba699,0 1.2cqw 1.6cqw #a30a1d45;
-  backdrop-filter:blur(1.25cqw); overflow:hidden
+  background:#2b4c74;
+  border:1px solid #6d8db8;
+  box-shadow:0 1.2cqw 2.4cqw #0b16283d;
+  overflow:hidden
 }
-.lp .file-lines {position:absolute; inset:0; width:100%; height:100%; stroke:#fff; opacity:.16; fill:none; stroke-width:.75}
-.lp .file-front::after {content:""; position:absolute; inset:0; background:linear-gradient(110deg,transparent 18%,#fff3 48%,transparent 65%); animation:cd-reflection 6s ease-in-out infinite}
+.lp .file-lines {position:absolute; inset:0; width:100%; height:100%; stroke:#fff; opacity:.12; fill:none; stroke-width:.75}
 .lp .file-front span {font:500 2.15cqw var(--mono); letter-spacing:.05em; opacity:.9}
-.lp .file-logo {width:11cqw; height:11cqw; margin:0 0 -2.7cqw -2cqw; filter:drop-shadow(0 .25cqw .28cqw #a9071a66)}
+.lp .file-logo {width:11cqw; height:11cqw; margin:0 0 -2.7cqw -2cqw; opacity:.95}
 .lp [data-step="1"] .paper-main {transform:translate3d(-2%,-16%,2cqw) rotate(6deg)}
 .lp [data-step="1"] .paper-left {transform:translate3d(-7%,8%,.5cqw) rotate(-15deg)}
 .lp [data-step="1"] .paper-right {transform:translate3d(7%,10%,1cqw) rotate(19deg)}
@@ -338,18 +334,14 @@ html.dark .lp .file-shadow {background:#000b}
 .lp .file-player button[aria-pressed=true]::before,.lp .file-player i {content:""; position:absolute; left:0; right:0; bottom:3px; height:2px; background:var(--line)}
 .lp .file-player i {background:var(--signal); transform-origin:left; animation:cd-duration 3.1s linear forwards}
 .lp .invoice-story[data-playing=false] :is(.file-stack,.invoice-scan,.file-player i) {animation-play-state:paused}
-.lp .invoice-story[data-playing=false] .file-front::after {animation-play-state:paused}
 .lp .invoice-story[data-playing=false] .file-player button[aria-pressed=true]::before {background:var(--signal)}
 @keyframes cd-duration {from {transform:scaleX(0)} to {transform:scaleX(1)}}
 @keyframes cd-drift {0%,100% {transform:translateY(1%) rotate(-6deg) rotateY(-12deg) rotateX(4deg)} 50% {transform:translateY(-1%) rotate(-3deg) rotateY(-6deg) rotateX(1deg)}}
-@keyframes cd-reflection {0%,18% {transform:translateX(-100%)} 66%,100% {transform:translateX(100%)}}
 @keyframes cd-scan {0%,100% {opacity:0} 15%,80% {opacity:1} 0% {transform:translateY(0)} 100% {transform:translateY(30cqw)}}
 @keyframes cd-arrive {from {opacity:0; transform:translateY(20px)} to {opacity:1; transform:translateY(0)}}
 @keyframes cd-unfold {from {opacity:0; transform:translateY(30px) rotate(9deg) scale(.85)} to {opacity:1; transform:none}}
 @media (prefers-reduced-motion:no-preference) {
-  .lp .lp-intro :is(.lp-category,h1 span,h1 em,p,.lp-actions),.lp .invoice-story {animation:cd-arrive .66s cubic-bezier(.17,.85,.26,1) backwards}
-  .lp .lp-intro h1 span {animation-delay:.06s}
-  .lp .lp-intro h1 em {animation-delay:.15s}
+  .lp .lp-intro :is(p,.lp-actions),.lp .invoice-story {animation:cd-arrive .66s cubic-bezier(.17,.85,.26,1) backwards}
   .lp .lp-intro p {animation-delay:.23s}
   .lp .lp-intro .lp-actions {animation-delay:.3s}
   .lp .invoice-story {animation-name:cd-unfold; animation-duration:1s}
@@ -369,15 +361,85 @@ html.dark .lp .file-shadow {background:#000b}
 @media(max-width:760px) {
   .lp .lp-hero-copy {display:flex; flex-direction:column; padding-block:42px 34px; gap:20px}
   .lp .lp-intro {align-self:stretch; text-align:center}
-  .lp .lp-category,.lp .lp-intro .lp-actions {justify-content:center}
-  .lp .lp-category::after {content:""; width:32px; height:2px; background:var(--signal)}
-  .lp .lp-category {margin-bottom:18px; font-size:11px}
-  .lp .lp-hero h1 {font-size:min(13.4vw,78px)}
+  .lp .lp-intro .lp-actions {justify-content:center}
+  .lp .lp-hero h1 {font-size:min(12vw,70px)}
   .lp .lp-intro p {font-size:16px; margin:20px auto 24px; max-width:40ch}
   .lp .invoice-story {max-width:470px}
-  .lp .lp-hero::before {mask-image:radial-gradient(ellipse 70% 40% at 50% 72%,black,transparent)}
   .lp .lp-preview-head p {max-width:48ch}
 }
 @media(prefers-reduced-motion:reduce) {
-  .lp .invoice-story *,.lp .file-front::after {animation:none!important}
+  .lp .invoice-story * {animation:none!important}
+}
+
+/* Motion. Each effect shows progress or a change; all of it is off for reduced motion. */
+.lp .lp-nav::after {content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--signal); transform:scaleX(var(--scroll,0)); transform-origin:left}
+.lp .lp-nav-link {position:relative; padding-block:6px}
+.lp .lp-nav-link::after {content:""; position:absolute; left:0; right:0; bottom:0; height:2px; border-radius:2px; background:var(--signal); transform:scaleX(0); transform-origin:left; transition:transform .25s ease}
+.lp .lp-nav-link:is(:hover,.lp-active)::after {transform:scaleX(1)}
+
+/* Lifecycle rail: fills as the case moves through its stages. */
+.lp .lp-steps {position:relative}
+.lp .lp-steps::before,.lp .lp-steps::after {content:""; position:absolute; left:6px; top:0; bottom:0; width:2px; background:var(--line)}
+.lp .lp-steps::after {background:var(--signal); transform:scaleY(var(--stage-progress,0)); transform-origin:top; transition:transform .2s linear}
+.lp .lp-step {position:relative; padding-left:42px}
+.lp .lp-step::before {content:""; position:absolute; z-index:1; left:0; top:var(--dot-top,50%); width:14px; height:14px; border-radius:50%; background:var(--sheet); border:2px solid var(--border); transition:background .25s,border-color .25s,box-shadow .25s}
+.lp .lp-step.lp-done::before {background:var(--signal); border-color:var(--signal)}
+.lp .lp-step.lp-on::before {box-shadow:0 0 0 5px var(--wash)}
+/* The last stage is top-aligned, so end the rail at its dot. */
+.lp .lp-step:last-child {--dot-top:132px}
+.lp .lp-steps {--rail-end:calc(clamp(450px,59vh,590px) - 139px)}
+.lp .lp-steps::before,.lp .lp-steps::after {bottom:var(--rail-end)}
+
+.lp .cdl-step {position:relative; border-top-color:var(--line)}
+.lp .cdl-step::before {content:""; position:absolute; left:0; right:0; top:-1px; height:2px; background:var(--signal); transform-origin:left}
+.lp .cdl-feature {position:relative}
+.lp .cdl-feature::before {content:""; position:absolute; left:0; right:0; top:-1px; height:2px; background:var(--signal); transform:scaleX(0); transform-origin:left; transition:transform .35s ease}
+.lp .cdl-feature:is(:hover,:focus-visible)::before {transform:scaleX(1)}
+.lp .cdl-feature:hover {border-color:var(--border); color:inherit}
+
+.lp {interpolate-size:allow-keywords}
+.lp #faq details::details-content {block-size:0; overflow:clip; transition:block-size .3s ease,content-visibility .3s allow-discrete}
+.lp #faq details[open]::details-content {block-size:auto}
+
+@media (prefers-reduced-motion:no-preference) {
+  .lp .lp-hero h1>* {animation:cd-line .8s cubic-bezier(.16,.84,.24,1) backwards}
+  .lp .lp-hero h1>*+* {animation-delay:.12s}
+  .lp .lp-btn {transition:background .18s,border-color .18s,transform .12s}
+  .lp .lp-btn:active {transform:scale(.975)}
+
+  .lp .sample-gauge circle+circle {transition:stroke-dasharray .9s cubic-bezier(.2,.8,.2,1)}
+  .lp.lp-js .lp-rv:not(.lp-in) .sample-gauge circle+circle {stroke-dasharray:0 100}
+  .lp :is(.sample-summary strong,.sample-line b,.sample-head span) {animation:cd-value .45s cubic-bezier(.2,.8,.2,1) both}
+  .lp .sample-list button {transition:background .18s,box-shadow .25s,transform .18s}
+  .lp .sample-list button:hover {transform:translateX(3px)}
+
+  .lp .lp-panel.lp-on .lp-kv>div {animation:cd-arrive .45s cubic-bezier(.17,.85,.26,1) backwards}
+  .lp .lp-panel.lp-on .lp-kv {animation:none}
+  .lp .lp-panel.lp-on .lp-kv>div:nth-child(2) {animation-delay:70ms}
+  .lp .lp-panel.lp-on .lp-kv>div:nth-child(3) {animation-delay:140ms}
+  .lp .lp-panel.lp-on .lp-kv>div:nth-child(4) {animation-delay:210ms}
+  .lp .lp-panel.lp-on .lp-track .lp-f:not(:has(+.lp-f)) {animation:cd-fill .5s .1s ease both; transform-origin:left}
+
+  .lp.lp-js .cdl-step.lp-in::before {animation:cd-fill .9s var(--d,0ms) cubic-bezier(.3,.7,.2,1) backwards}
+  .lp.lp-js .cdl-step:nth-child(2).lp-in::before {animation-delay:.45s}
+  .lp.lp-js .cdl-step:nth-child(3).lp-in::before {animation-delay:.9s}
+  .lp.lp-js .cdl-step:nth-child(2) {--d:.45s}
+  .lp.lp-js .cdl-step:nth-child(3) {--d:.9s}
+
+  .lp.lp-js .lp-role.lp-in li {animation:cd-slide .45s ease backwards}
+  .lp.lp-js .lp-role.lp-in li:nth-child(1) {animation-delay:.2s}
+  .lp.lp-js .lp-role.lp-in li:nth-child(2) {animation-delay:.3s}
+  .lp.lp-js .lp-role.lp-in li:nth-child(3) {animation-delay:.4s}
+  .lp.lp-js .cdl-feature.lp-in .lp-i:first-child {animation:cd-pop .5s .25s cubic-bezier(.3,1.5,.5,1) backwards}
+}
+@keyframes cd-line {from {clip-path:inset(0 0 100% 0); transform:translateY(.4em)} to {clip-path:inset(-.2em -.2em -.3em -.2em); transform:none}}
+@keyframes cd-value {from {opacity:0; translate:0 8px} to {opacity:1; translate:0 0}}
+@keyframes cd-fill {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+@keyframes cd-slide {from {opacity:0; translate:-10px 0} to {opacity:1; translate:0 0}}
+@keyframes cd-pop {from {scale:.4; opacity:0} to {scale:1; opacity:1}}
+/* Stacked layouts start each stage at the top, so its dot sits beside the label. */
+@media(max-width:900px) and (orientation:portrait),(max-width:599px) {
+  .lp .lp-step,.lp .lp-step:last-child {--dot-top:22px; padding-left:32px}
+  .lp .lp-steps {--rail-end:251px}
+  .lp .lp-visual {z-index:3} /* above the rail dots that scroll underneath */
 }
