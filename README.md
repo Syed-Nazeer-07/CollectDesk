@@ -2,8 +2,8 @@
   <img src="apps/web/app/icon.svg" width="72" alt="CollectDesk logo" />
 
   <h1>CollectDesk</h1>
-  <p><strong>A collections operations workspace built around a transactional ledger.</strong></p>
-  <p>Manage fictional overdue invoices from creditor intake to operator follow-up and verified recovery reporting.</p>
+  <p><strong>Track overdue invoices from assignment to verified recovery.</strong></p>
+  <p>A portfolio application for creditors, operators and administrators using fictional records.</p>
   <p><a href="https://collectdesk.onrender.com/">Hosted preview</a> &nbsp;·&nbsp; <a href="#run-locally">Local setup</a> &nbsp;·&nbsp; <a href="docs/ARCHITECTURE.md">Architecture</a> &nbsp;·&nbsp; <a href="#verification">Verification</a></p>
   <p><sub>Next.js · React · TypeScript · Express · MongoDB</sub></p>
   <a href="https://github.com/Syed-Nazeer-07/CollectDesk/actions/workflows/ci.yml"><img alt="Main branch CI" src="https://github.com/Syed-Nazeer-07/CollectDesk/actions/workflows/ci.yml/badge.svg?branch=main" /></a>
@@ -14,9 +14,17 @@
 > [!IMPORTANT]
 > Portfolio and technical evaluation only. Use fictional records. CollectDesk does not process payments or contact debtors. Do not upload real invoices, identities or financial information. The free hosted preview may take time to wake.
 
+## Try a partial recovery
+
+Use the [local demo accounts](#run-locally) for this walkthrough.
+
+1. As a creditor, submit a fictional ₹10,000 invoice. As an administrator, review and assign the case.
+2. Record a ₹2,500 sample receipt in the case and have an administrator verify it.
+3. Check the recovery report. This case should contribute ₹2,500 to verified recovery. Reverse the receipt and check that its contribution returns to zero while the original entry stays in the audit history.
+
 ## How it works
 
-A case begins with a creditor's overdue fictional invoice, proceeds through administrator review and assignment, and is worked by an operator. Verified receipts and reversals determine recovery totals; closing a case does not imply full repayment.
+Verified receipts and reversals determine recovery totals. Closing a case alone does not imply full repayment.
 
 ```mermaid
 flowchart LR
